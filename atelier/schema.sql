@@ -81,3 +81,23 @@ CREATE TABLE IF NOT EXISTS receipts (
   actor TEXT NOT NULL, token TEXT NOT NULL, content_hash TEXT NOT NULL, record_id TEXT NOT NULL,
   PRIMARY KEY(actor,token)
 );
+
+CREATE TABLE IF NOT EXISTS inquiries(
+  id TEXT PRIMARY KEY,
+  industry TEXT NOT NULL, sku TEXT NOT NULL, edition TEXT NOT NULL, lang TEXT NOT NULL,
+  service TEXT NOT NULL, channel TEXT NOT NULL, market TEXT NOT NULL,
+  quantity INTEGER NOT NULL CHECK(quantity>0),
+  prompt TEXT NOT NULL, advice TEXT NOT NULL, reply TEXT NOT NULL DEFAULT '',
+  consent INTEGER NOT NULL CHECK(consent IN (0,1)),
+  team TEXT NOT NULL, priority TEXT NOT NULL, opened TEXT NOT NULL, due TEXT,
+  first_reply TEXT, updated TEXT NOT NULL,
+  rev INTEGER NOT NULL DEFAULT 1 CHECK(rev>=1),
+  stage TEXT NOT NULL CHECK(stage IN ('inbox','ready','followed','sample','won','lost','erased')),
+  CHECK ((stage='erased')=(consent=0))
+);
+CREATE INDEX IF NOT EXISTS inquiry_inbox ON inquiries(industry,stage,due);
+CREATE TABLE IF NOT EXISTS interactions(
+  seq INTEGER PRIMARY KEY AUTOINCREMENT, lead TEXT NOT NULL REFERENCES inquiries(id),
+  note TEXT NOT NULL, changed_at TEXT NOT NULL, step TEXT NOT NULL, revision INTEGER NOT NULL,
+  UNIQUE(lead,revision)
+);

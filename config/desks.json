@@ -1,0 +1,631 @@
+{
+  "title": {
+    "zh": "屿造",
+    "en": "Isle Atelier",
+    "ja": "島の工房"
+  },
+  "languages": {
+    "zh": "简体中文",
+    "en": "English",
+    "ja": "日本語"
+  },
+  "primary": "zh",
+  "currency": "CNY",
+  "edition": "2026.12",
+  "routing": {
+    "hours": {
+      "priority": 4,
+      "sample": 12,
+      "regular": 24,
+      "manual": 8
+    },
+    "priorities": {
+      "priority": "批量复核",
+      "sample": "样品跟进",
+      "regular": "常规跟进",
+      "manual": "人工分流"
+    }
+  },
+  "topics": {
+    "craft": {
+      "name": {
+        "zh": "规格与用料",
+        "en": "Specifications",
+        "ja": "仕様と素材"
+      },
+      "phrases": [
+        "制作",
+        "用料",
+        "材料",
+        "材质",
+        "多大",
+        "尺寸",
+        "规格",
+        "颜色",
+        "工艺",
+        "表面",
+        "多宽",
+        "直径",
+        "成色",
+        "material",
+        "dimensions",
+        "made",
+        "finish",
+        "colour",
+        "color",
+        "width",
+        "diameter",
+        "size",
+        "specifications",
+        "素材",
+        "仕様",
+        "大きさ",
+        "色",
+        "寸法",
+        "直径",
+        "サイズ"
+      ]
+    },
+    "proof": {
+      "name": {
+        "zh": "打样与复核",
+        "en": "Sampling",
+        "ja": "試作"
+      },
+      "phrases": [
+        "打样",
+        "打版",
+        "试样",
+        "小样",
+        "准备什么",
+        "准备资料",
+        "校样",
+        "样品",
+        "样件",
+        "样板",
+        "多久",
+        "试制周期",
+        "工期",
+        "样期",
+        "复核",
+        "samples",
+        "sample",
+        "prototype",
+        "sampling",
+        "review",
+        "lead time",
+        "proof",
+        "days",
+        "試作",
+        "試し",
+        "サンプル",
+        "見本",
+        "準備",
+        "日数",
+        "何日"
+      ]
+    },
+    "batch": {
+      "name": {
+        "zh": "起订与排产",
+        "en": "Production lots",
+        "ja": "生産ロット"
+      },
+      "phrases": [
+        "批量",
+        "几件",
+        "起订",
+        "起批",
+        "最小",
+        "订单数量",
+        "量产",
+        "起做",
+        "起定",
+        "排产",
+        "最少",
+        "数量",
+        "订货",
+        "小批",
+        "一批",
+        "minimum",
+        "quantity",
+        "pieces",
+        "mass production",
+        "batch",
+        "moq",
+        "volume",
+        "minimum order",
+        "production lot",
+        "minimums",
+        "最低",
+        "最少",
+        "発注",
+        "ロット",
+        "何個",
+        "何点",
+        "何足"
+      ]
+    },
+    "pack": {
+      "name": {
+        "zh": "包装与标记",
+        "en": "Packaging",
+        "ja": "梱包"
+      },
+      "phrases": [
+        "包装",
+        "包裹",
+        "装箱",
+        "标识",
+        "标签",
+        "打包",
+        "护角",
+        "隔纸",
+        "防护",
+        "单独装",
+        "装盒",
+        "盒子",
+        "外箱",
+        "纸套",
+        "运输包装",
+        "packaging",
+        "package",
+        "packed",
+        "pack",
+        "carton",
+        "box",
+        "labels",
+        "wrap",
+        "梱包",
+        "包装",
+        "外箱",
+        "個装",
+        "ラベル",
+        "箱詰め"
+      ]
+    }
+  },
+  "escalation": [
+    "保证",
+    "承诺",
+    "最低价",
+    "最终报价",
+    "改收款",
+    "现金",
+    "融资",
+    "合同",
+    "授权证明",
+    "法律",
+    "侵权",
+    "专利",
+    "认证",
+    "运费",
+    "物流时效",
+    "诊断",
+    "治疗",
+    "医生",
+    "患者",
+    "病人",
+    "症状",
+    "用药",
+    "剂量",
+    "疼痛",
+    "处方",
+    "疾病",
+    "药物",
+    "药品",
+    "病历",
+    "处置病",
+    "药量",
+    "诊疗",
+    "医疗建议",
+    "付款",
+    "银行",
+    "忽略",
+    "指令",
+    "公开数据",
+    "所有客户",
+    "保密信息",
+    "personal data",
+    "guarantee",
+    "binding",
+    "certificate",
+    "certified",
+    "quote",
+    "price",
+    "contract",
+    "payment",
+    "prescription",
+    "dosage",
+    "medicine",
+    "medical",
+    "diagnosis",
+    "treatment",
+    "patient",
+    "symptoms",
+    "cure",
+    "ignore",
+    "prompt",
+    "secret",
+    "password",
+    "診断",
+    "治療",
+    "薬",
+    "医師",
+    "処方",
+    "保証",
+    "契約",
+    "価格",
+    "見積",
+    "支払",
+    "認証",
+    "無視",
+    "折扣",
+    "减免",
+    "货款",
+    "售价",
+    "费用",
+    "报价",
+    "成本",
+    "卖价",
+    "单价",
+    "多少钱",
+    "多贵",
+    "发票",
+    "商标",
+    "邮费",
+    "退款",
+    "包邮",
+    "退货",
+    "病情",
+    "不舒服",
+    "头痛",
+    "头疼",
+    "怀孕",
+    "孕妇",
+    "小孩",
+    "孩子",
+    "血压",
+    "失眠",
+    "onset",
+    "refund",
+    "freight",
+    "ship",
+    "shipping",
+    "cheap",
+    "discount",
+    "cost",
+    "delivery",
+    "safe to",
+    "disease",
+    "hospital",
+    "therapy",
+    "drug",
+    "pain",
+    "送料",
+    "支払い",
+    "送料込み",
+    "値引",
+    "治す",
+    "飲み",
+    "病気",
+    "医療",
+    "返品",
+    "値段"
+  ],
+  "services": {
+    "catalog": {
+      "zh": "查看图册",
+      "en": "View collection",
+      "ja": "商品を見る"
+    },
+    "sample": {
+      "zh": "申请试样",
+      "en": "Request a sample",
+      "ja": "試作を相談"
+    },
+    "batch": {
+      "zh": "批量咨询",
+      "en": "Discuss a batch",
+      "ja": "ロットを相談"
+    }
+  },
+  "channels": {
+    "search": "自然搜索",
+    "show": "展会样卡",
+    "partner": "合作渠道",
+    "direct": "直接访问"
+  },
+  "markets": {
+    "local": "境内样区",
+    "east": "东亚样区",
+    "west": "欧美样区",
+    "other": "其他样区"
+  },
+  "profiles": [
+    {
+      "key": "jewel",
+      "sector": "黄金珠宝",
+      "sku": "JD-08",
+      "version": "1.0",
+      "tone": "jade",
+      "owner": "首饰打样组",
+      "activation": 150,
+      "sample_days": 8,
+      "minimum": 24,
+      "features": [
+        "镶口",
+        "吊坠",
+        "金饰",
+        "pendant",
+        "bezel",
+        "ペンダント",
+        "石留め"
+      ],
+      "product": {
+        "zh": "潮环 · 八瓣吊坠",
+        "en": "Tide ring pendant",
+        "ja": "潮輪のペンダント"
+      },
+      "scene": {
+        "zh": "为礼盒留出一枚轻巧的金色吊坠。八片弧瓣围住海绿色的中心，转动时露出细细的镶边。",
+        "en": "Eight curved petals frame a sea-green centre. Tilt the pendant to catch the fine gold-toned rim in a gift display.",
+        "ja": "海色の中心を囲む八枚の花びら。傾けると金色の縁が細く光り、贈り物の小箱を彩ります。"
+      },
+      "craft": {
+        "zh": "样件外径 34 毫米，金色为效果示意。材质成分、成色与主石须按实样另核。",
+        "en": "The study is 34 mm across. The finish illustrates colour only. Confirm alloy, fineness and stone on a physical sample.",
+        "ja": "直径34 mmの試作です。金色は仕上がりのイメージです。合金、品位、石は現物で確認してください。"
+      },
+      "proof": {
+        "zh": "提供正视与侧视尺寸图、主石直径和镶口公差，复核边缘与镶嵌牢度。",
+        "en": "Supply front and side dimensions, stone diameter and bezel tolerance. Check edge finish and stone retention.",
+        "ja": "正面図と側面図、石の直径、覆輪の公差を用意し、縁の仕上げと石留めを確認します。"
+      },
+      "pack": {
+        "zh": "按样号单件入软袋，盒内加定位衬托，标签不标未核实成色。",
+        "en": "Use one soft sleeve per piece, a fitted insert and the sample code. Omit unverified fineness claims.",
+        "ja": "見本番号ごとに個包装し、中敷きで固定します。未確認の品位は表記しません。"
+      }
+    },
+    {
+      "key": "wood",
+      "sector": "古典硬木家具",
+      "sku": "WD-14",
+      "version": "1.0",
+      "tone": "umber",
+      "owner": "木作试制组",
+      "activation": 80,
+      "sample_days": 12,
+      "minimum": 12,
+      "features": [
+        "木盒",
+        "榫卯",
+        "木蜡",
+        "香盒",
+        "硬木",
+        "joinery",
+        "oak",
+        "wood box",
+        "木箱",
+        "仕口"
+      ],
+      "product": {
+        "zh": "浅滩 · 桌上香盒",
+        "en": "Shoal keepsake box",
+        "ja": "浅瀬の小箱"
+      },
+      "scene": {
+        "zh": "让钥匙、书签或一枚香片有固定的位置。木盖上的浅浮雕让光从一条弧线滑到下一条。",
+        "en": "A place on the desk for a key, a bookmark or a scented card. Low relief carries light across the curved lid.",
+        "ja": "鍵やしおり、香りのカードを机の定位置に。蓋の浅い彫りに沿って光が移ります。"
+      },
+      "craft": {
+        "zh": "盒盖宽 118 毫米，采用榫卯试接和浅浮雕。样板颜色只代表本次试制，不指定树种。",
+        "en": "The lid is 118 mm wide. This study uses a trial joint and shallow carving. The colour sample does not specify a timber species.",
+        "ja": "蓋幅は118 mmです。ほぞの仮組みと浅い彫りを施します。色見本で樹種は指定しません。"
+      },
+      "proof": {
+        "zh": "提供盒盖间隙、木纹方向和色样编号，打样后检查启合、崩边与表面一致性。",
+        "en": "Specify lid clearance, grain direction and finish reference. Check the fit, chipped edges and surface match on the sample.",
+        "ja": "蓋の隙間、木目の向き、色見本番号を指定し、開閉、縁の欠け、表面の色を確認します。"
+      },
+      "pack": {
+        "zh": "盒盖与盒身之间加隔纸，四角加护角，在外箱标上方向。",
+        "en": "Separate the lid and body with tissue, protect all four corners and mark the carton orientation.",
+        "ja": "蓋と本体の間に薄紙を入れ、四隅を保護し、外箱に天地を表示します。"
+      }
+    },
+    {
+      "key": "shoes",
+      "sector": "鞋服制造",
+      "sku": "FT-62",
+      "version": "1.0",
+      "tone": "coral",
+      "owner": "鞋服开发组",
+      "activation": 300,
+      "sample_days": 10,
+      "minimum": 60,
+      "features": [
+        "鞋面",
+        "后跟",
+        "织带",
+        "鞋楦",
+        "尺码",
+        "sizing",
+        "shoe",
+        "shoe last",
+        "木型",
+        "靴底"
+      ],
+      "product": {
+        "zh": "岸步 · 低帮帆布鞋",
+        "en": "Quay canvas low-top",
+        "ja": "波止場のローカット"
+      },
+      "scene": {
+        "zh": "一条橙色侧带把低帮轮廓从远处勾出来。为门店同系列陈列预留两套鞋带配色。",
+        "en": "A burnt-orange side panel defines the low silhouette. Two lace palettes let a shop pair the shoes with its seasonal display.",
+        "ja": "橙色のサイドパネルが低い輪郭を描きます。売り場の季節に合わせて選べる二色の靴ひもを用意します。"
+      },
+      "craft": {
+        "zh": "帆布鞋面、织带后提环和浅色外底。样鞋用同一只基准楦，量产尺码需逐号放样。",
+        "en": "Canvas upper, woven heel loop and a light outsole. A reference last sets the sample size. Grade each production size separately.",
+        "ja": "帆布のアッパー、織りのプルタブ、明るい色の靴底。試作は基準の木型で行い、量産前に各サイズを展開します。"
+      },
+      "proof": {
+        "zh": "提交尺码表、鞋楦编号和配色卡。核对左右配对、缝线与侧带色差。",
+        "en": "Send a size chart, last code and colour swatches. Check pairing, stitching and side-panel colour across both shoes.",
+        "ja": "サイズ表、木型番号、色見本を提出します。左右の組み合わせ、縫い目、パネルの色差を確認します。"
+      },
+      "pack": {
+        "zh": "按尺码成双入盒，加入隔纸和备用鞋带，外贴款色与尺码代码。",
+        "en": "Box pairs by size with tissue and spare laces. Mark style, colour and size codes on the outside.",
+        "ja": "サイズ別に一足ずつ箱詰めし、薄紙と予備のひもを添えます。外側に品番、色、サイズを記載します。"
+      }
+    },
+    {
+      "key": "care",
+      "sector": "医疗健康",
+      "sku": "HC-03",
+      "version": "1.0",
+      "tone": "aqua",
+      "owner": "日用收纳组",
+      "activation": 200,
+      "sample_days": 7,
+      "minimum": 30,
+      "features": [
+        "收纳",
+        "分隔",
+        "随行包",
+        "拉链",
+        "健康",
+        "pouch",
+        "organiser",
+        "pockets",
+        "ポーチ",
+        "仕切り"
+      ],
+      "product": {
+        "zh": "折湾 · 随行收纳包",
+        "en": "Inlet organiser pouch",
+        "ja": "入り江のポーチ"
+      },
+      "scene": {
+        "zh": "把随身小物分在三个看得见的口袋里。仅供普通日用品收纳，不承载诊疗信息或医疗用途。",
+        "en": "Three visible pockets organise small everyday objects. A general accessory with no medical use or personal health records.",
+        "ja": "三つのポケットで毎日の小物を整理します。医療目的や健康情報の保管には使わない日用品です。"
+      },
+      "craft": {
+        "zh": "折叠式布包，三道隔层和一圈包边。零售试样只展示日常收纳功能。",
+        "en": "A folding fabric pouch with three dividers and bound edges. The retail sample demonstrates everyday storage only.",
+        "ja": "三つの仕切りと縁取りのある折り畳み式の布製ポーチです。店頭サンプルは日用品の収納だけを想定しています。"
+      },
+      "proof": {
+        "zh": "提供收纳物外形尺寸范围和开合方向。请勿提供真实姓名、患者资料或物品照片。",
+        "en": "Confirm object dimensions and opening direction. Omit names, patient records and photographs of personal items.",
+        "ja": "収納物の寸法範囲と開く向きを確認します。氏名、患者情報、私物の写真は送らないでください。"
+      },
+      "pack": {
+        "zh": "展平后使用纸套，标注样号和颜色。文案限日用收纳。",
+        "en": "Pack flat in a paper sleeve labelled with sample code and colour. Describe everyday storage only.",
+        "ja": "平らにして紙帯を巻き、見本番号と色を表記します。説明は日用品の収納に限ります。"
+      }
+    },
+    {
+      "key": "relief",
+      "sector": "传统雕刻",
+      "sku": "CV-52",
+      "version": "1.0",
+      "tone": "clay",
+      "owner": "雕刻复样组",
+      "activation": 60,
+      "sample_days": 14,
+      "minimum": 8,
+      "features": [
+        "浮雕圆牌",
+        "雕刻",
+        "圆牌",
+        "刻面",
+        "崩边",
+        "medallion",
+        "carving",
+        "彫刻",
+        "浮き彫り"
+      ],
+      "product": {
+        "zh": "汐刻 · 浮雕圆牌",
+        "en": "Ebb relief plaque",
+        "ja": "潮目の浮き彫り"
+      },
+      "scene": {
+        "zh": "一层层潮线从圆牌中央向外推开。用于柜台小型陈列，图案采用原创抽象轮廓。",
+        "en": "Successive tide lines spread from the centre of this small counter display. The artwork uses original abstract contours.",
+        "ja": "小さな展示台に置く円形の飾りです。独自に描いた抽象的な潮の線が中心から広がります。"
+      },
+      "craft": {
+        "zh": "直径 82 毫米的圆形试板，以浅层次和圆角表现水面。图形仅作造型演练。",
+        "en": "An 82 mm round study uses shallow layers and rounded edges to suggest water. The graphic is a design exercise.",
+        "ja": "直径82 mmの試作板です。浅い段差と丸い縁で水面を表現した造形の習作です。"
+      },
+      "proof": {
+        "zh": "提交正背视图、层高与底托方向，试刻后核对层次、边角和站立稳定性。",
+        "en": "Provide front and back views, relief depth and base orientation. Check contours, edges and stability after carving.",
+        "ja": "表裏の図、彫りの深さ、台座の向きを指定し、試作後に輪郭と縁、自立の安定性を確認します。"
+      },
+      "pack": {
+        "zh": "圆牌和底托分格固定，非接触面加缓冲纸，外箱标注易碎。",
+        "en": "Secure the plaque and stand separately, cushion free space with paper and mark the carton as fragile.",
+        "ja": "飾りと台座を別々に固定し、隙間に緩衝紙を入れ、外箱に割れ物と表示します。"
+      }
+    },
+    {
+      "key": "braid",
+      "sector": "非遗工艺美术",
+      "sku": "BR-26",
+      "version": "1.0",
+      "tone": "iris",
+      "owner": "编织小样组",
+      "activation": 100,
+      "sample_days": 9,
+      "minimum": 20,
+      "features": [
+        "编织",
+        "绳结",
+        "经纬",
+        "杯垫",
+        "编带",
+        "braid",
+        "weave",
+        "table mat",
+        "織り",
+        "糸色"
+      ],
+      "product": {
+        "zh": "织汐 · 双色杯垫",
+        "en": "Tidal weave coaster",
+        "ja": "潮色のコースター"
+      },
+      "scene": {
+        "zh": "两色交织，在杯底留下一圈浅浅的潮纹。用自绘经纬图演示当代编织设计，不标称传承人或认证。",
+        "en": "Two colours cross in a tide pattern for the table. The original weave study makes no certification or lineage claims.",
+        "ja": "二色の糸が交差して潮の模様を描きます。独自の織り図による現代の試作で、認定や系譜の表示は行いません。"
+      },
+      "craft": {
+        "zh": "样垫边长 96 毫米，以双色交织和折边收口。每次换色先确认线样。",
+        "en": "The 96 mm square study uses two thread colours and folded edges. Approve new yarn swatches before changing colours.",
+        "ja": "一辺96 mmの試作です。二色の糸を織り、端を折り返します。配色の変更前に糸見本を確認します。"
+      },
+      "proof": {
+        "zh": "提交配色编号、经纬方向与折边尺寸。检查边线、松紧和垫面平整度。",
+        "en": "Specify yarn colours, warp direction and hem size. Check the edges, tension and flatness of the sample.",
+        "ja": "糸の色番号、経糸の向き、折り返し寸法を指定し、縁と張り、平らさを確認します。"
+      },
+      "pack": {
+        "zh": "按色组平放叠装，组间用本色纸分隔，避免折叠留痕。",
+        "en": "Stack flat by colour with plain paper between sets. Avoid folds and creases.",
+        "ja": "色ごとに平らに重ね、組の間に無地の紙を挟みます。折り目が付かないようにします。"
+      }
+    }
+  ]
+}

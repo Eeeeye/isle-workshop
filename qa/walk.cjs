@@ -33,7 +33,7 @@ async function suite() {
     page.on('response', (r) => {
       if (r.status() >= 400) problems.push([r.status(), new URL(r.url()).pathname])
     })
-    await page.route('**/*', (route) => {
+    await page.context().route('**/*', (route) => {
       const r = route.request(),
         u = new URL(r.url())
       if (u.origin !== origin) {
@@ -53,16 +53,16 @@ async function suite() {
     const visible = (t) => T(t).waitFor({ state: 'visible' })
     const nav = async (t) => page.getByRole('link', { name: t, exact: true }).click()
     const size = (width, height = 923) => page.setViewportSize({ width, height })
-    async function check(name) {
-      await page.evaluate(() => document.fonts.ready)
-      const overflow = await page.evaluate(
+    async function check(name, target = page) {
+      await target.evaluate(() => document.fonts.ready)
+      const overflow = await target.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       )
       assert(overflow < 2, name + ': page too wide (' + overflow + 'px)')
       if (dir)
-        await page.screenshot({
+        await target.screenshot({
           path: path.join(dir, engine.name() + '-' + name + '.png'),
-          fullPage: true,
+          fullPage: target === page || engine === webkit,
         })
       layouts++
     }
@@ -296,6 +296,92 @@ async function suite() {
     await press('发布新版本')
     await visible(previous + ' → ' + updated)
     await check('equipment')
+    await size(1440, 1150)
+    await nav('企业服务')
+    await press('打样需要哪些资料？')
+    await L('.sourceBox .evidence').first().waitFor()
+    await check('evidence')
+    await press('能给最终报价吗？')
+    await visible('需转交核实')
+    await L('.verticals button').filter({ hasText: '古典硬木家具' }).click()
+    await press('独立站')
+    await F('站点语言').selectOption('en')
+    await check('newsite')
+    const landing = page.waitForEvent('popup')
+    await page.getByRole('link', { name: '打开独立站' }).click()
+    const guest = await landing
+    guest.setDefaultTimeout(12000)
+    guest.on('pageerror', (e) => problems.push(e.message.slice(0, 108)))
+    await guest.waitForLoadState()
+    assert.match(guest.url(), /\/show\/wood\/en\/.*via=show/)
+    assert.equal(
+      await guest.locator('[rel=canonical]').getAttribute('href'),
+      'https://wood.isle.example/en/',
+    )
+    const lead = guest.locator('#ask')
+    await guest.getByRole('link', { name: '日本語' }).click()
+    await guest.setViewportSize({ width: 375, height: 780 })
+    await guest.getByRole('link', { name: 'English' }).waitFor()
+    await check('site-ja', guest)
+    await guest.getByRole('link', { name: 'English' }).click()
+    await guest.waitForURL(/wood\/en\/.*via=show/)
+    await guest.setViewportSize({ width: 1440, height: 960 })
+    await guest.waitForLoadState('load')
+    await guest.locator('img').evaluate((e) => e.decode())
+    await check('site-en', guest)
+    await lead.locator('[name=service]').selectOption('sample')
+    await lead.locator('[name=market]').selectOption('west')
+    await lead.locator('[name=quantity]').fill('12')
+    await lead.locator('[name=question]').fill('What should we prepare for a sample?')
+    assert.equal(await lead.evaluate((e) => e.checkValidity()), false)
+    await lead.locator('[name=consent]').check()
+    const reply = guest.waitForResponse(
+      (x) => x.url().endsWith('/inquiries') && x.request().method() === 'POST',
+    )
+    await lead.locator('button').click()
+    const posted = await reply
+    assert.equal(posted.status(), 201)
+    const { id: leadId } = await posted.json()
+    await guest.getByText(leadId, { exact: false }).first().waitFor()
+    await guest.close()
+    await actor('sales')
+    await press('查看询盘')
+    await L('.options button').filter({ hasText: leadId }).click()
+    const prefix = '.contactGrid[data-id="' + leadId + '"]'
+    await L(prefix).waitFor()
+    assert.match(await F('审核后的答复').inputValue(), /12 calendar days/)
+    await check('inquiry')
+    const step = async (title, result) => {
+      await press(title)
+      await fill('本次跟进记录', '虚构演练 · ' + title)
+      assert(await B('确认' + title).isDisabled())
+      await F('已复核样本资料，操作仅作本机演练').check()
+      const pending = page.waitForResponse(
+        (x) => x.url().endsWith('/' + leadId + '/actions') && x.request().method() === 'POST',
+      )
+      await press('确认' + title)
+      const res = await pending,
+        row = await res.json()
+      assert.equal(res.status(), 200)
+      assert.deepEqual(
+        [row.stage, row.team, row.channel, row.lang],
+        [result, '木作试制组', 'show', 'en'],
+      )
+      await L(prefix + '[data-rev="' + row.rev + '"]').waitFor()
+    }
+    await step('审核答复', 'ready')
+    await step('登记跟进', 'followed')
+    await step('确认打样', 'sample')
+    await step('模拟成交', 'won')
+    await visible('此条询盘已归档')
+    assert.equal(await F('确认撤回并清空文字').count(), 0)
+    await press('经营看板')
+    await L('.salesScore').waitFor()
+    assert(Number(await L('.salesScore').getAttribute('data-volume')) > 0)
+    await check('metrics')
+    await size(380, 830)
+    await check('metrics-touch')
+    await size(1260)
     await nav('创意工作台')
     await visible('初判可做')
     assert.deepEqual(problems, [])

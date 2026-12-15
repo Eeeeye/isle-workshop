@@ -337,6 +337,88 @@
         "title": "Idea",
         "type": "object"
       },
+      "Inquiry": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "default": "direct",
+            "enum": [
+              "direct",
+              "partner",
+              "show",
+              "search"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "consent": {
+            "title": "Consent",
+            "type": "boolean"
+          },
+          "lang": {
+            "enum": [
+              "en",
+              "zh",
+              "ja"
+            ],
+            "title": "Lang",
+            "type": "string"
+          },
+          "market": {
+            "enum": [
+              "local",
+              "east",
+              "west",
+              "other"
+            ],
+            "title": "Market",
+            "type": "string"
+          },
+          "quantity": {
+            "maximum": 9999.0,
+            "minimum": 1.0,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "question": {
+            "maxLength": 180,
+            "minLength": 2,
+            "title": "Question",
+            "type": "string"
+          },
+          "service": {
+            "enum": [
+              "catalog",
+              "sample",
+              "batch"
+            ],
+            "title": "Service",
+            "type": "string"
+          },
+          "token": {
+            "pattern": "^[A-Za-z0-9_-]{12,60}$",
+            "title": "Token",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^[0-9a-f]{16}$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "lang",
+          "service",
+          "market",
+          "quantity",
+          "question",
+          "consent",
+          "version"
+        ],
+        "title": "Inquiry",
+        "type": "object"
+      },
       "Moderation": {
         "additionalProperties": false,
         "properties": {
@@ -522,6 +604,32 @@
         "title": "Query",
         "type": "object"
       },
+      "Question": {
+        "additionalProperties": false,
+        "properties": {
+          "lang": {
+            "default": "zh",
+            "enum": [
+              "zh",
+              "en",
+              "ja"
+            ],
+            "title": "Lang",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 180,
+            "minLength": 2,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "Question",
+        "type": "object"
+      },
       "Reference": {
         "additionalProperties": false,
         "properties": {
@@ -659,6 +767,77 @@
         "title": "Setup",
         "type": "object"
       },
+      "Update": {
+        "additionalProperties": false,
+        "properties": {
+          "checked": {
+            "title": "Checked",
+            "type": "boolean"
+          },
+          "days": {
+            "anyOf": [
+              {
+                "maximum": 60.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days"
+          },
+          "memo": {
+            "maxLength": 132,
+            "minLength": 3,
+            "title": "Memo",
+            "type": "string"
+          },
+          "reply": {
+            "anyOf": [
+              {
+                "maxLength": 650,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reply"
+          },
+          "revision": {
+            "minimum": 1.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "step": {
+            "enum": [
+              "approve",
+              "follow",
+              "sample",
+              "won",
+              "lost",
+              "erase"
+            ],
+            "title": "Step",
+            "type": "string"
+          },
+          "token": {
+            "pattern": "^[A-Za-z0-9_-]{12,60}$",
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "step",
+          "revision",
+          "memo",
+          "checked"
+        ],
+        "title": "Update",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -703,7 +882,7 @@
   },
   "info": {
     "title": "屿造 · 工艺工作站",
-    "version": "2.0.0"
+    "version": "3.0.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -1008,6 +1187,480 @@
         "summary": "Download",
         "tags": [
           "设计与复核"
+        ]
+      }
+    },
+    "/api/desks": {
+      "get": {
+        "operationId": "list_desks_api_desks_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Desks",
+        "tags": [
+          "企业知识与询盘助手"
+        ]
+      }
+    },
+    "/api/desks/{key}/answer": {
+      "post": {
+        "description": "只返回对应款号、语种和有效资料内的原句。所有草稿须复核。",
+        "operationId": "answer_api_desks__key__answer_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Answer",
+        "tags": [
+          "企业知识与询盘助手"
+        ]
+      }
+    },
+    "/api/desks/{key}/catalog.zip": {
+      "get": {
+        "description": "下载三语目录。离线只读，入口为 zh/index.html。",
+        "operationId": "download_api_desks__key__catalog_zip_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Download",
+        "tags": [
+          "三语独立站与目录包"
+        ]
+      }
+    },
+    "/api/desks/{key}/inquiries": {
+      "get": {
+        "operationId": "inbox_api_desks__key__inquiries_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Studio-Role",
+            "required": false,
+            "schema": {
+              "default": "designer",
+              "title": "X-Studio-Role",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Inbox",
+        "tags": [
+          "询盘分流、复核与跟进"
+        ]
+      },
+      "post": {
+        "description": "演练站点只接收虚构需求，响应仅含回执，不返回内部客户资料。",
+        "operationId": "capture_api_desks__key__inquiries_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Inquiry"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Capture",
+        "tags": [
+          "询盘分流、复核与跟进"
+        ]
+      }
+    },
+    "/api/desks/{key}/inquiries/{uid}": {
+      "get": {
+        "operationId": "one_api_desks__key__inquiries__uid__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Studio-Role",
+            "required": false,
+            "schema": {
+              "default": "designer",
+              "title": "X-Studio-Role",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "One",
+        "tags": [
+          "询盘分流、复核与跟进"
+        ]
+      }
+    },
+    "/api/desks/{key}/inquiries/{uid}/actions": {
+      "post": {
+        "description": "记录演练动作。确认回复只更新本地台账。",
+        "operationId": "update_api_desks__key__inquiries__uid__actions_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": {
+              "title": "Uid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Studio-Role",
+            "required": false,
+            "schema": {
+              "default": "designer",
+              "title": "X-Studio-Role",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Update"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update",
+        "tags": [
+          "询盘分流、复核与跟进"
+        ]
+      }
+    },
+    "/api/desks/{key}/metrics": {
+      "get": {
+        "operationId": "metrics_api_desks__key__metrics_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Studio-Role",
+            "required": false,
+            "schema": {
+              "default": "designer",
+              "title": "X-Studio-Role",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Metrics",
+        "tags": [
+          "询盘分流、复核与跟进"
+        ]
+      }
+    },
+    "/api/desks/{key}/notes": {
+      "get": {
+        "operationId": "notes_api_desks__key__notes_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "default": "zh",
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Notes",
+        "tags": [
+          "企业知识与询盘助手"
+        ]
+      }
+    },
+    "/api/desks/{key}/site": {
+      "get": {
+        "operationId": "manifest_api_desks__key__site_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Manifest",
+        "tags": [
+          "三语独立站与目录包"
         ]
       }
     },
@@ -1865,6 +2518,163 @@
         "summary": "Check Baseline",
         "tags": [
           "设计与复核"
+        ]
+      }
+    },
+    "/show/{key}/intake.js": {
+      "get": {
+        "operationId": "intake_script_show__key__intake_js_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Intake Script",
+        "tags": [
+          "三语独立站与目录包"
+        ]
+      }
+    },
+    "/show/{key}/poster.svg": {
+      "get": {
+        "operationId": "poster_show__key__poster_svg_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Poster",
+        "tags": [
+          "三语独立站与目录包"
+        ]
+      }
+    },
+    "/show/{key}/site.css": {
+      "get": {
+        "operationId": "sheets_show__key__site_css_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sheets",
+        "tags": [
+          "三语独立站与目录包"
+        ]
+      }
+    },
+    "/show/{key}/{lang}/": {
+      "get": {
+        "description": "打开本机预览。所有可售名称、规格与场景均为虚构。",
+        "operationId": "showcase_show__key___lang___get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "lang",
+            "required": true,
+            "schema": {
+              "title": "Lang",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Showcase",
+        "tags": [
+          "三语独立站与目录包"
         ]
       }
     }

@@ -2,7 +2,7 @@
 
 import os
 
-from . import commerce
+from . import commerce, trade
 from .http_client import call
 
 
@@ -64,3 +64,4 @@ if __name__ == "__main__":
         raise SystemExit("Use ./verify.sh to create an isolated review volume.")
     inspect()
     commerce.inspect()
+    trade.inspect()

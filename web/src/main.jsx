@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   UserRound,
+  Store,
   Feather,
   ClipboardCheck,
   SlidersHorizontal,
@@ -14,12 +15,15 @@ import { Library } from './Library'
 import { Production } from './Production'
 import './theme.css'
 import './shop.css'
+import './desk.css'
+import { Desk } from './Desk'
 
 const pages = {
   studio: ['创意工作台', Bench, Feather],
   library: ['纹样库', Library, Shapes],
   review: ['工艺复核', Review, ClipboardCheck],
   production: ['制造订单', Production, PackageCheck],
+  desk: ['企业服务', Desk, Store],
   rules: ['工位规则', Equipment, SlidersHorizontal],
 }
 function Seal() {
@@ -91,6 +95,7 @@ function Workspace({ initialCatalog }) {
     document.title = pages[page][0] + ' · 屿造'
   }, [page])
   function go(key, next = {}) {
+    if (key !== page) setMsg(null)
     select((prev) => ({ ...prev, ...next }))
     switchPage(key)
     if (location.hash !== '#' + key) location.hash = key

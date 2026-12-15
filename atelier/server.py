@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import editions, orders, rights, workbench
+from . import crm, desks, editions, orders, rights, show, workbench
 from .core import ROOT, Problem, init, unit
 
 
@@ -27,7 +27,7 @@ async def lifespan(app):
 
 app = FastAPI(
     title="屿造 · 工艺工作站",
-    version="2.0.0",
+    version="3.0.0",
     lifespan=lifespan,
     docs_url=None,
     redoc_url=None,
@@ -106,6 +106,9 @@ app.include_router(workbench.api)
 app.include_router(rights.api)
 app.include_router(editions.api)
 app.include_router(orders.api)
+app.include_router(desks.api)
+app.include_router(show.api)
+app.include_router(crm.api)
 
 
 @app.get("/", include_in_schema=False)
