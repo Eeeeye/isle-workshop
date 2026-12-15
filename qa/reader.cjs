@@ -197,6 +197,79 @@ async function run() {
       await B('《雾港来信》首集').click()
       await seek(4, 26, 36)
     }
+    await F('工艺判例').selectOption('J-08')
+    const calls = []
+    const track = (req) => {
+      if (/^https?:/.test(req.url()) && req.resourceType() !== 'media') calls.push(req.url())
+    }
+    page.on('request', track)
+    await B('自创纹样').click()
+    await B('密云').click()
+    await B('生成三款并核对工艺').click()
+    await L('.threeMotifs button').first().waitFor()
+    assert.equal(await L('.threeMotifs button').count(), 3)
+    for (const width of [320, 390, 650, 768, 1280]) {
+      await page.setViewportSize({ width, height: 770 })
+      assert(await L('.sketch').evaluate((el) => el.scrollWidth <= el.clientWidth))
+    }
+    await B('试做第 1 款').click()
+    assert.match(await L('.rulingText').innerText(), /0\.239 mm/)
+    await B('保留尺寸，改为 6 瓣').click()
+    assert.match(await L('.rulingText').innerText(), /0\.477 mm/)
+    assert.equal(await L('.ownStrip [aria-pressed=true]').count(), 1)
+    for (const width of [1440, 1280, 1024, 858, 768, 650, 390, 320]) {
+      await page.setViewportSize({ width, height: 844 })
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
+    }
+    const vector = (await checkExport(link('下载试稿 SVG'), 'isle-pattern.svg')).toString('utf8')
+    assert.equal((vector.match(/<path/g) || []).length, 6)
+    assert(!vector.includes('十二瓣') && !vector.includes('script') && !vector.includes('image'))
+    await B('切换新稿 1').click()
+    assert.match(await L('.rulingText').innerText(), /0\.239 mm/)
+    await B('试样册').click()
+    assert.equal(await F('工艺判例').inputValue(), 'J-08')
+    await B('自创纹样').click()
+    assert.equal(await F('图样描述').inputValue(), '')
+    await F('图样描述').fill('https://example.invalid')
+    await B('生成三款并核对工艺').click()
+    await L('.sketch [role=alert]').waitFor()
+    assert.equal(await L('.threeMotifs button').count(), 0)
+    await F('图样描述').fill('')
+    await L('summary').filter({ hasText: '用自有图片试一试' }).click()
+    assert.equal(await F('载入自有参考图').count(), 0)
+    await L('.imageOption input[type=checkbox]').check()
+    const image = await page.evaluate(() => {
+      const canvas = document.createElement('canvas')
+      canvas.width = 96
+      canvas.height = 96
+      const ctx = canvas.getContext('2d')
+      ctx.fillStyle = '#9f2c3e'
+      ctx.fillRect(0, 0, 96, 96)
+      ctx.fillStyle = '#ffc084'
+      ctx.fillRect(36, 14, 24, 68)
+      return canvas.toDataURL('image/png').split(',')[1]
+    })
+    await F('载入自有参考图').setInputFiles({
+      name: 'studio-example.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(image, 'base64'),
+    })
+    await L('.swatch').waitFor()
+    await B('生成三款并核对工艺').click()
+    await B('试做第 2 款').click()
+    assert.equal(await F('工艺判例').inputValue(), 'my')
+    await B('自创纹样').click()
+    assert.equal(await L('.swatch').count(), 0)
+    await B('关闭画稿').click()
+    assert.deepEqual(calls, [])
+    page.off('request', track)
+    await F('工艺判例').selectOption('W-08')
+    await B('自创纹样').click()
+    await F('图样描述').fill('青色、六瓣竹叶，圆弧')
+    await B('生成三款并核对工艺').click()
+    await B('试做第 1 款').click()
+    assert.match(await L('.display.case h1').innerText(), /新篁/)
+    assert.equal(await L('.testRow').count(), 7)
     const flat = await browser.newPage({ viewport: { width: 390, height: 844 }, locale: 'zh-CN' })
     await flat.addInitScript(() => {
       const get = HTMLCanvasElement.prototype.getContext
@@ -214,7 +287,7 @@ async function run() {
     assert.deepEqual(writes, [])
     console.log(
       engine.name(),
-      '8 widths · 18 cases and fixes · 36 inquiries · 12 checks · 4 stages · 4 exports · station · slider · no WebGL',
+      '8 widths · 18 cases and fixes · 36 inquiries · 12 checks · 4 stages · 5 exports · text, reference and rework · station · slider · no WebGL',
       includeVideo ? '· two video jumps' : '',
       'OK',
     )

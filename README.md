@@ -12,6 +12,8 @@
 
 [打开 J-08 密纹](https://eeeeye.github.io/isle-workshop/#J-08)。核对 16 mm 直径下的两道刻线，再点「保留尺寸，试用疏纹」。浏览器用公开样例按工位重算，支持旋转、调整参数、切换工位和查看验收资料。[试样册说明](docs/manual.md) · [只读实测输出](docs/baseline.txt)
 
+想自己出题，点试样册右上角的「自创纹样」。选密云，比较三款的间距。保留 16 mm 外径，把密纹改成六瓣，再切回原稿看差别。文字和自有参考图只在浏览器处理。
+
 [验收记录与分期源码](https://eeeeye.github.io/isle-workshop/#verify)　[核对 18 件原稿与 36 笔询盘](docs/manual.md)　[交验与差异登记表](docs/handover.md)
 
 ## 本地启动

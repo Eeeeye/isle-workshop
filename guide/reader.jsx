@@ -13,6 +13,7 @@ import {
   ChevronRight,
   FileCode2,
   ClipboardCheck,
+  PenLine,
   Copy,
 } from 'lucide-react'
 import { Model } from '../web/src/Model'
@@ -21,6 +22,7 @@ import { Art } from '../web/src/ui'
 import data from '../work/reader.json'
 import { measure } from './measure.cjs'
 import { Records } from './Records'
+import { Sketch, Series, rework } from './Sketch'
 import '../web/src/theme.css'
 import '../web/src/studio.css'
 import './reader.css'
@@ -39,7 +41,7 @@ const initial = () =>
     ? location.hash.slice(1)
     : 'J-01'
 const openTab = { target: '_blank', rel: 'noreferrer' }
-function Header() {
+function Header({ open }) {
   return (
     <header className="bookTop" id="top">
       <a className="brand" aria-label="屿造，返回页首" href="#top">
@@ -52,9 +54,10 @@ function Header() {
         <a href="#season">赛事资料</a>
         <a href="#verify">验收记录</a>
       </nav>
-      <a {...openTab} className="readSource" href={repo}>
-        浏览源码 <ArrowUpRight aria-hidden size={16} />
-      </a>
+      <button type="button" className="createStudy" onClick={open} aria-haspopup="dialog">
+        <PenLine size={16} />
+        自创纹样
+      </button>
     </header>
   )
 }
@@ -83,9 +86,10 @@ function SampleStrip({ r, choose }) {
     </div>
   )
 }
-function Sheet() {
+function Sheet({ modal }) {
   const [id, update] = useState(initial)
-  const r = data.samples[id]
+  const [series, changeSeries] = useState(null)
+  const r = series?.chosen || data.samples[id]
   const [values, resize] = useState(r.measure)
   const [site, setSite] = useState(r.workshop)
   const [field, setField] = useState('span')
@@ -108,6 +112,7 @@ function Sheet() {
   const choose = (i, continuity = false) => {
     const next = data.samples[i]
     if (!next) return
+    changeSeries(null)
     update(i)
     setField('span')
     if (!continuity) {
@@ -138,10 +143,29 @@ function Sheet() {
   const dense = id.endsWith('08'),
     sparse = id.endsWith('09'),
     family = id.slice(0, 2)
+  const sparseVersion = useMemo(
+    () => (series && main?.id === 'motif_gap' ? rework(data, r, site, values) : null),
+    [series, main?.id, r, site, values],
+  )
+  const pick = (draft) => changeSeries((s) => ({ ...s, chosen: draft }))
+  const accept = (rows, i) => {
+    setTouched(false)
+    setField('span')
+    changeSeries({ rows, chosen: rows[i] })
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
   const act = () => {
     if (main && main.proposal !== null) {
       setField(main.field)
       edit(main.field, main.proposal)
+    } else if (series) {
+      if (sparseVersion)
+        changeSeries((s) => ({
+          chosen: sparseVersion,
+          rows: [...s.rows.slice(0, 3), sparseVersion],
+        }))
+      else if (ok) modal.current.showModal()
+      else choose(entry[r.kind])
     } else if (!ok && sparse) {
       reset()
     } else if (!ok || dense) {
@@ -153,18 +177,36 @@ function Sheet() {
   const action =
     main?.proposal != null
       ? '把' + main.label + '改为 ' + fmt(main.proposal) + ' mm'
-      : !ok && sparse
-        ? '恢复疏纹样例'
-        : !ok || dense
-          ? '保留尺寸，试用疏纹'
-          : sparse
-            ? '保留尺寸，换回密纹'
-            : '试做 ' + family + '08 密纹'
+      : series
+        ? sparseVersion
+          ? '保留尺寸，改为 ' + sparseVersion.visual.petals + ' 瓣'
+          : ok
+            ? '再画一组纹样'
+            : '回到标准试样'
+        : !ok && sparse
+          ? '恢复疏纹样例'
+          : !ok || dense
+            ? '保留尺寸，试用疏纹'
+            : sparse
+              ? '保留尺寸，换回密纹'
+              : '试做 ' + family + '08 密纹'
   return (
     <section className="trialBook" aria-label="工艺判定" data-id={id}>
       <div className="showpiece">
         <Model visual={r.visual} measures={values} product={product} />
-        <SampleStrip r={r} choose={choose} />
+        {series ? (
+          <Series series={series} onPick={pick} restore={() => choose(id)} />
+        ) : (
+          <SampleStrip r={r} choose={choose} />
+        )}
+        <Sketch
+          windowRef={modal}
+          data={data}
+          current={r}
+          site={site}
+          values={values}
+          apply={accept}
+        />
       </div>
       <div className="measurePanel">
         <div className="panelTitle">
@@ -190,7 +232,16 @@ function Sheet() {
         <div className="chooser">
           <label>
             判例
-            <select aria-label="工艺判例" value={id} onChange={(e) => choose(e.target.value)}>
+            <select
+              aria-label="工艺判例"
+              value={series ? 'my' : id}
+              onChange={(e) => choose(e.target.value)}
+            >
+              {series && (
+                <option value="my">
+                  新稿　{r.visual.petals} 瓣{r.visual.name.split(' · ')[0]}
+                </option>
+              )}
               {parts.map((k) => (
                 <optgroup label={data.products[k].name} key={k}>
                   {cases
@@ -585,6 +636,7 @@ function Steps() {
 }
 
 function Guide() {
+  const modal = useRef(null)
   useEffect(() => {
     const route = location.hash.slice(1)
     if (['verify', 'local', 'season', 'watch'].includes(route)) {
@@ -593,15 +645,18 @@ function Guide() {
   }, [])
   return (
     <>
-      <Header />
+      <Header open={() => modal.current.showModal()} />
       <main>
-        <Sheet />
+        <Sheet modal={modal} />
         <Watch />
         <Steps />
       </main>
       <footer className="editionFoot">
         <span>屿造　·　工艺工作站试样册</span>
         <div>
+          <a {...openTab} href={repo}>
+            浏览源码
+          </a>
           <a href="reader/THIRD-PARTY.txt">依赖许可</a>
           <a href="reader/OFL.txt">字库许可</a>
           <a href="#top">

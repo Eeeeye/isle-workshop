@@ -11,6 +11,8 @@ from atelier.pattern import Idea, presentation, select_style
 from atelier.standards import CASES, EQUIPMENT, PRODUCTS, PROJECTION, RULES, assess
 
 from .records import prepare_records
+from .sampler import model
+from .sampler import results as design_results
 
 STAGE = ROOT / "work"
 PAGES = ROOT / "docs" / "reader"
@@ -56,6 +58,8 @@ def prepare():
         shutil.copyfile(ROOT / "assets" / "tide" / f, PAGES / f)
     (PAGES / "coastal-call.zip").write_bytes(archive())
     prepare_records()
+    write("studio-model.json", model())
+    write("studio-probes.json", list(design_results()))
     specimens = {}
     results = []
     for row in sorted(CASES, key=lambda r: r["id"]):

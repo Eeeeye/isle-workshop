@@ -9,6 +9,7 @@ const { measure } = require('./measure.cjs')
 const base = path.resolve(__dirname, '..'),
   root = path.join(base, 'docs'),
   out = path.join(root, 'reader')
+execFileSync(process.execPath, [path.join(__dirname, 'check.cjs')], { cwd: base, stdio: 'inherit' })
 const w = path.join(base, 'web')
 assert.equal(Object.keys(data.samples).length, 18)
 assert.equal(probes.length, 684)

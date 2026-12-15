@@ -1,0 +1,276 @@
+.bookTop .createStudy {
+  color: var(--pine);
+  border: 1px solid var(--pine);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  gap: 9px;
+  min-height: 39px;
+  padding: 0 18px;
+  font-weight: 580;
+  letter-spacing: 0.07em;
+}
+.bookTop .createStudy:hover,
+.drawNow {
+  background: var(--pine);
+  color: var(--panel);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.sketch {
+  background: var(--panel);
+  color: var(--ink);
+  padding: clamp(23px, 3.2vw, 46px);
+  width: min(604px, calc(100vw - 30px));
+  max-width: none;
+  max-height: 92dvh;
+  overflow: auto;
+  border: 0;
+  border-top: 3px solid var(--pine);
+  overscroll-behavior: contain;
+}
+.sketch::backdrop {
+  background: rgb(20 31 27 / 0.6);
+}
+.sketchHead,
+.drawNow,
+.swatch,
+.imageOption label,
+.suggested,
+.ownStrip a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.sketchHead,
+.drawNow {
+  justify-content: space-between;
+}
+.sketchHead button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+}
+.sketchHead h2 {
+  font: 700 28px/1.45 var(--serif);
+  letter-spacing: 0.08em;
+  margin: 4px 0 0;
+}
+.sketchHead small {
+  font-size: 13px;
+  color: var(--ochre);
+  font-variant-numeric: tabular-nums;
+}
+.sketch p {
+  margin: 9px 0 14px;
+  color: #58594e;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.sketch p[role='alert'] {
+  color: var(--seal);
+}
+.drawField {
+  display: grid;
+  gap: 6px;
+  color: var(--pine);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  font-weight: 630;
+  grid-template-columns: minmax(0, 1fr);
+}
+.drawField input {
+  min-width: 0;
+  background: #fffefa;
+  padding: 12px;
+  border: 1px solid var(--input);
+  font-size: 16px;
+  font-weight: 450;
+  color: var(--ink);
+  border-radius: 0;
+}
+.suggested {
+  gap: 20px;
+  color: var(--pine);
+  padding: 0.1em 0.14em 0;
+}
+.suggested button {
+  height: 39px;
+  font-size: 14px;
+}
+.suggested button:hover,
+.swatch button:hover {
+  color: var(--seal);
+}
+.imageOption {
+  border-block: 1px solid var(--line);
+  margin: 4px 0 15px;
+}
+.imageOption summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: var(--pine);
+}
+.imageOption[open] {
+  padding-bottom: 15px;
+}
+.imageOption p {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.imageOption input[type='file'] {
+  width: 100%;
+  padding: 8px 0;
+}
+.imageOption label {
+  min-height: 34px;
+  cursor: pointer;
+}
+.imageOption input[type='checkbox'] {
+  accent-color: var(--pine);
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+.swatch {
+  font-size: 13px;
+  margin-top: 8px;
+}
+.swatch button {
+  margin-left: auto;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.swatch i {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--input);
+}
+.drawNow {
+  padding: 0 18px;
+  width: 100%;
+  min-height: 46px;
+  letter-spacing: 0.06em;
+  font-size: 15px;
+}
+.drawNow:hover {
+  background: #0e2925;
+}
+.onDevice {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-top: 15px;
+}
+.trySet {
+  margin-top: 21px;
+}
+.trySet > strong {
+  font: 700 20px/1.4 var(--serif);
+  letter-spacing: 0.045em;
+}
+.trySet p {
+  margin-block: 7px 13px;
+  font-size: 13px;
+}
+.threeMotifs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.threeMotifs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 12px 2px;
+  color: var(--pine);
+  font-variant-numeric: tabular-nums;
+}
+.threeMotifs button:hover {
+  border-color: var(--pine);
+  background: var(--wash);
+}
+.threeMotifs img {
+  width: min(82%, 112px);
+  margin-bottom: 6px;
+  aspect-ratio: 1;
+}
+.threeMotifs small {
+  font-size: 13px;
+  color: #5b594f;
+}
+.threeMotifs span {
+  font-weight: 610;
+}
+.threeMotifs .limited {
+  color: var(--seal);
+}
+.ownStrip a,
+.ownStrip button.pickOld {
+  font-weight: 550;
+  line-height: 1.5;
+  color: var(--pine);
+  gap: 6px;
+  min-height: 44px;
+}
+.ownStrip a {
+  font-size: 14px;
+}
+.ownStrip button.pickOld {
+  font-family: inherit;
+  font-size: 14px;
+}
+@media (max-width: 650px) {
+  .bookTop .createStudy {
+    font-size: 13px;
+    gap: 7px;
+    min-height: 34px;
+    padding: 0 12px;
+  }
+  .sketch {
+    padding: 20px;
+    width: calc(100vw - 24px);
+  }
+  .sketchHead h2 {
+    font-size: 23px;
+  }
+  .sketchHead small {
+    font-size: 12px;
+  }
+  .threeMotifs {
+    gap: 6px;
+  }
+  .threeMotifs small {
+    font-size: 12px;
+    letter-spacing: -0.02em;
+  }
+  .ownStrip a,
+  .ownStrip button.pickOld {
+    font-size: 13px;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sketch p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  .sketch {
+    padding: 16px;
+  }
+  .threeMotifs small {
+    font-size: 11px;
+  }
+  .imageOption label,
+  .swatch {
+    font-size: 12px;
+  }
+}
