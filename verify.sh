@@ -8,6 +8,7 @@ isle_cleanup() { isle_review down -v --rmi local >/dev/null; }
 trap isle_cleanup EXIT
 trap 'exit 1' HUP INT TERM
 isle_review up --build --wait -d workshop
+isle_review exec -T workshop python -m tools.readiness
 isle_review exec -T workshop python -m tools.bench
 isle_review exec -T workshop python -m unittest discover -v
 isle_review exec -T -e ISLE_DISPOSABLE=1 workshop python -m tools.accept

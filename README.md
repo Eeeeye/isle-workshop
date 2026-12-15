@@ -2,11 +2,15 @@
 
 从“八瓣莲花，海松青与细金丝”开始，切换金饰吊坠和硬木香盒。工艺师确认图样后，可以登记许可、预售、派单、质检和分账。所有交易在本地模拟。
 
-[看一分钟操作演示](docs/tour.mp4)　[查看分期实测](docs/results.md)　[下载双语赛务材料的说明](docs/festival.md)
+[直接试做一枚吊坠](https://eeeeye.github.io/isle-workshop/)　[看一分钟操作演示](docs/tour.mp4)　[查看分期实测](docs/results.md)　[下载双语赛务材料的说明](docs/festival.md)
 
 ![工作台截图](docs/previews/studio.png)
 
 [对照验收](docs/verification.md)　[成片与角色手册](docs/cast.md)　[赛事执行包](docs/festival.md)　[驻企交付](docs/fde.md)
+
+## 先看一个工艺判断
+
+[打开 J-08 密纹](https://eeeeye.github.io/isle-workshop/#J-08)。核对 16 mm 直径下的两道刻线，再点「保留尺寸，试用疏纹」。浏览器用公开样例按工位重算，支持旋转、调整参数、切换工位和查看验收资料。[试样册说明](docs/manual.md) · [只读实测输出](docs/baseline.txt)
 
 ## 本地启动
 
@@ -43,7 +47,7 @@ docker compose up -d --build --wait workshop
 
 ## 一键验证
 
-完整验证需要 POSIX shell，在根目录执行 `./verify.sh`。脚本使用独立容器、临时端口和临时卷，不修改工作卷。
+已启动工作站时可先执行 `docker compose exec -T workshop python -m tools.readiness`，只读核验接口、判例、目录、成片与赛事包。完整验证需要 POSIX shell，在根目录执行 `./verify.sh`。脚本使用独立容器、临时端口和临时卷，不修改工作卷。
 
 | 版本 | 交付与验证 |
 | --- | --- |

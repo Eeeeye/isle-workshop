@@ -24,6 +24,8 @@ git archive fa3d0b2 | tar -x -C "$DIR"
 
 ## 当前运行检查
 
+[浏览器试样册和只读复验](manual.md)提供可操作的图样，并另外保留 684 组浏览器计算与 Python 对照的复建方法。
+
 - 根目录执行 `./verify.sh`。赛事包增加了两个测试，合计 67 项。按顺序核对 `18 cases, 10 negative · all matched`、`Ran 67 tests`、`OK`、四组接口检查、两组赛事检查、Chromium 和 WebKit 走查，最后应出现 `Isle verification complete`。
 - 两个浏览器在五档宽度实测双语资料下载，最窄 320 像素。两个 ZIP 的内容一致，解压后用评分程序重算得到 88.55、暂缓、87.15、暂缓。压缩包从独立的示例目录生成，不收集工作台记录。
 - 原生媒体解码单独在桌面浏览器和 WebKit 中核验。逐一跳转 11 镜并重播。容器内 Chromium 缺少相应解码器时检查分镜静帧，日志保留 `storyboard fallback`。WebKit 容器实测定位到 26 秒。源视频校验、字幕和复拍步骤见[样片说明](m4.md)。

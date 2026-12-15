@@ -2,7 +2,7 @@
 
 在源码根目录执行 `docker compose up -d --build --wait workshop`，打开 [工作站](http://127.0.0.1:8166/)。命令、环境与停止方法见 [README](../README.md)。建议先试做，再用 `./verify.sh` 核对。验证脚本分别使用独立的接口、Chromium、WebKit 演练库。不会下真实订单、发布内容或联系客户。
 
-[分期实测及一分钟录像索引](results.md)
+[分期实测及一分钟录像索引](results.md)　[只读复核与试样册](manual.md)
 
 ## 逐条核对
 

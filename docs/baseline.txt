@@ -1,0 +1,24 @@
+API 4.1.0 45 paths · running schema equals file
+工艺基准 18 / 18 · 反例 10
+J-01 J1 纹距 1.614 mm · 待工艺师复核
+J-02 J1 纹距 1.530 mm · cast_wall
+J-03 J1 纹距 2.013 mm · bezel_edge, gem_span
+J-04 J1 纹距 1.724 mm · chase_line, chase_depth
+J-05 J1 纹距 2.136 mm · 待工艺师复核
+J-06 J2 纹距 1.600 mm · 待工艺师复核
+J-07 J2 纹距 2.184 mm · cast_size
+J-08 J1 纹距 0.240 mm · motif_gap
+J-09 J1 纹距 1.509 mm · 待工艺师复核
+W-01 W1 纹距 4.480 mm · 待工艺师复核
+W-02 W1 纹距 4.588 mm · joint_min
+W-03 W1 纹距 4.269 mm · carve_depth
+W-04 W1 纹距 4.444 mm · carve_line, surface
+W-05 W1 纹距 11.176 mm · 待工艺师复核
+W-06 W2 纹距 2.706 mm · 待工艺师复核
+W-07 W2 纹距 7.961 mm · wood_size, joint_max
+W-08 W1 纹距 0.531 mm · motif_gap
+W-09 W1 纹距 3.339 mm · 待工艺师复核
+M3 HTTP · 6 catalog archives, 18 pages, 72 cards, language links, JSON-LD and opt-in OK
+样片 · 864 帧 22 项配套文件 SHA256 bfd91268bf9da6b882dfe636685f114120809a94051b3a282f10721186db496a
+双语赛务包 · 11 份文件 C-01 88.55 / C-02 暂缓 / C-03 87.15 / C-04 暂缓
+Read-only checks complete
