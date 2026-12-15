@@ -1,0 +1,431 @@
+.seasonHead {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(170px, 14.1vw, 242px);
+  background: #9a321f;
+  color: #ffe7c4;
+  padding: 26px clamp(21px, 3vw, 48px);
+  margin-bottom: 23px;
+  overflow: hidden;
+}
+.seasonHead .tideMark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46%;
+  height: 100%;
+  z-index: -1;
+}
+.seasonHead h1 {
+  color: #fff0d4;
+  font-size: clamp(38px, 3.9vw, 65px);
+  letter-spacing: 0.13em;
+  line-height: 1.45;
+  margin: 9px 0 11px;
+}
+.seasonHead p:first-child {
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+}
+.seasonHead p:last-child {
+  line-height: 1.75;
+  letter-spacing: 0.07em;
+}
+.seasonHead > div {
+  max-width: 56%;
+}
+.juryGrid,
+.seasonPlan,
+.trialPair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
+  gap: clamp(27px, 4vw, 62px);
+  align-items: start;
+  margin: 28px 0 65px;
+}
+.seasonPlan,
+.trialPair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.trialPair {
+  gap: 22px;
+}
+.heatLine,
+.juryButtons,
+.judgeCount,
+.scoreHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.heatLine {
+  padding: 0 0 15px;
+  border-bottom: 1px solid #887d68;
+}
+.heatLine h2,
+.seasonPlan h2 {
+  letter-spacing: 0.09em;
+  font-size: 24px;
+}
+.heatLine span,
+.judgeCount,
+.entryRoster small,
+.scoreHeading small {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.entryRoster button {
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  grid-template-columns: clamp(62px, 5.4vw, 85px) 1fr auto;
+  gap: clamp(11px, 1.6vw, 24px);
+  padding: 14px clamp(12px, 1.55vw, 22px);
+  border-bottom: 1px solid var(--line);
+}
+.entryRoster img {
+  width: 100%;
+}
+.entryRoster button:before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  content: '';
+  background: transparent;
+}
+.entryRoster button[aria-pressed='true'] {
+  background: #ece6d8;
+}
+.entryRoster button[aria-pressed='true']:before {
+  background: var(--seal);
+}
+.entryRoster button:hover {
+  background: #f0eadf;
+}
+.entryRoster h3 {
+  margin-top: 5px;
+  letter-spacing: 0.14em;
+  font-size: 21px;
+}
+.entryRoster .ruling {
+  text-align: right;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ruling b {
+  display: block;
+  color: var(--ink);
+  font:
+    23px/1.5 Georgia,
+    serif;
+}
+.entryRoster button[aria-pressed='true'] .ruling {
+  color: var(--seal);
+}
+.scorePanel {
+  background: #fcfbf6;
+  padding: 24px clamp(23px, 3.1vw, 52px) 31px;
+  border-top: 3px double #988b70;
+}
+.scoreHeading {
+  margin-bottom: 18px;
+}
+.scoreHeading > img {
+  width: clamp(117px, 10.3vw, 175px);
+}
+.scoreHeading h2 {
+  font-size: clamp(28px, 2.6vw, 43px);
+  margin: 5px 0 9px;
+  letter-spacing: 0.15em;
+}
+.scoreHeading p {
+  line-height: 1.76;
+  letter-spacing: 0.03em;
+  text-wrap: pretty;
+}
+.judgeCount {
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+  color: #5e4931;
+}
+.marks {
+  padding: 14px 0;
+}
+.marks > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) 36px minmax(65px, 1fr) 35px;
+  align-items: center;
+  gap: 13px;
+  padding: 7px 0;
+}
+.marks small {
+  text-align: right;
+  color: var(--muted);
+}
+.marks b {
+  font:
+    16px/1.4 Georgia,
+    serif;
+  text-align: right;
+}
+.marks meter {
+  appearance: none;
+  border: 0;
+  background: #eae6d9;
+  height: 5px;
+  width: 100%;
+}
+.marks meter::-webkit-meter-bar {
+  border: none;
+  height: 5px;
+  border-radius: 0;
+  background: #eae6d9;
+}
+.marks meter::-webkit-meter-optimum-value {
+  background: var(--pine);
+}
+.marks meter::-moz-meter-bar {
+  background: var(--pine);
+}
+.stopList {
+  line-height: 2;
+  padding: 18px;
+  color: var(--seal);
+  border-left: 2px solid var(--seal);
+  margin: 18px 0;
+  background: #f2e9de;
+}
+.juryButtons {
+  padding: 17px 0 12px;
+  border-top: 1px solid var(--line);
+}
+.juryButtons b {
+  font: 700 18px/1.6 var(--serif);
+  letter-spacing: 0.07em;
+  color: var(--seal);
+}
+.juryButtons span {
+  margin-left: 17px;
+}
+.agendaRow,
+.editionNotes article {
+  display: grid;
+  grid-template-columns: 102px minmax(0, 1fr);
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+  line-height: 1.8;
+}
+.agendaRow > span {
+  font:
+    19px/1.55 Georgia,
+    var(--serif);
+  color: var(--seal);
+}
+.seasonPlan h2 {
+  margin: 0 0 18px;
+}
+.seasonPlan h3 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+.editionNotes article {
+  padding: 13px 0;
+  grid-template-columns: 70px 1fr;
+}
+.editionNotes p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.briefTracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 0 0 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.briefTracks p {
+  line-height: 1.8;
+}
+.trialPair .sourceRow small {
+  margin: 3px 0;
+  display: block;
+}
+@media (min-width: 1101px) and (max-width: 1410px) {
+  .top nav {
+    gap: clamp(17px, 1.95vw, 32px);
+  }
+}
+@media (max-width: 1030px) {
+  .juryGrid {
+    grid-template-columns: 0.91fr 1.09fr;
+    gap: 22px;
+  }
+  .entryRoster button {
+    column-gap: 12px;
+    padding: 15px 12px;
+  }
+  .marks > div {
+    grid-template-columns: 1fr 34px minmax(54px, 0.46fr) 32px;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .scoreHeading > img {
+    width: 104px;
+  }
+  .agendaRow {
+    grid-template-columns: 87px 1fr;
+  }
+}
+@media (max-width: 830px) {
+  .juryGrid,
+  .seasonPlan,
+  .trialPair {
+    grid-template-columns: 100%;
+  }
+  .entryRoster {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .heatLine {
+    grid-column: 1/-1;
+  }
+  .entryRoster button {
+    grid-template-columns: 54px 1fr auto;
+  }
+  .marks > div {
+    grid-template-columns: minmax(0, 1.4fr) 36px 1fr 42px;
+  }
+}
+@media (max-width: 650px) {
+  .seasonHead {
+    padding: 20px 17px 18px;
+    margin-bottom: 16px;
+  }
+  .seasonHead > div {
+    max-width: none;
+  }
+  .seasonHead p:first-child {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+  .seasonHead h1 {
+    font-size: 34px;
+    margin: 10px 0;
+  }
+  .seasonHead p:last-child {
+    max-width: 60%;
+    font-size: 12px;
+  }
+  .seasonHead .tideMark {
+    width: 37%;
+    height: 79%;
+    top: auto;
+    bottom: 0;
+  }
+  .juryGrid,
+  .seasonPlan,
+  .trialPair {
+    margin: 20px 0 40px;
+    gap: 22px;
+  }
+  .heatLine {
+    align-items: baseline;
+  }
+  .heatLine span {
+    font-size: 12px;
+  }
+  .heatLine h2,
+  .seasonPlan h2 {
+    font-size: 21px;
+  }
+  .entryRoster button {
+    padding: 12px 7px;
+    grid-template-columns: 44px 1fr;
+    gap: 7px;
+  }
+  .entryRoster button img {
+    grid-row: 1/3;
+  }
+  .entryRoster h3 {
+    font-size: 18px;
+    margin: 1px 0;
+  }
+  .entryRoster small {
+    font-size: 11px;
+  }
+  .entryRoster .ruling {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    font-size: 11px;
+    flex-wrap: wrap;
+    line-height: 1.5;
+  }
+  .entryRoster .ruling b {
+    font-size: 14px;
+  }
+  .scorePanel {
+    padding: 17px;
+  }
+  .scoreHeading p {
+    font-size: 13px;
+  }
+  .scoreHeading > img {
+    width: 28%;
+  }
+  .marks > div {
+    grid-template-columns: 1fr 32px 26% 29px;
+    gap: 8px;
+  }
+  .juryButtons b {
+    font-size: 16px;
+  }
+  .juryButtons span {
+    margin-left: 7px;
+    font-size: 13px;
+  }
+  .agendaRow {
+    grid-template-columns: 73px 1fr;
+    gap: 10px;
+  }
+  .agendaRow span {
+    font-size: 16px;
+  }
+  .trialPair .proofHeader,
+  .trialPair .stack > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 389px) {
+  .entryRoster button {
+    grid-template-columns: 37px 1fr;
+    gap: 5px;
+  }
+  .entryRoster button img {
+    grid-row: 1;
+  }
+  .entryRoster .ruling {
+    grid-column: 1/-1;
+    justify-content: center;
+  }
+  .seasonHead h1 {
+    font-size: 29px;
+  }
+  .marks > div {
+    font-size: 12px;
+  }
+  .juryButtons {
+    flex-wrap: wrap;
+  }
+}

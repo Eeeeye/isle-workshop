@@ -1,0 +1,1 @@
+"""Offline miniature animation workshop."""

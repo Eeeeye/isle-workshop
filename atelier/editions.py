@@ -157,6 +157,16 @@ def create(c, form, actor):
         if form.mode == "custom":
             require(form.capacity == 1, "参与式定制仅限本稿一件")
     grant = production_right(c, design, form.mode, form.market, target_day(form.model_dump()))
+    permit = grant.get("permit", {})
+    if permit.get("trial"):
+        require(
+            form.mode == "limited" and form.capacity <= permit["limit"],
+            "联名数量超过赛稿许可",
+            "scope",
+            409,
+        )
+        prior = c.execute("SELECT 1 FROM editions WHERE design=?", (form.design,)).fetchone()
+        require(not prior, "该赛稿已登记限量款，不得拆单扩大数量", "scope", 409)
     uid = code("E")
     phase = "awaiting" if form.mode == "limited" else "live"
     terms = {

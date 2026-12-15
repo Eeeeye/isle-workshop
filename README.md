@@ -4,6 +4,8 @@
 
 ![工作台截图](docs/previews/studio.png)
 
+[对照验收](docs/verification.md)　[成片与角色手册](docs/cast.md)　[赛事执行包](docs/festival.md)　[驻企交付](docs/fde.md)
+
 ## 本地启动
 
 安装并运行支持 `--wait` 的 Docker Compose v2。第一次构建需要联网获取基础镜像和锁定的依赖。进入仓库根目录执行
@@ -29,6 +31,16 @@ docker compose up -d --build --wait workshop
 
 打开「企业服务」，在黄金珠宝和古典硬木家具间切换，问“打样需要哪些资料？”。选择木作「独立站」的英文页，提交一条数量为 12 的虚构试样咨询。回到「询盘跟进」，切换业务专员，凭回执查看依据、审核答复、记录试样及查看经营看板。[完整走查](docs/m3.md) · [驻企手册](docs/fde.md) · [一企一档试填](docs/fde-wood.md)
 
+## 从样片到试样
+
+打开「海上剧场」，点第 09 镜，核对纸船上的两枚章纹和角色胸章。在「样片复核」确认音画版本，切换内容复核审核。通过后可在「衍生试样」登记四类样品及退修。首集 36 秒，11 镜，双语字幕。[观看样片](assets/tide/inlet.mp4) · [工作流](docs/m4.md) · [许可模板](docs/license-form.md) · [质量规范](docs/samples.md)
+
+## 从赛事到限量款
+
+在「共创赛事」比较两件试样候选和两件暂缓的原因。选 C-03，带入工作台复核，回到试制席位验样。终评入选后仍需独立许可和工厂确认。首件联名编号可追溯到许可、图样与订单。[赛程、评分及传播](docs/festival.md)
+
+## 一键验证
+
 完整验证需要 POSIX shell，在根目录执行 `./verify.sh`。脚本使用独立容器、临时端口和临时卷，不修改工作卷。
 
 | 版本 | 交付与验证 |
@@ -36,6 +48,7 @@ docker compose up -d --build --wait workshop
 | M1 | [设计、工艺判定、角色复核、工位变更](docs/m1.md) |
 | M2 | [纹样授权、三种交易、制造进度与台账](docs/m2.md) |
 | M3 | [六行业知识与派发、三语站点、询盘跟进](docs/m3.md) |
+| M4 | [双角色、完整短剧、复核和衍生试样](docs/m4.md) · [赛事及联名](docs/festival.md) |
 
 [运行边界与部署](docs/run.md) · [接口字段](openapi.json) · [合成案例](config/concepts.json) · [工艺规则](config/standards.json)
 

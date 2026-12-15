@@ -1,0 +1,775 @@
+.filmPage {
+  --lamp: #f3ce91;
+  --fog: #b6c3c3;
+  --dusk: #142328;
+  --golden-line: 1px solid #ecd7b437;
+}
+.screening {
+  color: #fef5e2;
+  background: #111d22;
+  font-variant-numeric: tabular-nums;
+}
+.cinemagrid {
+  max-width: 2020px;
+  margin: 0 auto;
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: minmax(0, 2.36fr) minmax(332px, 1fr);
+}
+.moving {
+  background: #060e12;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.moving video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  outline-offset: -3px;
+}
+.noMedia {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  background: #111d22dd;
+  padding: 8px;
+  text-align: center;
+  font-size: 13px;
+}
+.sleeve {
+  min-width: 0;
+  padding: clamp(25px, 2.3vw, 46px) clamp(24px, 3.15vw, 62px) clamp(15px, 1.45vw, 31px);
+  display: flex;
+  flex-direction: column;
+  background: var(--dusk);
+}
+.featureHead {
+  flex: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.imprint,
+.filmButtons,
+.downloads,
+.episode,
+.downloads a,
+.flip,
+.movieTime,
+.cueLine,
+.jumpCuts {
+  display: flex;
+  align-items: center;
+}
+.imprint {
+  color: var(--lamp);
+  font: 700 clamp(12px, 0.92vw, 17px)/1.5 var(--serif);
+  letter-spacing: 0.13em;
+}
+.imprint i {
+  width: clamp(20px, 3.1vw, 52px);
+  height: 1px;
+  background: #e5bf81a1;
+  margin-inline: 13px;
+}
+.featureHead h1,
+.featureHead h2 {
+  color: inherit;
+  line-height: 1.2;
+}
+.featureHead h1 {
+  margin: clamp(21px, 2vw, 44px) 0 10px;
+  font-size: clamp(45px, 4.7vw, 94px);
+  letter-spacing: 0.098em;
+}
+.episode {
+  gap: 17px;
+  align-items: baseline;
+}
+.episode h2 {
+  font-size: clamp(20px, 1.7vw, 38px);
+  letter-spacing: 0.18em;
+}
+.episode span {
+  color: var(--lamp);
+  font:
+    italic clamp(18px, 1.44vw, 27px)/1.3 Georgia,
+    serif;
+}
+.premise {
+  color: #d4dcda;
+  font-size: clamp(14px, 1.055vw, 21px);
+  line-height: 1.94;
+  text-wrap: pretty;
+  margin: clamp(18px, 2vw, 34px) 0;
+  letter-spacing: 0.055em;
+}
+.filmButtons {
+  gap: 20px;
+  margin: 6px 0 clamp(23px, 2.9vw, 55px);
+}
+.flip {
+  background: var(--lamp);
+  color: #2f2515;
+  justify-content: center;
+  gap: 9px;
+  height: clamp(44px, 3.28vw, 68px);
+  min-width: clamp(121px, 9.2vw, 182px);
+  font-weight: 630;
+  font-size: clamp(14px, 1.04vw, 20px);
+  letter-spacing: 0.13em;
+}
+.flip:hover {
+  background: #ffe3b4;
+}
+.movieTime {
+  gap: 0.6em;
+  letter-spacing: 0.04em;
+  font:
+    clamp(12px, 0.95vw, 17px)/1.4 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.movieTime i {
+  color: #e3cc9d9e;
+}
+.downloads {
+  border-top: var(--golden-line);
+  color: var(--fog);
+  gap: 5px 16px;
+  flex-wrap: wrap;
+  padding-top: clamp(11px, 1.1vw, 23px);
+  font-size: clamp(12px, 0.883vw, 16px);
+}
+.downloads span {
+  margin-left: auto;
+}
+.downloads a {
+  gap: 4px;
+  min-height: 30px;
+  color: inherit;
+}
+.downloads a:hover {
+  color: var(--lamp);
+  text-decoration: underline;
+}
+.filmError {
+  color: var(--lamp);
+  margin-bottom: 16px;
+}
+.spool {
+  max-width: 2020px;
+  padding: 0 var(--folio) 19px;
+  margin: auto;
+}
+.projectionNotes {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+  min-height: 66px;
+  font-size: clamp(13px, 1vw, 17px);
+}
+.cueLine {
+  gap: 14px;
+  line-height: 1.4;
+}
+.cueLine span {
+  font-size: 0.91em;
+  color: var(--lamp);
+  letter-spacing: 0.12em;
+}
+.cueLine b {
+  letter-spacing: 0.1em;
+  font: 700 clamp(15px, 1.21vw, 22px)/1.4 var(--serif);
+}
+.cueLine i {
+  font-size: 0.92em;
+  font-style: normal;
+  color: var(--fog);
+  padding-left: 16px;
+  border-left: var(--golden-line);
+}
+.projectionNotes p {
+  color: #d8dfdf;
+}
+.jumpCuts {
+  gap: 7px;
+}
+.jumpCuts button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 33px;
+  border: var(--golden-line);
+}
+.jumpCuts button:hover:not(:disabled) {
+  color: var(--lamp);
+  border-color: var(--lamp);
+}
+.jumpCuts button:disabled {
+  opacity: 0.36;
+}
+.cuts {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  gap: clamp(7px, 0.7vw, 16px);
+  grid-auto-columns: minmax(96px, 1fr);
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: #636f70 transparent;
+  scrollbar-width: thin;
+  padding: 0 0 4px;
+}
+.cuts button {
+  display: block;
+  min-width: 0;
+  position: relative;
+  color: var(--fog);
+  text-align: left;
+}
+.cuts img {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0.71;
+  transition: opacity 0.16s;
+}
+.cuts button:focus-visible {
+  outline-offset: -2px;
+}
+.cuts button[aria-pressed='true'] img,
+.cuts button:hover img {
+  opacity: 1;
+}
+.cuts button[aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 16/9;
+  box-shadow: inset 0 0 0 2px var(--lamp);
+  pointer-events: none;
+  z-index: 1;
+}
+.cuts span {
+  display: block;
+  margin-top: 7px;
+  font-size: clamp(12px, 0.88vw, 16px);
+  white-space: nowrap;
+}
+.cuts b {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  margin-right: 0.62em;
+  letter-spacing: 0.065em;
+}
+.cuts button[aria-pressed='true'],
+.cuts button:hover {
+  color: var(--lamp);
+}
+.filmIndex {
+  padding: 23px 0 62px;
+}
+.filmIndex .areaTabs {
+  gap: 7px clamp(18px, 3.2vw, 53px);
+  margin-bottom: 29px;
+}
+.filmIndex .areaTabs button {
+  font-weight: 600;
+  padding: 9px 0 15px;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+.filmIndex .areaTabs button[aria-pressed='true'] {
+  color: var(--seal);
+  border-color: var(--seal);
+}
+.castLibrary header,
+.directions,
+.pairNote a,
+.castText a {
+  display: flex;
+  align-items: center;
+}
+.castLibrary header {
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 22px;
+}
+.castLibrary h2,
+.runBook h2 {
+  font-size: clamp(24px, 2vw, 36px);
+  letter-spacing: 0.1em;
+}
+.directions button {
+  padding: 8px 18px;
+  border: 1px solid var(--input);
+  margin-left: -1px;
+}
+.directions button[aria-pressed='true'] {
+  background: var(--pine);
+  color: white;
+  border-color: var(--pine);
+}
+.directions button[aria-pressed='false']:hover {
+  background: var(--wash);
+}
+.castPair,
+.filmColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--folio);
+}
+.castPair article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.21fr) minmax(0, 1fr);
+  gap: clamp(15px, 2vw, 35px);
+  align-items: center;
+}
+.castPair img,
+.pairNote img,
+.scriptBook img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.castPair img {
+  background: #ebe3d4;
+}
+.castText {
+  line-height: 1.8;
+}
+.castText p {
+  margin-top: 5px;
+  font-size: clamp(13px, 1vw, 15px);
+}
+.castText .gift {
+  color: var(--seal);
+  letter-spacing: 0.17em;
+  font: 700 13px/1.65 var(--serif);
+}
+.castText h3 {
+  font-size: clamp(22px, 2.3vw, 38px);
+  letter-spacing: 0.1em;
+  margin: 10px 0 12px;
+}
+.castText h3 span {
+  font:
+    italic 0.64em/1.4 Georgia,
+    serif;
+  letter-spacing: 0;
+  color: var(--ochre);
+}
+.castText a,
+.pairNote a {
+  width: fit-content;
+  color: var(--pine);
+  gap: 6px;
+  margin-top: 15px;
+  padding: 5px 0 4px;
+  font-size: 13px;
+  border-bottom: 1px solid currentColor;
+}
+.pairNote {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--folio);
+  border-top: 1px solid var(--line);
+  margin-top: var(--folio);
+  padding-top: var(--folio);
+}
+.pairNote p {
+  line-height: 2;
+  max-width: 33em;
+  margin: 15px 0;
+}
+.scriptBook article {
+  display: grid;
+  grid-template-columns: minmax(195px, 1fr) 1fr 1.6fr;
+  gap: 20px var(--folio);
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.8;
+}
+.scriptBook article:first-child {
+  padding-top: 0;
+}
+.scriptBook article > button {
+  position: relative;
+}
+.scriptBook button span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  min-height: 30px;
+  background: #142328ec;
+  color: var(--lamp);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 13px;
+  font:
+    13px/1.6 ui-monospace,
+    Menlo,
+    monospace;
+}
+.scriptBook button:hover span {
+  background: #732d1e;
+  color: #fff;
+}
+.scriptBook h3,
+.runBook h3 {
+  letter-spacing: 0.08em;
+  font-size: 19px;
+}
+.scriptBook small {
+  display: block;
+  color: var(--seal);
+  margin: 6px 0 9px;
+}
+.lineBook [lang='en'] {
+  font:
+    italic 17px/1.5 Georgia,
+    serif;
+}
+.lineBook > div {
+  margin-bottom: 12px;
+}
+.lineBook .cueText {
+  font-size: 13px;
+  color: var(--muted);
+}
+.filmColumns {
+  align-items: start;
+  gap: clamp(18px, 2vw, 32px);
+}
+.filmColumns > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.runBook ol {
+  list-style: none;
+  padding: 7px 0;
+}
+.runBook li {
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.runBook li > span {
+  font:
+    24px/1 Georgia,
+    serif;
+  color: var(--seal);
+}
+.runBook li p,
+.sourceRow p {
+  margin-top: 8px;
+  line-height: 1.8;
+}
+.sourceRow {
+  border-top: 1px solid var(--line);
+  padding: 17px 0;
+}
+.sourceRow small {
+  color: var(--muted);
+  margin-left: 11px;
+}
+@media (max-width: 1170px) {
+  .sleeve {
+    padding: 20px 25px 13px;
+  }
+  .featureHead h1 {
+    font-size: 43px;
+    margin: 16px 0 9px;
+  }
+  .premise {
+    margin: 14px 0;
+    line-height: 1.75;
+  }
+  .filmButtons {
+    margin: 4px 0 15px;
+  }
+  .downloads {
+    padding-top: 7px;
+    gap: 4px 10px;
+  }
+  .castPair {
+    gap: 24px;
+  }
+  .castPair article {
+    grid-template-columns: 1fr 1.2fr;
+  }
+  .castText {
+    line-height: 1.62;
+  }
+  .castText h3,
+  .castText a {
+    margin: 6px 0;
+  }
+}
+@media (max-width: 955px) {
+  .cinemagrid {
+    grid-template-columns: 1fr;
+  }
+  .sleeve {
+    display: grid;
+    grid-template-columns: 1fr minmax(191px, 35%);
+    column-gap: 30px;
+    align-items: center;
+    padding: 25px var(--folio) 22px;
+  }
+  .imprint {
+    margin-bottom: 8px;
+  }
+  .featureHead {
+    grid-row: span 2;
+    display: block;
+  }
+  .featureHead h1 {
+    display: inline;
+    font-size: 34px;
+    margin: 0 20px 0 0;
+  }
+  .episode {
+    display: inline-flex;
+  }
+  .episode h2 {
+    font-size: 19px;
+  }
+  .premise {
+    margin: 9px 0 0;
+    font-size: 14px;
+  }
+  .filmButtons,
+  .downloads {
+    margin: 0;
+    align-self: end;
+  }
+  .downloads {
+    align-self: start;
+    margin-top: 12px;
+  }
+  .filmError {
+    grid-column: span 2;
+    margin-top: 12px;
+  }
+  .downloads span {
+    margin-left: 0;
+  }
+  .projectionNotes {
+    gap: 10px 16px;
+    grid-template-columns: 1fr auto;
+    padding: 14px 0;
+  }
+  .projectionNotes p {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .castPair article {
+    grid-template-columns: 1fr;
+  }
+  .castText {
+    line-height: 1.8;
+  }
+  .castText p {
+    font-size: 14px;
+  }
+  .pairNote {
+    grid-template-columns: 1fr 1fr;
+  }
+  .scriptBook article {
+    grid-template-columns: minmax(160px, 0.84fr) 1fr 1.26fr;
+    gap: 20px;
+  }
+  .filmColumns {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 735px) {
+  .sleeve {
+    display: block;
+    padding: 22px var(--folio) 11px;
+  }
+  .filmButtons {
+    margin: 16px 0;
+    justify-content: space-between;
+  }
+  .downloads {
+    margin: 0;
+    gap: 5px 17px;
+  }
+  .downloads span {
+    margin-left: auto;
+  }
+  .imprint {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+  .episode {
+    gap: 10px;
+  }
+  .episode span {
+    font-size: 16px;
+  }
+  .featureHead h1 {
+    font-size: 30px;
+    margin-right: 14px;
+    letter-spacing: 0.06em;
+  }
+  .premise {
+    font-size: 13px;
+  }
+  .spool {
+    padding-bottom: 15px;
+  }
+  .cueLine {
+    gap: 10px;
+  }
+  .cueLine i {
+    display: none;
+  }
+  .jumpCuts button {
+    width: 36px;
+    height: 36px;
+  }
+  .projectionNotes {
+    gap: 5px 12px;
+  }
+  .projectionNotes p {
+    line-height: 1.55;
+    font-size: 13px;
+  }
+  .cuts {
+    grid-auto-columns: minmax(99px, 26%);
+  }
+  .filmIndex {
+    width: 100%;
+    padding: 9px var(--folio) 44px;
+  }
+  .filmIndex .areaTabs {
+    justify-content: space-between;
+    gap: 3px 8px;
+    flex-wrap: wrap;
+    margin: 0 0 24px;
+  }
+  .filmIndex .areaTabs button {
+    font-size: 13px;
+    letter-spacing: 0;
+    padding: 13px 0;
+  }
+  .castPair,
+  .pairNote {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .castPair article {
+    grid-template-columns: minmax(0, 0.97fr) minmax(0, 1fr);
+    gap: 18px;
+  }
+  .castLibrary header {
+    gap: 6px;
+  }
+  .castLibrary h2 {
+    font-size: 21px;
+  }
+  .directions button {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+  .castText p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .castText h3 {
+    font-size: 24px;
+  }
+  .castText a {
+    font-size: 12px;
+    margin-bottom: 0;
+  }
+  .pairNote {
+    gap: 18px;
+    padding-top: 25px;
+    margin-top: 30px;
+  }
+  .pairNote p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 10px 0;
+  }
+  .scriptBook article {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .lineBook {
+    grid-column: 1/-1;
+  }
+  .lineBook .cueText {
+    border-left: 2px solid var(--ochre);
+    padding-left: 12px;
+  }
+  .filmColumns .card {
+    padding: 17px;
+  }
+  .runBook li {
+    gap: 14px;
+  }
+  .runBook li h3 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 375px) {
+  .featureHead h1 {
+    font-size: 27px;
+  }
+  .episode h2 {
+    font-size: 16px;
+  }
+  .episode span {
+    font-size: 14px;
+  }
+  .downloads {
+    gap: 5px 8px;
+  }
+  .directions button {
+    padding: 8px 11px;
+  }
+  .castPair article {
+    gap: 13px;
+  }
+  .filmIndex .areaTabs button {
+    font-size: 12px;
+  }
+  .scriptBook article {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stillFrame {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  transform: translateY(-50%);
+}
+@media (max-width: 350px) {
+  .filmIndex .areaTabs {
+    gap: 4px;
+  }
+  .filmIndex .areaTabs button {
+    letter-spacing: -0.02em;
+  }
+}

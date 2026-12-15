@@ -69,6 +69,15 @@ def describe(c, row, detail=False):
     current = shop(c, row["shop"])
     revision = current.pop("revision")
     result["outdated"] = formula(row["kind"], current, revision) != result["report"]["standard"]
+    entry = c.execute(
+        """SELECT t.id,t.entry,t.state,t.cap,m.permit,m.state AS review FROM festival_trials t
+       LEFT JOIN motif_licenses m ON m.design=t.design WHERE t.design=?""",
+        (row["id"],),
+    ).fetchone()
+    if entry:
+        result["festival"] = {k: entry[k] for k in ("id", "entry", "state", "cap", "review")}
+        if entry["permit"]:
+            result["festival"]["limit"] = json.loads(entry["permit"])["limit"]
     if detail:
         result["visual"] = presentation(result["style"])
         result["history"] = trail(c, row["id"])

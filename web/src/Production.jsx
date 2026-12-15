@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { TicketSheet } from './TicketSheet'
 import {
   ArrowRight,
   PackagePlus,
@@ -112,10 +113,10 @@ function Compose({ app, production, row }) {
   const designer = row.owner === 'designer'
   const { submit, busy, error } = useAction(app.notify)
   const prod = app.catalog.products[row.kind]
-  const [mode, setMode] = useState(designer ? 'presale' : 'custom')
+  const [mode, setMode] = useState(row.festival ? 'limited' : designer ? 'presale' : 'custom')
   const [title, setTitle] = useState(row.style.name + ' ' + prod.name)
   const [price, setPrice] = useState((prod.cost / 100).toFixed(2))
-  const [capacity, limit] = useState(designer ? 12 : 1),
+  const [capacity, limit] = useState(row.festival?.limit || (designer ? 12 : 1)),
     [goal, setGoal] = useState(3)
   const [lead, days] = useState(prod.lead)
   const [territory, area] = useState('local')
@@ -132,6 +133,7 @@ function Compose({ app, production, row }) {
     Number(lead) < prod.lead ||
     !Number.isInteger(+lead) ||
     +capacity < 1 ||
+    (row.festival && (row.festival.review !== 'valid' || +capacity > row.festival.limit)) ||
     (mode === 'presale' && (!cutoff || +capacity < +goal || +goal < 2)) ||
     title.trim().length < 2
   const send = () =>
@@ -180,10 +182,25 @@ function Compose({ app, production, row }) {
         <Notice>参考图的使用确认仅覆盖构思。请先将该稿件登记并获得生产许可。</Notice>
       )}
       <div className="fieldGrid">
+        {row.festival && (
+          <div className="quiet">
+            <b>赛稿 {row.festival.entry}</b>
+            <p>
+              {row.festival.review === 'valid'
+                ? '仅可登记一款，上限 ' + row.festival.limit + ' 件。'
+                : '完成试制、终评及独立许可审校后可登记。'}
+            </p>
+            <Btn tone="paper" onClick={() => app.go('festival', { entryCode: row.festival.entry })}>
+              查看赛稿
+            </Btn>
+          </div>
+        )}
         <Field name="共创方式">
           <Select
             name="共创方式"
-            options={Object.entries(offerModes).filter(([k]) => production.modes[k].owner === row.owner)}
+            options={Object.entries(offerModes).filter(
+              ([k]) => production.modes[k].owner === row.owner && (!row.festival || k === 'limited'),
+            )}
             value={mode}
             onChange={(v) => {
               setMode(v)
@@ -542,7 +559,7 @@ function OrderState({ row, config }) {
 function Book({ row, production }) {
   const amount = row.balances.held
   return (
-    <Card title="订单台账" tag={<ReceiptText size={19} />}>
+    <Card className="bookCard" title="订单台账" tag={<ReceiptText size={19} />}>
       <div className="balance">
         <div>
           <small>订单金额</small>
@@ -788,7 +805,10 @@ function OrderDetails({ app, production, row }) {
               {row.id} · {row.placed.slice(0, 10)}
             </small>
           </div>
-          <OrderState row={row} config={production} />
+          <aside className="slipLink">
+            <OrderState row={row} config={production} />
+            <TicketSheet key={row.id} row={row} app={app} production={production} />
+          </aside>
         </div>
         <Progress status={row.status} />
         {row.late && <Notice>已超过约定交付日，可按约定协商或发起争议。</Notice>}
@@ -797,15 +817,19 @@ function OrderDetails({ app, production, row }) {
         <div className="stack">
           <Ticket app={app} row={row} />
           <Collection row={row} />
-          <Card title="订单时间线">
-            <History rows={row.history} />
-          </Card>
         </div>
         <div className="stack stepSide">
           <Decision app={app} row={row} production={production} key={row.rev} />
           <Book row={row} production={production} />
         </div>
       </div>
+      <Card
+        title="订单时间线"
+        className="orderHistory"
+        tag={<span className="quiet">共 {row.history.length} 项</span>}
+      >
+        <History rows={row.history} />
+      </Card>
     </div>
   )
 }

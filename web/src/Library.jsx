@@ -48,6 +48,12 @@ function Permit({ row, rules, app }) {
       items={[
         ['许可来源', p.source],
         ['权利人', p.holder],
+        ...(p.trial
+          ? [
+              ['试样记录', p.trial],
+              ['联名上限', p.limit + ' 件'],
+            ]
+          : []),
         ['凭证', p.certificate],
         ['有效期', p.start + ' — ' + p.end],
         ['地域', rules.territories[p.territory]],
@@ -253,6 +259,7 @@ function NewEntry({ app, rules }) {
   const { value: rows, error } = useData('designs?limit=80', app.seq)
   const [design, choose] = useState(app.focus.original || '')
   const [title, name] = useState('')
+  const [cap, limit] = useState('')
   const [summary, explain] = useState('')
   const [data, set] = useState({
     source: '',
@@ -266,7 +273,13 @@ function NewEntry({ app, rules }) {
   })
   const { busy, submit } = useAction(app.notify)
   if (!rows) return <Waiting error={error} />
-  const originals = rows.filter((r) => r.status === 'approved' && !r.outdated && !r.source_asset)
+  const originals = rows.filter(
+    (r) =>
+      r.status === 'approved' &&
+      !r.outdated &&
+      !r.source_asset &&
+      (!r.festival || r.festival.state === 'winner'),
+  )
   const current = originals.find((r) => r.id === design) || originals[0]
   if (!current)
     return (
@@ -278,17 +291,19 @@ function NewEntry({ app, rules }) {
       </Blank>
     )
   const products = names(app.catalog.products)
+  const trial = current.festival
   function sample() {
+    if (trial) limit(String(trial.cap))
     name('潮间带 · ' + current.style.name)
     explain('虚构演练，使用自制纹样完成本次登记')
     set({
-      source: '演练图册 · 自制样稿',
+      source: trial ? trial.entry + ' · 独立限量授权演练凭证' : '演练图册 · 自制样稿',
       holder: '虚构美术工作室',
       certificate: 'TEST-' + current.id,
       start: dateIn(0),
       end: dateIn(365),
       territory: 'local',
-      uses: ['display', 'adapt', 'custom'],
+      uses: trial ? ['display', 'limited'] : ['display', 'adapt', 'custom'],
       kinds: [current.kind],
     })
   }
@@ -297,7 +312,12 @@ function NewEntry({ app, rules }) {
       const row = await request('library', {
         method: 'POST',
         role: app.role,
-        body: { title, summary, design: current.id, permit: data },
+        body: {
+          title,
+          summary,
+          design: current.id,
+          permit: trial ? { ...data, trial: trial.id, limit: +cap } : data,
+        },
       })
       app.go('library', { library: 'manage', entry: row.id })
     }, '已提交许可，复核前不会开放使用')
@@ -309,7 +329,16 @@ function NewEntry({ app, rules }) {
     data.holder.trim().length < 2 ||
     !data.certificate ||
     !data.uses.length ||
-    !data.kinds.length
+    !data.kinds.length ||
+    (trial &&
+      (!Number.isInteger(+cap) ||
+        +cap < 1 ||
+        +cap > trial.cap ||
+        data.kinds.length !== 1 ||
+        !data.kinds.includes(current.kind) ||
+        data.uses.length !== 2 ||
+        !data.uses.includes('display') ||
+        !data.uses.includes('limited')))
   return (
     <div className="split">
       <Card title="选择确认稿" tag={<FileCheck size={18} />}>
@@ -320,7 +349,10 @@ function NewEntry({ app, rules }) {
             options={originals.map((t) => [t.id, t.id + ' · ' + t.style.name])}
             onChange={(id) => {
               choose(id)
-              set({ ...data, kinds: [], certificate: '' })
+              name('')
+              explain('')
+              limit('')
+              set({ ...data, holder: '', source: '', uses: ['display'], kinds: [], certificate: '' })
             }}
           />
         </Field>
@@ -341,6 +373,23 @@ function NewEntry({ app, rules }) {
         </Btn>
       </Card>
       <Card title="许可登记">
+        {trial && (
+          <>
+            <p>
+              {trial.entry} · 试样记录 {trial.id}。请按独立凭证核对陈列、限量联名及对应品类。上限{' '}
+              {trial.cap} 件。
+            </p>
+            <Field name="联名授权件数">
+              <input
+                type="number"
+                min={1}
+                max={trial.cap}
+                value={cap}
+                onChange={(e) => limit(e.target.value)}
+              />
+            </Field>
+          </>
+        )}
         <Field name="名称">
           <input
             maxLength={35}

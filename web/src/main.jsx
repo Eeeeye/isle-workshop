@@ -13,12 +13,18 @@ import { Desk } from './Desk'
 
 import './studio.css'
 import './archive.css'
+import { Cinema } from './Cinema'
+import './cinema.css'
+import { Festival } from './Festival'
+import './festival.css'
 const pages = {
   studio: ['创意工作台', Bench],
   library: ['纹样库', Library],
   review: ['工艺复核', Review],
   production: ['制造订单', Production],
   desk: ['企业服务', Desk],
+  cinema: ['海上剧场', Cinema],
+  festival: ['共创赛事', Festival],
   rules: ['工位规则', Equipment],
 }
 function read() {
@@ -170,7 +176,12 @@ function Workspace({ initialCatalog }) {
           </div>
         </div>
       </header>
-      <main className={page === 'studio' ? 'studioPage' : 'container workPage'} data-screen={page}>
+      <main
+        className={
+          page === 'studio' ? 'studioPage' : page === 'cinema' ? 'filmPage' : 'container workPage'
+        }
+        data-screen={page}
+      >
         <Current app={app} />
       </main>
       <footer className="container">

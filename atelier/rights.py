@@ -40,6 +40,8 @@ class Grant(Form):
     territory: str = Field(min_length=2, max_length=12)
     uses: list[str] = Field(min_length=1, max_length=10)
     kinds: list[str] = Field(min_length=1, max_length=6)
+    trial: str | None = Field(default=None, pattern=r"^F-[A-F0-9]{12}$")
+    limit: int | None = Field(default=None, ge=1, le=2000)
 
 
 class Register(Form):
@@ -86,7 +88,7 @@ def clean(grant, *, as_of=None):
     require("display" in grant.uses, "入库必须有陈列许可", "scope")
     require(grant.territory in POLICY["territories"], "缺少有效许可地域", "territory")
     return {
-        **grant.model_dump(),
+        **grant.model_dump(exclude_none=True),
         "source": plain(grant.source, 90, 2),
         "holder": plain(grant.holder, 50, 2),
         "certificate": grant.certificate.upper(),
@@ -199,6 +201,14 @@ def adapt(c, form):
 
 def production_right(c, design, mode, market, through=None):
     """Bind the grant to this exact approved design, never to a free-form client ID."""
+    contest = c.execute("SELECT * FROM festival_trials WHERE design=?", (design["id"],)).fetchone()
+    if contest:
+        require(
+            contest["state"] == "winner" and mode == "limited",
+            "赛稿须完成终评且仅可限量联名",
+            "scope",
+            409,
+        )
     if design["source_asset"]:
         row = fetch(c, design["source_asset"])
         require(
@@ -210,6 +220,13 @@ def production_right(c, design, mode, market, through=None):
         )
     else:
         match = c.execute("SELECT * FROM motif_licenses WHERE design=?", (design["id"],)).fetchone()
+        if contest:
+            require(
+                match and json.loads(match["permit"]).get("trial") == contest["id"],
+                "须另行登记限量许可",
+                "scope",
+                409,
+            )
         if not match:
             require(
                 not design["style"].get("reference"),
@@ -257,6 +274,30 @@ def register(form: Register, actor: str = Depends(identity)):
             row["source_asset"] is None, "改编稿沿用上游许可，不可转登记为独立来源", "scope", 409
         )
         require(row["kind"] in permit["kinds"], "许可须覆盖原方案对应的品类", "scope")
+        trial = c.execute("SELECT * FROM festival_trials WHERE design=?", (form.design,)).fetchone()
+        if trial:
+            require(
+                trial["state"] == "winner" and trial["id"] == permit.get("trial"),
+                "赛稿须终评入选并核对试样编号",
+                "scope",
+                409,
+            )
+            require(
+                permit.get("limit")
+                and permit["limit"] <= trial["cap"]
+                and set(permit["uses"]) == {"display", "limited"}
+                and permit["kinds"] == [row["kind"]],
+                "须明确联名数量上限，按赛道限于陈列与限量联名",
+                "scope",
+                409,
+            )
+        else:
+            require(
+                "trial" not in permit and "limit" not in permit,
+                "普通稿不可绑定赛稿许可",
+                "scope",
+                409,
+            )
         return add(
             c,
             code("A"),

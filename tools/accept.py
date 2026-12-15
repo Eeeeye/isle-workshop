@@ -2,7 +2,7 @@
 
 import os
 
-from . import commerce, trade
+from . import cinema, commerce, festival_handoff, trade
 from .http_client import call
 
 
@@ -65,3 +65,5 @@ if __name__ == "__main__":
     inspect()
     commerce.inspect()
     trade.inspect()
+    cinema.inspect()
+    festival_handoff.inspect()

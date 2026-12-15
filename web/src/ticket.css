@@ -1,0 +1,502 @@
+.slipLink {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  align-items: flex-end;
+}
+.printSlip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--pine);
+  font-size: 13px;
+  line-height: 1.8;
+  border-bottom: 1px solid;
+}
+.printSlip:hover {
+  color: var(--seal);
+}
+.bookCard .balance {
+  border-block: 3px double #b6aa8b;
+  padding: 14px 0;
+}
+.bookCard .balance b {
+  font-family: Georgia, serif;
+  font-size: clamp(18px, 1.65vw, 25px);
+  font-weight: 500;
+  line-height: 1.54;
+}
+.bookCard .entries > div {
+  border-bottom: 1px dotted #b0a98f;
+}
+.bookCard .balance > div:last-child {
+  text-align: right;
+}
+.bookCard .entries > div > b {
+  font-size: 15px;
+  letter-spacing: 0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.orderHistory .history {
+  gap: 0;
+}
+.orderHistory .history li {
+  counter-increment: step;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  display: grid;
+  grid-template-columns: 30px minmax(118px, 0.8fr) minmax(156px, 1fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 12px;
+}
+.orderHistory .history li:before {
+  position: static;
+  display: block;
+  content: counter(step, decimal-leading-zero);
+  color: var(--ochre);
+  font:
+    16px/1.5 Georgia,
+    serif;
+  background: transparent;
+  width: auto;
+  height: auto;
+}
+.orderHistory .history p,
+.orderHistory .history time {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.orderHistory .history time {
+  font-variant-numeric: tabular-nums;
+}
+.sheetModal {
+  padding: 0;
+  width: min(91vw, 795px);
+  height: auto;
+  max-height: 91dvh;
+  border: 0;
+  color: #25241f;
+  background: #fffcf4;
+  overscroll-behavior: contain;
+  font-variant-numeric: tabular-nums;
+}
+.sheetModal::backdrop {
+  background: rgb(20 25 22 / 0.64);
+}
+body:has(.sheetModal[open]) {
+  overflow: hidden;
+}
+.sheetTools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 17px;
+  padding: 12px 25px;
+  background: #1c3831;
+  color: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.sheetTools span {
+  margin-right: auto;
+  letter-spacing: 0.08em;
+}
+.sheetTools .btn.solid {
+  min-height: 36px;
+  background: var(--paper);
+  color: var(--pine);
+}
+.sheetTools .btn.solid:hover:not(:disabled) {
+  background: #ede3c7;
+}
+.sheetTools button:last-child {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 32px;
+}
+.workPaper {
+  --rule: #aea58e;
+  --caption: #93361f;
+  padding: 38px 46px;
+  color: #28261d;
+  font-size: 14px;
+  letter-spacing: 0.018em;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.workPaper dl,
+.workPaper dd,
+.workPaper ol {
+  margin: 0;
+  padding: 0;
+}
+.workPaper ol {
+  list-style: none;
+}
+.workPaper h2,
+.workPaper h3 {
+  line-height: 1.5;
+}
+.slipHead,
+.slipNo,
+.slipTitle,
+.sheetBand,
+.slipSteps,
+.slipSign,
+.slipEnd,
+.sealPrint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.slipHead,
+.slipNo,
+.sheetBand,
+.slipSign,
+.slipEnd {
+  justify-content: space-between;
+}
+.slipHead {
+  padding-bottom: 14px;
+  border-bottom: 3px double #484236;
+}
+.slipHead h2 {
+  font-size: 29px;
+  letter-spacing: 0.12em;
+}
+.sealPrint {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.sealPrint svg {
+  color: var(--caption);
+  width: 30px;
+  height: 32px;
+}
+.slipAside {
+  display: grid;
+  font-size: 12px;
+  text-align: center;
+}
+.slipAside b {
+  font: 700 15px/1.45 var(--serif);
+  letter-spacing: 0.16em;
+  color: var(--caption);
+}
+.slipNo {
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 8px 0;
+}
+.slipTitle {
+  gap: 30px;
+  margin: 12px 0 20px;
+}
+.slipTitle img {
+  width: 125px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.slipTitle h3 {
+  font-size: 24px;
+  letter-spacing: 0.08em;
+}
+.slipTitle p {
+  margin-top: 5px;
+}
+.slipTitle p:last-child {
+  font-size: 12px;
+}
+.slipGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--rule);
+}
+.slipGrid > div {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.slipGrid dt,
+.slipDims dt {
+  font-size: 13px;
+  color: #645e50;
+}
+.slipGrid dt {
+  flex-shrink: 0;
+}
+.sheetBand {
+  margin: 26px 0 10px;
+}
+.sheetBand h3 {
+  font-size: 16px;
+  letter-spacing: 0.07em;
+}
+.sheetBand span {
+  font-size: 12px;
+}
+.slipDims {
+  display: flex;
+  align-items: stretch;
+  border-block: 1px solid var(--rule);
+  text-align: center;
+}
+.slipDims > div {
+  flex: 1;
+  padding: 9px 2px;
+}
+.slipDims > div + div {
+  border-left: 1px solid var(--rule);
+}
+.slipDims dd {
+  font:
+    21px/1.55 Georgia,
+    serif;
+}
+.slipSteps {
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.slipSteps li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.slipSteps li:not(:first-child):before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--rule);
+  align-self: center;
+}
+.slipSteps span {
+  font:
+    17px/1.65 Georgia,
+    serif;
+  color: var(--caption);
+}
+.slipQuality {
+  margin: 9px 0;
+}
+.workPaper table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+.workPaper :is(td, th) {
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  font-weight: 400;
+  vertical-align: middle;
+}
+.workPaper tr > th:first-child {
+  width: 7%;
+}
+.workPaper tr > th:nth-child(3) {
+  width: 17%;
+}
+.workPaper tr > th:nth-child(4) {
+  width: 27%;
+}
+.workPaper th {
+  background: #ece8dc;
+  color: #585141;
+}
+.workPaper .inkFail {
+  font-weight: 600;
+  color: var(--caption);
+}
+.slipSign {
+  margin: 31px 0;
+}
+.slipSign span {
+  border-bottom: 1px solid #79715e;
+  width: 30%;
+  padding: 5px 0;
+}
+.slipEnd {
+  border-top: 3px double #484236;
+  padding-top: 10px;
+  font-size: 12px;
+}
+.slipEnd b {
+  color: var(--caption);
+}
+@media screen and (max-width: 950px) {
+  .orderHistory .history li {
+    grid-template-columns: 28px 1fr auto;
+    gap: 5px;
+  }
+  .orderHistory .history p {
+    grid-column: 2/-1;
+  }
+  .sheetModal {
+    width: min(96vw, 744px);
+  }
+  .workPaper {
+    padding: 26px;
+  }
+}
+@media screen and (max-width: 700px) {
+  .sheetTools {
+    padding: 9px 16px;
+  }
+  .sheetModal {
+    width: 100vw;
+    max-width: 100%;
+    max-height: 100dvh;
+  }
+  .slipHead h2 {
+    font-size: 20px;
+    letter-spacing: 0;
+  }
+  .slipHead,
+  .slipNo,
+  .sheetBand,
+  .slipEnd {
+    gap: 5px;
+  }
+  .slipAside b {
+    font-size: 13px;
+  }
+  .slipAside > span {
+    display: none;
+  }
+  .sealPrint {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .sealPrint svg {
+    width: 23px;
+    height: 25px;
+  }
+  .workPaper {
+    font-size: 13px;
+    padding: 21px 16px;
+  }
+  .slipNo {
+    flex-wrap: wrap;
+  }
+  .slipGrid {
+    grid-template-columns: 1fr;
+  }
+  .slipGrid > div {
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+  }
+  .slipTitle {
+    gap: 14px;
+  }
+  .slipTitle h3 {
+    font-size: 19px;
+  }
+  .slipTitle img {
+    width: 90px;
+  }
+  .slipDims {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .slipDims > div:nth-child(3n + 1) {
+    border: 0;
+  }
+  .slipDims dd {
+    font-size: 18px;
+  }
+  .slipSteps {
+    gap: 5px 8px;
+  }
+  .slipSteps li {
+    gap: 6px;
+  }
+  .slipSteps li:not(:first-child):before {
+    width: 16px;
+  }
+  .workPaper :is(td, th) {
+    padding: 6px 5px;
+    font-size: 12px;
+  }
+  .workPaper tr > th:nth-child(3) {
+    width: 20%;
+  }
+  .workPaper tr > th:nth-child(4) {
+    width: 22%;
+  }
+  .slipEnd {
+    display: grid;
+  }
+  .slipLink .pill {
+    display: inline-flex;
+  }
+  .lineup > .slipLink {
+    flex-basis: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .printSlip {
+    min-height: 36px;
+  }
+}
+@media screen and (max-width: 470px) {
+  .orderHistory .history li {
+    grid-template-columns: 25px 1fr;
+  }
+  .orderHistory .history time {
+    grid-column: 2;
+  }
+}
+@page {
+  size: A4 portrait;
+  margin: 13mm;
+}
+@media print {
+  body:has(.sheetModal[open]) {
+    background: white;
+    overflow: visible;
+  }
+  body:has(.sheetModal[open]) #root {
+    display: none;
+  }
+  .sheetModal[open] {
+    display: block;
+    position: static;
+    max-height: none;
+    max-width: none;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: white;
+  }
+  .sheetModal::backdrop {
+    background: transparent;
+  }
+  .sheetTools {
+    display: none;
+  }
+  .workPaper {
+    padding: 1mm;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .slipGrid,
+  .sheetBand,
+  .slipSign,
+  .slipEnd,
+  .workPaper tr {
+    break-inside: avoid;
+  }
+  .sheetBand {
+    break-after: avoid;
+  }
+}

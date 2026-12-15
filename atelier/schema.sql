@@ -101,3 +101,44 @@ CREATE TABLE IF NOT EXISTS interactions(
   note TEXT NOT NULL, changed_at TEXT NOT NULL, step TEXT NOT NULL, revision INTEGER NOT NULL,
   UNIQUE(lead,revision)
 );
+
+CREATE TABLE IF NOT EXISTS screenings (
+  id TEXT PRIMARY KEY, work TEXT NOT NULL, stamp TEXT NOT NULL,
+  state TEXT NOT NULL CHECK (state IN ('submitted','approved','revise','withdrawn')),
+  submitted TEXT NOT NULL, decided TEXT, declaration TEXT NOT NULL,
+  response TEXT NOT NULL DEFAULT '', criteria TEXT NOT NULL DEFAULT '[]'
+);
+CREATE INDEX IF NOT EXISTS screenings_work ON screenings(work, stamp, submitted);
+CREATE UNIQUE INDEX IF NOT EXISTS current_screening ON screenings(work, stamp)
+  WHERE state IN ('submitted','approved');
+CREATE TABLE IF NOT EXISTS mockups (
+  id TEXT PRIMARY KEY, screening TEXT NOT NULL REFERENCES screenings(id),
+  kind TEXT NOT NULL, batch TEXT NOT NULL, opinion TEXT NOT NULL,
+  criteria TEXT NOT NULL, checked_at TEXT NOT NULL,
+  passed INTEGER NOT NULL CHECK (passed IN (0,1)),
+  UNIQUE (screening,kind,batch)
+);
+
+CREATE TABLE IF NOT EXISTS festival_trials (
+  id TEXT PRIMARY KEY,
+  season TEXT NOT NULL,
+  entry TEXT NOT NULL,
+  stamp TEXT NOT NULL,
+  design TEXT UNIQUE NOT NULL REFERENCES designs(id),
+  cap INTEGER NOT NULL CHECK(cap>0),
+  scores TEXT NOT NULL,
+  created TEXT NOT NULL,
+  revision INTEGER NOT NULL DEFAULT 1 CHECK(revision>0),
+  state TEXT NOT NULL CHECK (state IN ('testing','rework','passed','winner','closed')),
+  UNIQUE(season,entry)
+);
+CREATE TABLE IF NOT EXISTS festival_samples (
+  id TEXT PRIMARY KEY,
+  trial TEXT NOT NULL REFERENCES festival_trials(id),
+  batch TEXT NOT NULL,
+  checked_at TEXT NOT NULL,
+  criteria TEXT NOT NULL,
+  passed INTEGER NOT NULL CHECK(passed IN (0,1)),
+  note TEXT NOT NULL,
+  UNIQUE(trial,batch)
+);

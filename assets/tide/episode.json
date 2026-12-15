@@ -1,0 +1,221 @@
+{
+  "id": "FG-01",
+  "series": "雾港来信",
+  "title": "第三声",
+  "english": "The Third Note",
+  "duration": 36,
+  "fps": 24,
+  "width": 1600,
+  "height": 900,
+  "label": "虚构故事 · 合成音画",
+  "version": "1.0",
+  "audience": "虚构沿海故事。无真实人物、史实、宗教活动、场所或航行指引。",
+  "cast": {
+    "sight": {
+      "name": "照岚",
+      "en": "Lumen",
+      "gift": "远望",
+      "signature": "铜光圈与三枚翎羽",
+      "motif": "潮羽",
+      "family": "翡翠、月白与青金蓝",
+      "tone": "短句，观察先于判断。先转镜圈，随后抬头。"
+    },
+    "sound": {
+      "name": "汀铃",
+      "en": "Tilli",
+      "gift": "远听",
+      "signature": "双旋螺耳及海玻璃扣",
+      "motif": "回潮",
+      "family": "朱橙、奶杏与碧海绿",
+      "tone": "轻声问，停一拍听完。先侧耳，随后转身。"
+    }
+  },
+  "premise": "雾港一盏灯熄灭后，纸船只能绕圈。守灯人用月光敲出回音，才发现海面上还有一群等候答复的船。",
+  "shots": [
+    {
+      "key": "inlet",
+      "frame": 0,
+      "until": 72,
+      "title": "潮雾起",
+      "lens": "远景 · 缓缓推进",
+      "action": "石台、悬钟、熄灭的塔灯与两位守护者。月色落在海面。",
+      "cue": "海浪，稀疏木音。"
+    },
+    {
+      "key": "watch",
+      "frame": 72,
+      "until": 156,
+      "title": "绕圈",
+      "lens": "近景 · 轻微跟移",
+      "action": "照岚眯眼调整单边镜圈，视线移向右下。",
+      "cue": "照岚说出发现，音乐留下空拍。"
+    },
+    {
+      "key": "drift",
+      "frame": 156,
+      "until": 228,
+      "title": "纸船",
+      "lens": "俯看 · 跟随圆弧",
+      "action": "纸船在涟漪里转圈，桅端小灯随两声敲击闪动。",
+      "cue": "两声清脆短敲。"
+    },
+    {
+      "key": "listen",
+      "frame": 228,
+      "until": 318,
+      "title": "远来的问候",
+      "lens": "近景 · 向耳侧环移",
+      "action": "汀铃侧耳，双螺耳先后亮起，目光转向同伴。",
+      "cue": "螺腔传回遥远的两声，汀铃解出意思。"
+    },
+    {
+      "key": "dark",
+      "frame": 318,
+      "until": 384,
+      "title": "熄灭",
+      "lens": "中景 · 贴近旧钟",
+      "action": "熄灭的塔灯与钟身并列。照岚低头。",
+      "cue": "琴弦止音，风声抬起。"
+    },
+    {
+      "key": "borrow",
+      "frame": 384,
+      "until": 468,
+      "title": "借月",
+      "lens": "双人中景 · 推近",
+      "action": "汀铃指向月亮，照岚抬起镜圈。",
+      "cue": "短促上行拨弦。"
+    },
+    {
+      "key": "answer",
+      "frame": 468,
+      "until": 546,
+      "title": "第三声",
+      "lens": "特写 · 跟光上摇",
+      "action": "一束月光从镜片落在钟心。钟摆动，塔灯亮起。",
+      "cue": "汀铃答话，低音铜钟加入。"
+    },
+    {
+      "key": "arrival",
+      "frame": 546,
+      "until": 624,
+      "title": "归航",
+      "lens": "低机位 · 跟船",
+      "action": "金色波纹掠过水面。纸船沿着光带驶向石台。",
+      "cue": "钟尾延展，纸边擦水。"
+    },
+    {
+      "key": "stamp",
+      "frame": 624,
+      "until": 708,
+      "title": "相同的纹章",
+      "lens": "近景 · 向下俯拍",
+      "action": "折纸帆展开，露出两位守护者章纹。原来是寄给守灯人的信。",
+      "cue": "折纸展开，照岚认出图案。"
+    },
+    {
+      "key": "hush",
+      "frame": 708,
+      "until": 786,
+      "title": "等一等",
+      "lens": "双人近景 · 转向海面",
+      "action": "照岚和汀铃对视，汀铃先回头。",
+      "cue": "音乐收住，传回第二组叩响。"
+    },
+    {
+      "key": "fleet",
+      "frame": 786,
+      "until": 864,
+      "title": "新的信",
+      "lens": "全景 · 缓缓拉远",
+      "action": "远处许多盏船灯逐一亮起，接力回答。",
+      "cue": "叩响从近到远，主题动机落回主音。"
+    }
+  ],
+  "lines": [
+    {
+      "who": "sight",
+      "frame": 79,
+      "until": 152,
+      "text": "That paper boat's gone round three times.",
+      "zh": "那只纸船，已经转了三圈。",
+      "speed": 1.01
+    },
+    {
+      "who": "sound",
+      "frame": 234,
+      "until": 315,
+      "text": "Two taps. Is the lighthouse still there?",
+      "zh": "两声。它在问，灯塔还在吗？",
+      "speed": 1.025
+    },
+    {
+      "who": "sight",
+      "frame": 322,
+      "until": 382,
+      "text": "But our light went out.",
+      "zh": "可我们的灯灭了。",
+      "speed": 0.953
+    },
+    {
+      "who": "sound",
+      "frame": 394,
+      "until": 462,
+      "text": "Lend me a little moonlight.",
+      "zh": "借我一点月光。",
+      "speed": 0.951
+    },
+    {
+      "who": "sound",
+      "frame": 470,
+      "until": 514,
+      "text": "Here's our answer.",
+      "zh": "回它第三声。",
+      "speed": 1.018
+    },
+    {
+      "who": "sight",
+      "frame": 644,
+      "until": 704,
+      "text": "It's a letter for us!",
+      "zh": "是写给我们的信！",
+      "speed": 1.01
+    },
+    {
+      "who": "sound",
+      "frame": 717,
+      "until": 774,
+      "text": "Listen. There's more.",
+      "zh": "你听，还有呢。",
+      "speed": 0.956
+    }
+  ],
+  "beats": {
+    "calls": [
+      177,
+      191
+    ],
+    "chime": 519,
+    "echo": [
+      767,
+      780
+    ],
+    "lights": [
+      792,
+      801,
+      810,
+      820,
+      830,
+      839
+    ]
+  },
+  "continuity": "塔灯在第三声之前保持熄灭。船灯与塔灯分开。下一集从第二组船灯选一盏，继续追查寄件者。",
+  "review": [
+    "梗概和对白不冒充史实",
+    "角色无真人或已有作品造型",
+    "声音采用合成音色，无真人仿声",
+    "使用自制几何、图案和音乐，核实依赖许可",
+    "片内提示和字幕可见，发行前另审投放渠道",
+    "不对传统原型、通用图形或场所名称主张独占"
+  ]
+}
