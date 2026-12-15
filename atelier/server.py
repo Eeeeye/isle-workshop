@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import workbench
+from . import editions, orders, rights, workbench
 from .core import ROOT, Problem, init, unit
 
 
@@ -20,12 +20,14 @@ async def lifespan(app):
     if os.getenv("ISLE_LOCAL_PREVIEW") != "1":
         raise RuntimeError("仅限本机演练，请使用 README 中的启动命令")
     init()
+    with unit(True) as conn:
+        rights.seed(conn)
     yield
 
 
 app = FastAPI(
     title="屿造 · 工艺工作站",
-    version="1.0.0",
+    version="2.0.0",
     lifespan=lifespan,
     docs_url=None,
     redoc_url=None,
@@ -101,6 +103,9 @@ def health():
 
 
 app.include_router(workbench.api)
+app.include_router(rights.api)
+app.include_router(editions.api)
+app.include_router(orders.api)
 
 
 @app.get("/", include_in_schema=False)

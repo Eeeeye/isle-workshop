@@ -2,6 +2,7 @@
 
 import os
 
+from . import commerce
 from .http_client import call
 
 
@@ -62,3 +63,4 @@ if __name__ == "__main__":
     if os.getenv("ISLE_DISPOSABLE") != "1":
         raise SystemExit("Use ./verify.sh to create an isolated review volume.")
     inspect()
+    commerce.inspect()

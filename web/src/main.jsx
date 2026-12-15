@@ -1,13 +1,25 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
-import { UserRound, Feather, ClipboardCheck, SlidersHorizontal } from 'lucide-react'
+import {
+  UserRound,
+  Feather,
+  ClipboardCheck,
+  SlidersHorizontal,
+  Shapes,
+  PackageCheck,
+} from 'lucide-react'
 import { Bench, Review, Equipment, initial } from './Bench'
 import { Toast, Waiting, request, Select } from './ui'
+import { Library } from './Library'
+import { Production } from './Production'
 import './theme.css'
+import './shop.css'
 
 const pages = {
   studio: ['创意工作台', Bench, Feather],
+  library: ['纹样库', Library, Shapes],
   review: ['工艺复核', Review, ClipboardCheck],
+  production: ['制造订单', Production, PackageCheck],
   rules: ['工位规则', Equipment, SlidersHorizontal],
 }
 function Seal() {
@@ -119,6 +131,17 @@ function Workspace({ initialCatalog }) {
               </a>
             ))}
           </nav>
+          <div className="smallNav">
+            <label>
+              工作区
+              <Select
+                name="工作区导航"
+                options={Object.entries(pages).map(([k, v]) => [k, v[0]])}
+                value={page}
+                onChange={(key) => go(key)}
+              />
+            </label>
+          </div>
           <div className="identity">
             <UserRound size={16} aria-hidden />
             <Select name="演练身份" options={catalog.people} value={role} onChange={setRole} />

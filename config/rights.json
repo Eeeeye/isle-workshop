@@ -1,0 +1,209 @@
+{
+  "uses": {
+    "display": "陈列",
+    "adapt": "改编",
+    "custom": "定制生产",
+    "presale": "原创预售",
+    "limited": "限量联名"
+  },
+  "territories": {
+    "local": "境内样区",
+    "overseas": "境外样区",
+    "world": "全部样区"
+  },
+  "registry": {
+    "source": "授权来源",
+    "holder": "权利人",
+    "certificate": "凭证编号",
+    "start": "许可起日",
+    "end": "许可到期日",
+    "territory": "许可地域",
+    "uses": "允许用途",
+    "kinds": "允许品类"
+  },
+  "products": [
+    "pendant",
+    "case"
+  ],
+  "samples": [
+    {
+      "id": "A-BASE-01",
+      "title": "海潮折光",
+      "summary": "蓝色海浪 · 自制演练图样",
+      "style": {
+        "prompt": "蓝色海浪",
+        "kind": "pendant",
+        "finish": "soft",
+        "motif": "current",
+        "palette": "cobalt"
+      },
+      "license": {
+        "source": "屿造自制纹样册第1卷",
+        "holder": "虚构美术工作室",
+        "certificate": "ISLE-DRAW-01",
+        "start": "2025-01-01",
+        "end": "2099-12-31",
+        "territory": "world",
+        "uses": [
+          "display",
+          "adapt",
+          "custom",
+          "presale",
+          "limited"
+        ],
+        "kinds": [
+          "pendant",
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "A-BASE-02",
+      "title": "莲塘初露",
+      "summary": "青绿莲花 · 自制演练图样",
+      "style": {
+        "prompt": "青绿莲花",
+        "kind": "pendant",
+        "finish": "lace",
+        "motif": "lotus",
+        "palette": "lagoon"
+      },
+      "license": {
+        "source": "屿造自制纹样册第2卷",
+        "holder": "虚构美术工作室",
+        "certificate": "ISLE-DRAW-02",
+        "start": "2025-01-01",
+        "end": "2099-12-31",
+        "territory": "world",
+        "uses": [
+          "display",
+          "adapt",
+          "custom",
+          "presale",
+          "limited"
+        ],
+        "kinds": [
+          "pendant",
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "A-BASE-03",
+      "title": "迎风的鹭羽",
+      "summary": "白鹭羽毛 · 自制演练图样",
+      "style": {
+        "prompt": "白鹭羽毛",
+        "kind": "pendant",
+        "finish": "soft",
+        "motif": "wing",
+        "palette": "opal"
+      },
+      "license": {
+        "source": "屿造自制纹样册第3卷",
+        "holder": "虚构美术工作室",
+        "certificate": "ISLE-DRAW-03",
+        "start": "2025-01-01",
+        "end": "2099-12-31",
+        "territory": "local",
+        "uses": [
+          "display",
+          "adapt",
+          "custom",
+          "presale",
+          "limited"
+        ],
+        "kinds": [
+          "pendant"
+        ]
+      }
+    },
+    {
+      "id": "A-BASE-04",
+      "title": "海湾六角星",
+      "summary": "琥珀六角星 · 自制演练图样",
+      "style": {
+        "prompt": "琥珀六角星",
+        "kind": "pendant",
+        "finish": "facet",
+        "motif": "star",
+        "palette": "amber"
+      },
+      "license": {
+        "source": "屿造自制纹样册第4卷",
+        "holder": "虚构美术工作室",
+        "certificate": "ISLE-DRAW-04",
+        "start": "2025-01-01",
+        "end": "2099-12-31",
+        "territory": "world",
+        "uses": [
+          "display",
+          "adapt",
+          "custom",
+          "presale",
+          "limited"
+        ],
+        "kinds": [
+          "pendant",
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "A-BASE-05",
+      "title": "岛屿竹影",
+      "summary": "翠绿竹叶 · 自制演练图样",
+      "style": {
+        "prompt": "翠绿竹叶",
+        "kind": "pendant",
+        "finish": "lace",
+        "motif": "bud",
+        "palette": "lagoon"
+      },
+      "license": {
+        "source": "屿造自制纹样册第5卷",
+        "holder": "虚构美术工作室",
+        "certificate": "ISLE-DRAW-05",
+        "start": "2025-01-01",
+        "end": "2099-12-31",
+        "territory": "world",
+        "uses": [
+          "display",
+          "adapt",
+          "custom"
+        ],
+        "kinds": [
+          "pendant",
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "A-BASE-06",
+      "title": "暮色流云",
+      "summary": "紫色云纹 · 自制演练图样",
+      "style": {
+        "prompt": "紫色云纹",
+        "kind": "pendant",
+        "finish": "facet",
+        "motif": "cloud",
+        "palette": "lilac"
+      },
+      "license": {
+        "source": "屿造自制纹样册第6卷",
+        "holder": "虚构美术工作室",
+        "certificate": "ISLE-DRAW-06",
+        "start": "2025-01-01",
+        "end": "2099-12-31",
+        "territory": "world",
+        "uses": [
+          "display"
+        ],
+        "kinds": [
+          "pendant",
+          "case"
+        ]
+      }
+    }
+  ]
+}

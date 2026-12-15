@@ -91,7 +91,7 @@ function useVisual(draft) {
     error: problem?.draft === draft ? problem.error : null,
   }
 }
-function Reference({ value, onChange }) {
+export function Reference({ value, onChange }) {
   const [source, setSource] = useState(value?.source || '')
   const [ok, confirm] = useState(value?.permission || false)
   const [data, setData] = useState(null)
@@ -236,10 +236,10 @@ function Inspiration({ app }) {
         <div className="sourceLine">
           <span>源纹样 {draft.source_asset}</span>
           <Btn
-            title="解除关联"
+            title="放弃改编，重新创作"
             tone="bare"
             icon={X}
-            onClick={() => setDraft({ ...draft, source_asset: null })}
+            onClick={() => setDraft(initial(catalog, idea.kind))}
           />
         </div>
       ) : (
@@ -778,6 +778,18 @@ function Inspect({ app, d, copy }) {
           </Role>
         )}
         {d.note && <p>工艺师意见 · {d.note}</p>}
+        {d.status === 'approved' && !d.outdated && (
+          <div className="row wrap">
+            <Btn onClick={() => app.go('production', { flow: 'new', selection: d.id })} go>
+              {d.owner === 'buyer' ? '发起定制' : '发起预售或联名'}
+            </Btn>
+            {!d.source_asset && (
+              <Btn tone="paper" onClick={() => app.go('library', { library: 'new', original: d.id })}>
+                登记纹样许可
+              </Btn>
+            )}
+          </div>
+        )}
       </Card>
       <Card title="操作记录">
         <History rows={d.history} />

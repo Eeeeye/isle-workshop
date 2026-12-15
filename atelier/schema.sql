@@ -13,3 +13,71 @@ CREATE TABLE IF NOT EXISTS trail(
 );
 CREATE INDEX IF NOT EXISTS trail_topic ON trail(topic,seq);
 CREATE INDEX IF NOT EXISTS designs_recent ON designs(created DESC);
+
+CREATE TABLE IF NOT EXISTS motif_licenses(
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL, summary TEXT NOT NULL, style TEXT NOT NULL,
+  design TEXT UNIQUE REFERENCES designs(id),
+  permit TEXT NOT NULL, certificate TEXT NOT NULL UNIQUE,
+  state TEXT NOT NULL CHECK(state IN ('pending','valid','rejected','revoked')),
+  editor TEXT NOT NULL, created TEXT NOT NULL,
+  checked_by TEXT, decided_at TEXT, note TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS rights_by_state ON motif_licenses(state,id);
+
+CREATE TABLE IF NOT EXISTS editions (
+  id TEXT PRIMARY KEY,
+  design TEXT NOT NULL REFERENCES designs(id),
+  mode TEXT NOT NULL CHECK(mode IN ('custom','presale','limited')),
+  title TEXT NOT NULL, creator TEXT NOT NULL,
+  market TEXT NOT NULL CHECK(market IN ('local','overseas')),
+  unit_price INTEGER NOT NULL CHECK(unit_price>0),
+  goal INTEGER NOT NULL CHECK(goal>=1),
+  capacity INTEGER NOT NULL CHECK(capacity>=goal),
+  allocated INTEGER NOT NULL DEFAULT 0 CHECK(allocated>=0 AND allocated<=capacity),
+  lead INTEGER NOT NULL CHECK(lead>0),
+  close_date TEXT,
+  stage TEXT NOT NULL CHECK(stage IN ('awaiting','live','expired','stopped')),
+  opened TEXT NOT NULL, released TEXT, factory_note TEXT,
+  license TEXT NOT NULL, agreed TEXT NOT NULL, ver TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id TEXT PRIMARY KEY,
+  edition TEXT NOT NULL REFERENCES editions(id),
+  placed TEXT NOT NULL,
+  quantity INTEGER NOT NULL CHECK(quantity>0),
+  total INTEGER NOT NULL CHECK(total>0),
+  due TEXT NOT NULL,
+  buyer TEXT NOT NULL,
+  status TEXT NOT NULL, prior TEXT,
+  rev INTEGER NOT NULL DEFAULT 1 CHECK(rev>=1),
+  frozen TEXT NOT NULL, problem TEXT,
+  ticket TEXT, assigned_to TEXT, checks TEXT NOT NULL DEFAULT '[]',
+  tracking TEXT, finalized TEXT
+);
+CREATE INDEX IF NOT EXISTS orders_by_edition ON orders(edition,status);
+CREATE TABLE IF NOT EXISTS serials (
+  edition TEXT NOT NULL REFERENCES editions(id),
+  serial INTEGER NOT NULL,
+  order_id TEXT NOT NULL REFERENCES orders(id),
+  voided INTEGER NOT NULL DEFAULT 0 CHECK(voided IN (0,1)),
+  PRIMARY KEY(edition,serial)
+);
+CREATE TABLE IF NOT EXISTS entries (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT,
+  order_id TEXT NOT NULL REFERENCES orders(id),
+  kind TEXT NOT NULL CHECK(kind IN ('collect','refund','share')),
+  source TEXT NOT NULL, target TEXT NOT NULL, cents INTEGER NOT NULL CHECK(cents>0),
+  recorded TEXT NOT NULL,
+  CHECK(source<>target),
+  UNIQUE(order_id,kind,target)
+);
+CREATE TRIGGER IF NOT EXISTS no_change_entries BEFORE UPDATE ON entries
+BEGIN SELECT RAISE(ABORT,'read-only posting'); END;
+CREATE TRIGGER IF NOT EXISTS no_delete_entries BEFORE DELETE ON entries
+BEGIN SELECT RAISE(ABORT,'read-only posting'); END;
+CREATE TABLE IF NOT EXISTS receipts (
+  actor TEXT NOT NULL, token TEXT NOT NULL, content_hash TEXT NOT NULL, record_id TEXT NOT NULL,
+  PRIMARY KEY(actor,token)
+);

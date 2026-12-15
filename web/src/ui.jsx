@@ -27,18 +27,18 @@ export async function request(path, { role = 'designer', method = 'GET', body, s
     })
   return data
 }
-export function useData(path, seq) {
+export function useData(path, seq, role = 'designer') {
   const [data, set] = useState({})
   useEffect(() => {
     if (!path) return
     const controller = new AbortController()
-    request(path, { signal: controller.signal })
+    request(path, { signal: controller.signal, role })
       .then((value) => set({ path, value }))
       .catch((error) => {
         if (!controller.signal.aborted) set({ error, path })
       })
     return () => controller.abort()
-  }, [path, seq])
+  }, [path, seq, role])
   return data.path === path ? data : {}
 }
 export function Waiting({ error, text = '载入样本…' }) {
@@ -218,6 +218,53 @@ export function Toast({ msg, clear }) {
       <button type="button" onClick={clear} aria-label="关闭消息">
         <X size={17} />
       </button>
+    </div>
+  )
+}
+
+export const token = () => crypto.randomUUID()
+export const input = (obj, set, key) => ({
+  value: obj[key] ?? '',
+  onChange: (e) => set({ ...obj, [key]: e.target.value }),
+})
+export function Definition({ items }) {
+  return (
+    <dl className="definition">
+      {items.map(([a, b]) => (
+        <div key={a}>
+          <dt>{a}</dt>
+          <dd>{b ?? '—'}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+export function Ticks({ options, value, change }) {
+  return (
+    <div className="ticks">
+      {Object.entries(options).map(([key, title]) => (
+        <label className="check" key={key}>
+          <input
+            type="checkbox"
+            checked={value.includes(key)}
+            onChange={() =>
+              change(value.includes(key) ? value.filter((v) => v !== key) : [...value, key])
+            }
+          />
+          {title}
+        </label>
+      ))}
+    </div>
+  )
+}
+export function AreaTabs({ options, value, select }) {
+  return (
+    <div className="areaTabs" role="group" aria-label="当前环节">
+      {Object.entries(options).map(([k, v]) => (
+        <button aria-pressed={k === value} key={k} onClick={() => select(k)}>
+          {v}
+        </button>
+      ))}
     </div>
   )
 }

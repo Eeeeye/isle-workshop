@@ -22,7 +22,8 @@ from .core import (
     trail,
     unit,
 )
-from .pattern import FINISH, MOTIFS, PALETTES, Idea, presentation, select_style, vector
+from .pattern import FINISH, MOTIFS, PALETTES, Idea, presentation, vector
+from .rights import adapt
 from .standards import CASES, PRODUCTS, RULES, assess, formula, proof, validate_caps
 
 api = APIRouter(prefix="/api", tags=["设计与复核"])
@@ -92,8 +93,7 @@ def require_approved(c, uid):
 
 
 def style_for(c, form):
-    require(not form.source_asset, "请选择内置设计参数", "source")
-    return select_style(form.idea)
+    return adapt(c, form)
 
 
 @api.get("/catalog")

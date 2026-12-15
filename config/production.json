@@ -1,0 +1,183 @@
+{
+  "modes": {
+    "custom": {
+      "label": "参与式定制",
+      "owner": "buyer",
+      "shares": {
+        "maker": 7900,
+        "studio": 1100,
+        "service": 1000
+      }
+    },
+    "presale": {
+      "label": "设计师预售",
+      "owner": "designer",
+      "shares": {
+        "maker": 7000,
+        "studio": 2300,
+        "service": 700
+      }
+    },
+    "limited": {
+      "label": "艺术家联名",
+      "owner": "designer",
+      "shares": {
+        "maker": 5500,
+        "studio": 3700,
+        "service": 800
+      }
+    }
+  },
+  "accounts": {
+    "buyer": "顾客",
+    "held": "待结算",
+    "maker": "生产工位",
+    "studio": "设计工作室",
+    "service": "服务方"
+  },
+  "states": {
+    "gathering": "等待成团",
+    "reserved": "待开工艺单",
+    "ticketed": "待派单",
+    "assigned": "制作中",
+    "inspecting": "待品控",
+    "rework": "待返工",
+    "passed": "待发货",
+    "shipped": "运输中",
+    "received": "待分账",
+    "settled": "分账完成",
+    "disputed": "争议处理中",
+    "refunded": "已退款"
+  },
+  "actions": {
+    "ticket": [
+      "生成工艺单",
+      "manager",
+      [
+        "reserved"
+      ],
+      "ticketed"
+    ],
+    "assign": [
+      "派发到工位",
+      "manager",
+      [
+        "ticketed"
+      ],
+      "assigned"
+    ],
+    "inspect": [
+      "提交品控",
+      "factory",
+      [
+        "assigned",
+        "rework"
+      ],
+      "inspecting"
+    ],
+    "pass": [
+      "品控通过",
+      "qc",
+      [
+        "inspecting"
+      ],
+      "passed"
+    ],
+    "fail": [
+      "要求返工",
+      "qc",
+      [
+        "inspecting"
+      ],
+      "rework"
+    ],
+    "ship": [
+      "登记发货",
+      "factory",
+      [
+        "passed"
+      ],
+      "shipped"
+    ],
+    "accept": [
+      "确认收货",
+      "buyer",
+      [
+        "shipped"
+      ],
+      "received"
+    ],
+    "dispute": [
+      "提出退款争议",
+      "buyer",
+      [
+        "gathering",
+        "reserved",
+        "ticketed",
+        "assigned",
+        "inspecting",
+        "rework",
+        "passed",
+        "shipped",
+        "received"
+      ],
+      "disputed"
+    ],
+    "refund": [
+      "同意全额退款",
+      "support",
+      [
+        "disputed"
+      ],
+      "refunded"
+    ],
+    "resume": [
+      "驳回并恢复原进度",
+      "support",
+      [
+        "disputed"
+      ],
+      null
+    ],
+    "settle": [
+      "执行分账",
+      "bookkeeper",
+      [
+        "received"
+      ],
+      "settled"
+    ]
+  },
+  "inspection": {
+    "pendant": [
+      [
+        "stone",
+        "镶口连续且主石固定"
+      ],
+      [
+        "edge",
+        "边缘无毛刺"
+      ],
+      [
+        "image",
+        "图样与确认稿一致"
+      ]
+    ],
+    "case": [
+      [
+        "fit",
+        "盒盖合缝无松动"
+      ],
+      [
+        "relief",
+        "雕纹无崩边"
+      ],
+      [
+        "surface",
+        "表面与样板色号一致"
+      ]
+    ]
+  },
+  "terms": "仅作演练，无真实扣款。顾客可在分账前发起质量或交期争议，客服核对证据并全额退款或说明理由恢复流程。争议期间暂停制作和分账。未成团预售到期原路全退，成团后个别退款不撤销已达成的生产承诺。限量编号退款时作废，不再复用。",
+  "quality": "出货前逐项检查。任一项不合格须说明原因并返工，复验通过后方可发货。"
+}
