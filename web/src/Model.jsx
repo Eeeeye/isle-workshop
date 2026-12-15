@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 import * as T from 'three'
-import { Minus, Plus, RotateCcw, Move3D, ScanLine } from 'lucide-react'
+import { Minus, Plus, RotateCcw, Box, ScanLine, MoveHorizontal, Maximize, Minimize } from 'lucide-react'
 import { studio, compose, release } from './objects'
 import { Art, Btn } from './ui'
+import { Seal } from './Devices'
 
 function screen(el) {
   const renderer = new T.WebGLRenderer({
@@ -46,7 +47,8 @@ function screen(el) {
       lastHeight = h
     }
     camera.aspect = w / h
-    camera.position.z = (kind === 'case' ? 7.35 : 5.82) / zoom / Math.min(1, camera.aspect)
+    camera.position.z = (kind === 'case' ? 8.08 : 6.15) / zoom / Math.min(1, camera.aspect)
+    if (camera.aspect < 1.08) camera.position.z *= 1.08
     camera.updateProjectionMatrix()
     renderer.render(scene, camera)
     el.dataset.drawn = 'yes'
@@ -61,8 +63,8 @@ function screen(el) {
       model.rotation.set(-0.736, -0.093, -0.513, 'YXZ')
       model.position.set(0.008, 0.136, 0)
     } else {
-      model.rotation.set(-0.16, -0.37, 0.119, 'YXZ')
-      model.position.set(0.036, -0.133, 0)
+      model.rotation.set(-0.116, -0.394, -0.116, 'YXZ')
+      model.position.set(0.065, -0.096, 0)
     }
     paint()
   }
@@ -107,6 +109,21 @@ function screen(el) {
 }
 
 export function Model({ visual, measures, product }) {
+  const frame = useRef(null)
+  const [enlarged, expand] = useState(false)
+  useEffect(() => {
+    const sync = () => expand(document.fullscreenElement === frame.current)
+    document.addEventListener('fullscreenchange', sync)
+    return () => document.removeEventListener('fullscreenchange', sync)
+  }, [])
+  const fullscreen = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen()
+      else await frame.current?.requestFullscreen()
+    } catch {
+      canvas.current?.focus()
+    }
+  }
   const canvas = useRef(null),
     display = useRef(null),
     drag = useRef(null)
@@ -152,13 +169,22 @@ export function Model({ visual, measures, product }) {
     if (e.key === 'Home') display.current?.reset()
   }
   return (
-    <figure className={'display ' + (art ? 'is-flat ' : '') + visual.kind}>
+    <figure ref={frame} className={'display ' + (art ? 'is-flat ' : '') + visual.kind}>
+      <div className="inscription">
+        <h1 aria-label={visual.name} key={visual.name}>
+          {visual.name.split(' · ')[0]}
+        </h1>
+        <p>
+          {visual.name.split(' · ')[1]}
+          <i />
+          {product.name}
+        </p>
+        <Seal />
+      </div>
       <div className="frameText">
-        <span className="plate">
-          {product.number} &nbsp;/&nbsp; {product.caption}
-        </span>
+        <span>{product.caption}</span>
         <span className="mm">
-          {product.size} {measures.span} mm
+          {product.size} {measures.span} <small>mm</small>
         </span>
       </div>
       <canvas
@@ -186,18 +212,33 @@ export function Model({ visual, measures, product }) {
           {fallback ? (
             <span>设备使用平面预览</span>
           ) : (
-            <Btn tone="glass" icon={art ? Move3D : ScanLine} onClick={() => setFlat(!flat)}>
+            <Btn tone="glass" icon={art ? Box : ScanLine} onClick={() => setFlat(!flat)}>
               {art ? '立体预览' : '纹样平面图'}
             </Btn>
           )}
         </div>
         {!art && (
-          <div className="zoom">
-            <Btn tone="glyph" title="缩小" icon={Minus} onClick={() => display.current.zoom(-0.115)} />
-            <Btn tone="glyph" title="放大" icon={Plus} onClick={() => display.current.zoom(0.115)} />
-            <Btn tone="glyph" title="复位" icon={RotateCcw} onClick={() => display.current.reset()} />
-          </div>
+          <span className="rotateHint">
+            <MoveHorizontal size={17} aria-hidden /> 拖动旋转
+          </span>
         )}
+        <div className="zoom">
+          {!art && (
+            <>
+              <Btn tone="glyph" title="缩小" icon={Minus} onClick={() => display.current.zoom(-0.115)} />
+              <Btn tone="glyph" title="放大" icon={Plus} onClick={() => display.current.zoom(0.115)} />
+              <Btn tone="glyph" title="复位" icon={RotateCcw} onClick={() => display.current.reset()} />
+            </>
+          )}
+          {document.fullscreenEnabled && (
+            <Btn
+              tone="glyph"
+              title={enlarged ? '退出全屏' : '全屏预览'}
+              icon={enlarged ? Minimize : Maximize}
+              onClick={fullscreen}
+            />
+          )}
+        </div>
       </figcaption>
     </figure>
   )

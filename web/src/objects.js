@@ -68,6 +68,101 @@ function grain() {
   return map
 }
 
+// Use the actual outline as the edge of the glaze pool. Every repeat shares a
+// high-resolution sample, including concave wind and wave patterns.
+function fired(relief) {
+  const polygon = relief[0].vertices.map(([x, y]) => [x * 0.01, -y * 0.01])
+  const points = polygon.map(([x, y], i) => {
+    const [u, v] = polygon[(i + 1) % polygon.length],
+      dx = u - x,
+      dy = v - y
+    return [x, y, dx, dy, 1 / Math.max(0.0000001, dx * dx + dy * dy)]
+  })
+  const loX = Math.min(...polygon.map((p) => p[0])) - 0.025
+  const loY = Math.min(...polygon.map((p) => p[1])) - 0.025
+  const width = Math.max(...polygon.map((p) => p[0])) - loX + 0.025
+  const height = Math.max(...polygon.map((p) => p[1])) - loY + 0.025
+  const W = 144,
+    H = 256,
+    depth = new Float32Array(W * H),
+    paint = new Uint8Array(W * H * 4),
+    slopes = new Uint8Array(W * H * 4)
+  let seed = 9848
+  function rnd() {
+    seed = (seed * 16807) % 2147483647
+    return seed / 2147483647
+  }
+  for (let j = 0; j < H; j++)
+    for (let i = 0; i < W; i++) {
+      const u = (i + 0.5) / W,
+        v = (j + 0.5) / H,
+        x = loX + u * width,
+        y = loY + v * height
+      let sq = 1
+      for (let k = 0; k < points.length; k++) {
+        const p = points[k],
+          a = x - p[0],
+          b = y - p[1],
+          t = clamp((a * p[2] + b * p[3]) * p[4], 0, 1)
+        const sx = a - t * p[2],
+          sy = b - t * p[3]
+        sq = Math.min(sq, sx * sx + sy * sy)
+      }
+      const rim = Math.sqrt(sq)
+      const field = 1 - Math.exp(-rim * 22)
+      const pearl =
+        Math.sin(11 * u + 4 * v + Math.sin(7 * v)) * 0.032 +
+        Math.cos(34 * v - 8 * u + 0.28 * Math.sin(21 * u)) * 0.018
+      const glint = rnd() > 0.983 ? 0.147 : 0
+      const light = clamp(
+        (0.145 + 0.855 * field) * (0.46 + 0.61 * v) + pearl + (rnd() - 0.5) * 0.073 + glint,
+        0.04,
+        1,
+      )
+      const k = i + W * j
+      depth[k] = 0.018 * field + 0.0015 * pearl
+      paint[k * 4] = Math.round(255 * clamp(light * 0.94 + glint * 0.75, 0, 1))
+      paint[k * 4 + 1] = Math.round(255 * light)
+      paint[k * 4 + 2] = Math.round(255 * clamp(light + 0.033 * (1 - v), 0, 1))
+      paint[k * 4 + 3] = 255
+    }
+  for (let j = 0; j < H; j++)
+    for (let i = 0; i < W; i++) {
+      const k = i + W * j
+      const x = ((depth[k - (i > 0 ? 1 : 0)] - depth[k + (i < W - 1 ? 1 : 0)]) * 0.5 * W) / width
+      const y = ((depth[k - (j > 0 ? W : 0)] - depth[k + (j < H - 1 ? W : 0)]) * 0.5 * H) / height
+      const len = Math.sqrt(x * x + y * y + 1)
+      slopes[k * 4] = Math.round(127.5 * (1 + x / len))
+      slopes[k * 4 + 1] = Math.round(127.5 * (1 + y / len))
+      slopes[k * 4 + 2] = Math.round(127.5 * (1 + 1 / len))
+      slopes[k * 4 + 3] = 255
+    }
+  function tex(data) {
+    const map = new T.DataTexture(data, W, H)
+    map.magFilter = T.LinearFilter
+    map.minFilter = T.LinearMipmapLinearFilter
+    map.generateMipmaps = true
+    map.needsUpdate = true
+    return map
+  }
+  const coat = { map: tex(paint), normalMap: tex(slopes), envMapIntensity: 0.68 }
+  return {
+    coat,
+    orient(geometry, i) {
+      const a = (tau * i) / relief.length,
+        cs = Math.cos(a),
+        sn = Math.sin(a)
+      const { position, uv } = geometry.attributes
+      for (let k = 0; k < position.count; k++) {
+        const x = position.getX(k),
+          y = position.getY(k)
+        uv.setXY(k, (cs * x - sn * y - loX) / width, (sn * x + cs * y - loY) / height)
+      }
+      uv.needsUpdate = true
+    },
+  }
+}
+
 export function compose(visual, d) {
   const obj = new T.Group()
   const wood = visual.kind === 'case'
@@ -84,10 +179,9 @@ export function compose(visual, d) {
   const bronze = mat('#906031', 0.86, 0.28)
   const edge = mat('#fff1cd', 0.8, 0.2)
   const dark = mat(base, 0.096, 0.38, { envMapIntensity: 0.39 })
-  const enamel = mat(tone, 0.23, 0.235, { envMapIntensity: 0.57 })
-  const opal = mat(new T.Color(light).lerp(new T.Color(tone), 0.54), 0.23, 0.216, {
-    envMapIntensity: 0.67,
-  })
+  const glaze = fired(visual.path)
+  const enamel = mat(new T.Color(tone).multiplyScalar(1.05), 0.35, 0.245, glaze.coat)
+  const opal = mat(new T.Color(light).lerp(new T.Color(tone), 0.69), 0.31, 0.224, glaze.coat)
   const pearl = mat(light, 0.165, 0.218)
   const medallion = new T.Group()
   obj.add(medallion)
@@ -220,6 +314,7 @@ export function compose(visual, d) {
       bevelThickness: 0.006,
       steps: 1,
     })
+    glaze.orient(geometry, i)
     add(geometry, i % 2 === 0 ? enamel : opal, 0, 0, 0.018, medallion)
     const points = cell.vertices.map((p) => point(p, z + 0.004))
     if (visual.finish === 'facet') {
@@ -261,7 +356,7 @@ export function release(obj) {
     if (child.material) mats.add(child.material)
   })
   for (const material of mats) {
-    if (material.map) maps.add(material.map)
+    for (const key of ['map', 'normalMap', 'bumpMap']) if (material[key]) maps.add(material[key])
     material.dispose()
   }
   for (const mesh of geos) mesh.dispose()

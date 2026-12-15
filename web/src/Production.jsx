@@ -859,7 +859,6 @@ export function Production({ app }) {
   return (
     <>
       <IndexTitle
-        kicker="ISLE  /  MADE TO ORDER"
         title="制造与订单"
         actions={
           <Btn tone="paper" icon={FilePlus2} onClick={() => app.go('production', { flow: 'new' })}>

@@ -562,7 +562,6 @@ export function Desk({ app }) {
   return (
     <>
       <IndexTitle
-        kicker="ISLE  /  TRADE DESK"
         title="企业服务"
         actions={
           <Btn icon={RefreshCw} tone="paper" onClick={app.refresh}>

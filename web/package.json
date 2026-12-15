@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "esbuild src/main.jsx --minify --bundle --legal-comments=linked --target=es2022 --outfile=../dist/app.js && node src/notices.cjs"
+    "build": "esbuild src/main.jsx --minify --bundle --legal-comments=linked --external:/assets/* --target=es2022 --outfile=../dist/app.js && node src/notices.cjs"
   },
   "dependencies": {
     "react": "19.3.1",

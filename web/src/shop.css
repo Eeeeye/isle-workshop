@@ -76,45 +76,6 @@
   height: fit-content;
   overflow: hidden;
 }
-.mat {
-  display: grid;
-  place-items: center;
-  margin: calc(0px - clamp(17px, 1.64vw, 25px));
-  margin-bottom: 6px;
-  position: relative;
-  isolation: isolate;
-  background: radial-gradient(120% 140% at 7% 0%, #30594f, #10352f 80%);
-  padding: 26px;
-}
-.mat1 {
-  background: radial-gradient(125% 120% at 15% 15%, #b69768, #825135);
-}
-.mat2 {
-  background: radial-gradient(130% 125% at 18% 8%, #49657f, #293f57 88%);
-}
-.mat span {
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  color: #fff9e8bd;
-  font-size: 11px;
-  letter-spacing: 0.07em;
-}
-.mat:before {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: repeating-radial-gradient(
-    ellipse at 30% 180%,
-    transparent 12px,
-    transparent 18px,
-    #ffffff0e 19px,
-    transparent 20px
-  );
-  opacity: 0.65;
-}
-.mat img,
 .thumbnail {
   display: block;
   position: relative;
@@ -127,15 +88,6 @@
 .thumbnail {
   align-self: center;
   margin: 7px;
-}
-.mat + div h2 {
-  overflow-wrap: anywhere;
-}
-.motifItem .more {
-  margin-top: auto;
-}
-.motifItem .btn {
-  width: 100%;
 }
 .more {
   font-size: 13px;
@@ -386,12 +338,6 @@
   .gallery {
     gap: 14px;
   }
-  .mat {
-    margin: -16px -16px 6px;
-  }
-  .mat img {
-    width: 59%;
-  }
   .orderColumns .card {
     padding: 15px;
   }
@@ -449,12 +395,6 @@
   .journey li {
     font-size: 11px;
   }
-  .mat {
-    padding: 25px;
-  }
-  .mat img {
-    max-width: 159px;
-  }
   .searchBar {
     gap: 13px;
   }
@@ -484,33 +424,5 @@
   }
   .areaTabs {
     gap: 6px 10px;
-  }
-}
-.smallNav {
-  display: none;
-}
-@media (max-width: 700px) {
-  .top nav {
-    display: none;
-  }
-  .smallNav {
-    display: block;
-    grid-column: 1/-1;
-    grid-row: 2;
-    margin: 0 0 10px;
-  }
-  .smallNav label {
-    display: grid;
-    grid-template-columns: 58px minmax(0, 1fr);
-    align-items: center;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .smallNav select {
-    background-color: #f6f7f3;
-    border-color: var(--line);
-    padding-block: 6px;
-    color: var(--pine);
-    font-weight: 600;
   }
 }

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import {
   Check,
   CheckCircle2,
@@ -7,9 +7,9 @@ import {
   Download,
   ImagePlus,
   RefreshCw,
-  Send,
-  Sparkles,
-  Wand2,
+  Files,
+  ArrowUpRight,
+  ArrowRight,
   X,
 } from 'lucide-react'
 import {
@@ -24,7 +24,6 @@ import {
   Pill,
   Role,
   Select,
-  Switch,
   Waiting,
   request,
   time,
@@ -33,6 +32,7 @@ import {
 } from './ui'
 import { characterize } from './reference'
 import { Model } from './Model'
+import { Cut, Motif, TypeMark } from './Devices'
 
 export function initial(catalog, kind = 'pendant') {
   const product = catalog.products[kind]
@@ -176,101 +176,134 @@ export function Reference({ value, onChange }) {
     </details>
   )
 }
-function Inspiration({ app }) {
-  const { draft, setDraft, catalog, role, setRole } = app
+function Piece({ app }) {
+  const { draft, catalog, setDraft } = app
+  function switchProduct(kind) {
+    if (draft.idea.kind !== kind)
+      setDraft({
+        ...initial(catalog, kind),
+        idea: { ...draft.idea, kind },
+        source_asset: draft.source_asset,
+      })
+  }
+  return (
+    <div className="pickPiece" role="group" aria-label="选择产品">
+      {Object.entries(catalog.products).map(([key, p]) => (
+        <button
+          type="button"
+          key={key}
+          aria-pressed={draft.idea.kind === key}
+          onClick={() => switchProduct(key)}
+        >
+          <TypeMark kind={key} />
+          <span>{p.name}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function Inspiration({ app, view, preview }) {
+  const { draft, setDraft, catalog, role } = app
   const { idea } = draft
   function change(values) {
     setDraft({ ...draft, idea: { ...idea, ...values, variant: 0 } })
   }
-  function switchProduct(kind) {
-    setDraft({ ...initial(catalog, kind), idea: { ...idea, kind }, source_asset: draft.source_asset })
-  }
-  const { products } = catalog
+  const style = preview.value?.visual
+  const selected = style?.name?.split(' · ') || []
   return (
-    <Card className="inspiration" title="造型与灵感" tag={<span className="step">01</span>}>
-      <Switch
-        name="选择产品"
-        value={idea.kind}
-        onChange={switchProduct}
-        options={Object.fromEntries(Object.entries(products).map(([k, v]) => [k, v.name]))}
-      />
+    <div className="inspiration tabbody" hidden={view !== 'decor'} id="decor" aria-label="纹样设计">
       <div className="creative">
-        <Field name={role === 'buyer' ? '说说你的定制想法' : '设计描述'}>
+        <div className="row apart">
+          <label htmlFor="brief">{role === 'buyer' ? '定制想法' : '设计描述'}</label>
+          <div className="suggest">
+            <span>试试</span>
+            {['青色浪花', '六角星芒'].map((word, i) => (
+              <button
+                key={word}
+                onClick={() =>
+                  change({
+                    prompt: i ? '琥珀金，六角星芒和几何切面' : '海浪轻卷，湖水般的青色，线条柔和',
+                    motif: 'auto',
+                    finish: 'auto',
+                    palette: 'auto',
+                  })
+                }
+              >
+                {word}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="briefPad">
           <textarea
+            id="brief"
             aria-label="设计描述"
             maxLength={130}
-            rows={3}
-            placeholder="如 靛蓝色的浪花，几何折线"
+            rows={2}
+            placeholder="写下图案、用料或色彩"
             value={idea.prompt}
             onChange={(e) => change({ prompt: e.target.value })}
           />
-        </Field>
-        <div className="suggest">
-          <button
-            onClick={() =>
-              change({
-                prompt: '海浪轻卷，湖水般的青色，线条柔和',
-                motif: 'auto',
-                finish: 'auto',
-                palette: 'auto',
-              })
-            }
-          >
-            青色浪花
-          </button>
-          <button
-            onClick={() =>
-              change({
-                prompt: '琥珀金，六角星芒和几何切面',
-                motif: 'auto',
-                finish: 'auto',
-                palette: 'auto',
-              })
-            }
-          >
-            六角星芒
-          </button>
+          {draft.source_asset ? (
+            <div className="sourceLine">
+              <span>源纹样 {draft.source_asset}</span>
+              <Btn
+                title="放弃改编，重新创作"
+                tone="bare"
+                icon={X}
+                onClick={() => setDraft(initial(catalog, idea.kind))}
+              />
+            </div>
+          ) : (
+            <Reference
+              key={idea.reference?.source || 'source'}
+              value={idea.reference}
+              onChange={(reference) => change({ reference })}
+            />
+          )}
         </div>
       </div>
-      {draft.source_asset ? (
-        <div className="sourceLine">
-          <span>源纹样 {draft.source_asset}</span>
-          <Btn
-            title="放弃改编，重新创作"
-            tone="bare"
-            icon={X}
-            onClick={() => setDraft(initial(catalog, idea.kind))}
-          />
+      <div className="swatchField">
+        <div className="row apart">
+          <span>纹样家族</span>
+          <small>{selected[0] || ''}</small>
         </div>
-      ) : (
-        <Reference
-          key={idea.reference?.source || 'source'}
-          value={idea.reference}
-          onChange={(reference) => change({ reference })}
-        />
-      )}
-      <Field name="纹样家族">
-        <Select
-          name="纹样家族"
-          options={[
-            ['auto', '根据灵感匹配'],
-            ...catalog.motifs.map((m) => [m.id, m.name + ' · ' + m.shape]),
-          ]}
-          onChange={(motif) => change({ motif })}
-          value={idea.motif}
-        />
-      </Field>
-      <div className="field">
+        <div className="drawn family" role="group" aria-label="纹样家族">
+          {[{ id: 'auto', name: '自动', shape: '根据设计描述匹配' }, ...catalog.motifs].map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              title={m.shape}
+              aria-pressed={m.id === idea.motif}
+              onClick={() => change({ motif: m.id })}
+            >
+              <Motif id={m.id} /> {m.name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="swatchField">
         <span>线条风格</span>
-        <Switch
-          name="线条风格"
-          value={idea.finish}
-          options={{ auto: '匹配', ...catalog.finishes }}
-          onChange={(finish) => change({ finish })}
-        />
+        <div className="drawn finishes" role="group" aria-label="线条风格">
+          {Object.entries({ auto: '自动', ...catalog.finishes }).map(([id, name]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={id === idea.finish}
+              onClick={() => change({ finish: id })}
+            >
+              <Cut id={id} />
+              {name}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="field">
-        <span>釉色与镶边</span>
+      <div className="swatchField">
+        <div className="row apart">
+          <span>釉色与镶边</span>
+          <small>{selected[1] || ''}</small>
+        </div>
         <div className="colors" role="group" aria-label="配色">
           <button
             aria-label="自动配色"
@@ -278,7 +311,7 @@ function Inspiration({ app }) {
             aria-pressed={idea.palette === 'auto'}
             onClick={() => change({ palette: 'auto' })}
           >
-            <Wand2 size={16} />
+            <span>自动</span>
           </button>
           {catalog.palettes.map((p) => (
             <button
@@ -298,15 +331,7 @@ function Inspiration({ app }) {
           ))}
         </div>
       </div>
-      <div className="benchSide">
-        <Switch
-          name="创作视角"
-          value={['designer', 'buyer'].includes(role) ? role : ''}
-          options={{ designer: '设计师', buyer: '定制顾客' }}
-          onChange={setRole}
-        />
-      </div>
-    </Card>
+    </div>
   )
 }
 function Display({ app, preview }) {
@@ -326,22 +351,12 @@ function Display({ app, preview }) {
   return (
     <article aria-busy={stale && !error} className="hero">
       <Model visual={v} measures={from.measures} product={product} />
-      <div className="variantBar">
-        <div className="row apart">
-          <div>
-            <h2>{v.name}</h2>
-            <div className="quiet">
-              {v.petals} 重 · {catalog.finishes[v.finish]} · {v.stamp.slice(0, 6).toUpperCase()}
-            </div>
+      <div className="variantBar" data-key={v.stamp}>
+        <div className="seriesHeader">
+          <h2>同系试样</h2>
+          <div className="quiet">
+            {v.petals} 重 · {catalog.finishes[v.finish]}
           </div>
-          <Btn
-            tone="bare"
-            icon={RefreshCw}
-            disabled={stale}
-            onClick={() => choose((v.variant + 3) % 10000)}
-          >
-            换一组
-          </Btn>
         </div>
         <div className="series">
           {variants.map((p, i) => (
@@ -353,12 +368,20 @@ function Display({ app, preview }) {
             >
               <Art visual={p.svg} alt="" />
               <span>
-                {i === 0 ? '当前' : '变体 ' + i}
+                {['当前', '其二', '其三'][i]}
                 <small>{p.petals} 重</small>
               </span>
             </button>
           ))}
         </div>
+        <Btn
+          tone="bare"
+          icon={RefreshCw}
+          disabled={stale}
+          onClick={() => choose((v.variant + 3) % 10000)}
+        >
+          换一组
+        </Btn>
       </div>
     </article>
   )
@@ -384,17 +407,27 @@ function Reason({ row, onFix }) {
     </div>
   )
 }
-function Verdict({ report, onFix }) {
+function Verdict({ report, onFix, inspect }) {
   return (
     <>
       <div className={'verdict ' + (report.feasible ? 'pass' : 'fail')}>
         {report.feasible ? <CheckCircle2 size={19} /> : <CircleAlert size={19} />}
         <div>
           <b>{report.verdict}</b>
-          <small>
-            工位版本 {report.revision} · {report.checks.length - report.failed.length} /{' '}
-            {report.checks.length} 项达标
-          </small>
+          {inspect ? (
+            <button className="checkDetails" onClick={inspect}>
+              查看判据
+              <span>
+                {report.checks.length - report.failed.length}/{report.checks.length}
+              </span>
+              <ChevronDown aria-hidden size={14} />
+            </button>
+          ) : (
+            <small>
+              工位版本 {report.revision} · {report.checks.length - report.failed.length} /{' '}
+              {report.checks.length} 项达标
+            </small>
+          )}
         </div>
       </div>
       {report.checks
@@ -405,7 +438,7 @@ function Verdict({ report, onFix }) {
     </>
   )
 }
-function Dimensions({ app, preview }) {
+function Dimensions({ app, preview, view, select, inspect }) {
   const { draft, setDraft, role, notify, catalog, showDesign } = app
   const { measures, idea, workshop } = draft
   const product = catalog.products[idea.kind]
@@ -428,79 +461,111 @@ function Dimensions({ app, preview }) {
   }
   const physical = report?.feasible
   return (
-    <Card title="工艺与尺寸" tag={<span className="step">02</span>} className="dimension">
-      <Select
-        name="试制工位"
-        value={workshop}
-        options={shopOptions(catalog.workshops, idea.kind)}
-        onChange={(id) => setDraft({ ...draft, workshop: id })}
-      />
-      <div className="row apart metricTitle">
-        <span>规格参数 · mm</span>
-        <Btn
-          tone="bare"
-          icon={RotateBack}
-          onClick={() => setDraft({ ...draft, measures: product.defaults })}
-        >
-          恢复样例
-        </Btn>
+    <aside className="inspector" aria-label="设计与工艺">
+      <div className="toolHeading">
+        <div role="group" aria-label="编辑内容">
+          <button
+            type="button"
+            aria-pressed={view === 'decor'}
+            aria-controls="decor"
+            onClick={() => select('decor')}
+          >
+            纹样设计
+          </button>
+          <button
+            type="button"
+            aria-pressed={view === 'build'}
+            aria-controls="build"
+            onClick={() => select('build')}
+          >
+            工艺与尺寸
+          </button>
+        </div>
+        <button className="toReview" onClick={() => app.go('review')}>
+          查看送审稿 <ArrowUpRight aria-hidden size={15} />
+        </button>
       </div>
-      <div className="readouts">
-        {product.specs.map((s) => {
-          const m = measures[s.key]
-          return (
-            <div className={'metric ' + (bad.includes(s.key) ? 'wrong' : '')} key={s.key}>
-              <label htmlFor={'num-' + s.key}>{s.label}</label>
-              <input
-                aria-label={s.label + '滑杆'}
-                type="range"
-                min={s.min}
-                max={s.max}
-                step={s.step}
-                value={m === '' ? s.min : m}
-                onChange={(e) => set(s.key, Number(e.target.value))}
-              />
-              <input
-                id={'num-' + s.key}
-                type="number"
-                min={s.min}
-                max={s.max}
-                step="any"
-                value={m}
-                onChange={(e) => set(s.key, e.target.value === '' ? '' : Number(e.target.value))}
-              />
-            </div>
-          )
-        })}
+      <Piece app={app} />
+      <Inspiration app={app} preview={preview} view={view} />
+      <div className="dimension tabbody" id="build" hidden={view !== 'build'} aria-label="工艺与尺寸">
+        <Field name="试制工位">
+          <Select
+            name="试制工位"
+            value={workshop}
+            options={shopOptions(catalog.workshops, idea.kind)}
+            onChange={(id) => setDraft({ ...draft, workshop: id })}
+          />
+        </Field>
+        <div className="row apart metricTitle">
+          <span>规格参数 · mm</span>
+          <Btn
+            tone="bare"
+            icon={RotateBack}
+            onClick={() => setDraft({ ...draft, measures: product.defaults })}
+          >
+            恢复样例
+          </Btn>
+        </div>
+        <div className="readouts">
+          {product.specs.map((s) => {
+            const m = measures[s.key]
+            return (
+              <div className={'metric ' + (bad.includes(s.key) ? 'wrong' : '')} key={s.key}>
+                <label htmlFor={'num-' + s.key}>{s.label}</label>
+                <input
+                  aria-label={s.label + '滑杆'}
+                  type="range"
+                  min={s.min}
+                  max={s.max}
+                  step={s.step}
+                  value={m === '' ? s.min : m}
+                  onChange={(e) => set(s.key, Number(e.target.value))}
+                />
+                <input
+                  id={'num-' + s.key}
+                  type="number"
+                  min={s.min}
+                  max={s.max}
+                  step="any"
+                  value={m}
+                  onChange={(e) => set(s.key, e.target.value === '' ? '' : Number(e.target.value))}
+                />
+              </div>
+            )
+          })}
+        </div>
       </div>
-      <div className="verdictWrap" aria-live="polite">
-        {error ? (
-          <Notice>{error.message}</Notice>
-        ) : report ? (
-          <Verdict report={report} onFix={(r) => set(r.field, r.proposal)} />
-        ) : (
-          <div className="checking">正在评估当前规格…</div>
+      <div className="decision">
+        <div className="verdictWrap" aria-live="polite">
+          {error ? (
+            <Notice>{error.message}</Notice>
+          ) : report ? (
+            <Verdict report={report} inspect={inspect} onFix={(r) => set(r.field, r.proposal)} />
+          ) : (
+            <div className="checking">正在评估当前规格…</div>
+          )}
+        </div>
+        {report?.failed.includes('motif_gap') && (
+          <Btn
+            tone="soft"
+            onClick={() =>
+              setDraft({
+                ...draft,
+                idea: { ...idea, prompt: '四瓣莲花，圆弧', finish: 'soft', motif: 'lotus', variant: 0 },
+              })
+            }
+          >
+            试用疏纹并重新评估
+          </Btn>
         )}
+        <Role app={app} roles={['designer', 'buyer']}>
+          <Btn disabled={busy || stale} onClick={save}>
+            {physical === false ? '存为受限稿' : '保存并送复核'}
+            <ArrowRight aria-hidden size={20} />
+          </Btn>
+        </Role>
       </div>
-      {report?.failed.includes('motif_gap') && (
-        <Btn
-          tone="soft"
-          onClick={() =>
-            setDraft({
-              ...draft,
-              idea: { ...idea, prompt: '四瓣莲花，圆弧', finish: 'soft', motif: 'lotus', variant: 0 },
-            })
-          }
-        >
-          试用疏纹并重新评估
-        </Btn>
-      )}
-      <Role app={app} roles={['designer', 'buyer']}>
-        <Btn icon={Send} disabled={busy || stale} onClick={save}>
-          {physical === false ? '存为受限稿' : '保存并送复核'}
-        </Btn>
-      </Role>
-    </Card>
+    </aside>
   )
 }
 function RotateBack() {
@@ -541,7 +606,7 @@ export function Details({ report }) {
     </>
   )
 }
-function Examples({ app }) {
+function Examples({ app, edit }) {
   const { value: results, error } = useData('proof')
   const { draft, setDraft, catalog } = app
   function load(id) {
@@ -554,6 +619,7 @@ function Examples({ app }) {
       workshop: f.workshop,
       measures: f.measure,
     })
+    edit('build')
     window.scrollTo({ top: 0 })
   }
   return (
@@ -584,23 +650,22 @@ function Examples({ app }) {
 export function Bench({ app }) {
   const preview = useVisual(app.draft)
   const { value, stale } = preview
+  const [view, edit] = useState('decor')
+  const bench = useRef(null)
+  function inspect() {
+    bench.current?.focus({ preventScroll: true })
+    bench.current?.scrollIntoView({
+      block: 'start',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+  }
   return (
     <>
-      <IndexTitle
-        kicker="ISLE  /  DESIGN STUDIO"
-        title="创意工作台"
-        actions={
-          <Btn tone="paper" go onClick={() => app.go('review')}>
-            查看送审稿
-          </Btn>
-        }
-      />
-      <div className="worktable">
-        <Inspiration app={app} />
+      <section className="worktable" aria-label="创意工作台">
         <Display app={app} preview={preview} />
-        <Dimensions app={app} preview={preview} />
-      </div>
-      <div className="twocol">
+        <Dimensions app={app} preview={preview} view={view} select={edit} inspect={inspect} />
+      </section>
+      <div className="twocol container proofBench" ref={bench} tabIndex={-1} aria-label="工艺判据和试样">
         <Card
           title="工位判断依据"
           tag={value && <span className="step">规则版本 {value.report.standard.slice(0, 8)}</span>}
@@ -615,7 +680,7 @@ export function Bench({ app }) {
             </>
           )}
         </Card>
-        <Examples app={app} />
+        <Examples app={app} edit={edit} />
       </div>
     </>
   )
@@ -630,7 +695,6 @@ export function Review({ app }) {
     <>
       <IndexTitle
         title="工艺复核"
-        kicker="ISLE  /  APPROVAL"
         actions={
           <Btn tone="paper" onClick={() => go('studio')} go>
             返回创意工作台
@@ -721,7 +785,7 @@ function Inspect({ app, d, copy }) {
           <Btn tone="soft" icon={Download} href={'/api/designs/' + d.id + '/vector'} download>
             导出 SVG
           </Btn>
-          <Btn tone="paper" icon={Sparkles} onClick={copy}>
+          <Btn tone="paper" icon={Files} onClick={copy}>
             复制到工作台
           </Btn>
         </div>
@@ -803,9 +867,7 @@ export function Equipment({ app }) {
   const shop = catalog.workshops.find((s) => s.id === key)
   return (
     <>
-      <IndexTitle title="工位规则" kicker="ISLE  /  SPECIFICATIONS">
-        更新后仅影响新判断。旧稿保留原始阈值，并停止用于新投产。
-      </IndexTitle>
+      <IndexTitle title="工位规则">更新后仅影响新判断。旧稿保留原始阈值，并停止用于新投产。</IndexTitle>
       <div className="split">
         <Card title="选择工位">
           <div className="options">

@@ -91,11 +91,10 @@ export function Art({ visual, alt = '系列图样', ...props }) {
     />
   )
 }
-export function IndexTitle({ kicker, title, children, actions }) {
+export function IndexTitle({ title, children, actions }) {
   return (
     <header className="pageHeading">
       <div>
-        <div className="eyebrow">{kicker}</div>
         <h1>{title}</h1>
         {children && <p>{children}</p>}
       </div>

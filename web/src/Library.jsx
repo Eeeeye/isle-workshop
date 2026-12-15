@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { ArrowUpRight, FileCheck, Search, BookOpen } from 'lucide-react'
+import { ArrowUpRight, FileCheck, Search, BookOpen, LayoutGrid, Rows3, RotateCcw } from 'lucide-react'
 import { Reference, initial } from './Bench'
 import {
   Art,
@@ -57,14 +57,17 @@ function Permit({ row, rules, app }) {
     />
   )
 }
+const defaults = {
+  text: '',
+  use: 'display',
+  kind: '',
+  market: 'local',
+  reference: null,
+}
 function Browse({ app, rules }) {
-  const [filters, update] = useState({
-    text: '',
-    use: 'display',
-    kind: '',
-    market: 'local',
-    reference: null,
-  })
+  const [filters, update] = useState(defaults)
+  const [list, setList] = useState(false)
+  const [generation, rekey] = useState(0)
   const [items, setItems] = useState([])
   const [problem, setProblem] = useState(null)
   const [pending, mark] = useState(true)
@@ -79,7 +82,9 @@ function Browse({ app, rules }) {
         body: { ...filters, kind: filters.kind || null },
         signal: c.signal,
       })
-        .then(setItems)
+        .then((rows) => {
+          if (!c.signal.aborted) setItems(rows)
+        })
         .catch((e) => {
           if (!c.signal.aborted) setProblem(e)
         })
@@ -100,8 +105,21 @@ function Browse({ app, rules }) {
     go('studio')
   }
   return (
-    <>
+    <div className="archive">
       <Card className="searchCard">
+        <div className="filterTitle">
+          <h2>筛选条件</h2>
+          <Btn
+            tone="bare"
+            icon={RotateCcw}
+            onClick={() => {
+              update(defaults)
+              rekey((g) => g + 1)
+            }}
+          >
+            重置
+          </Btn>
+        </div>
         <div className="searchBar">
           <Field name="图文检索">
             <div className="textSearch">
@@ -141,62 +159,93 @@ function Browse({ app, rules }) {
         </div>
         <div className="imageBar">
           <Reference
+            key={generation}
             value={filters.reference}
             onChange={(reference) => update({ ...filters, reference })}
           />
-          <span className="quiet" aria-live="polite">
-            {pending ? '检索中…' : items.length + ' 份许可符合筛选范围 · 按相似度排列'}
-          </span>
         </div>
       </Card>
-      {problem ? (
-        <Notice>{problem.message}</Notice>
-      ) : items.length ? (
-        <div className="gallery" aria-busy={pending}>
-          {items.map((r, i) => (
-            <Card key={r.id} className="motifItem">
-              <div className={'mat mat' + (i % 3)}>
-                <span>{r.id}</span>
-                <Art visual={r.svg} alt={r.title} />
-              </div>
-              <div className="row apart">
-                <h2>{r.title}</h2>
-                <Pill value="good" label={rules.territories[r.permit.territory]} />
-              </div>
-              <div>
-                <p>{r.summary}</p>
-                <small>{r.matched.join(' · ') || r.style.name}</small>
-              </div>
-              <div className="chips">
-                {r.permit.uses.map((x) => (
-                  <span key={x}>{rules.uses[x]}</span>
-                ))}
-              </div>
-              <details className="more">
-                <summary>查看许可与来源</summary>
-                <Permit row={r} app={app} rules={rules} />
-              </details>
-              <Btn
-                tone="soft"
-                disabled={
-                  pending || !r.permit.uses.includes('adapt') || r.permit.territory === 'overseas'
-                }
-                icon={ArrowUpRight}
-                onClick={() => remix(r)}
-              >
-                {!r.permit.uses.includes('adapt') || r.permit.territory === 'overseas'
-                  ? '无本地改编许可'
-                  : '用此纹样创作'}
-              </Btn>
-            </Card>
-          ))}
+      <section className="shelf" aria-label="检索结果">
+        <div className="indexLine">
+          <p aria-live="polite">
+            {pending ? (
+              '检索中…'
+            ) : (
+              <>
+                <b>{items.length}</b> 份可用纹样<span>按相似度排列</span>
+              </>
+            )}
+          </p>
+          <div role="group" aria-label="展示方式">
+            <button type="button" onClick={() => setList(false)} aria-pressed={!list}>
+              <LayoutGrid size={15} aria-hidden /> 图录
+            </button>
+            <button type="button" onClick={() => setList(true)} aria-pressed={list}>
+              <Rows3 size={15} aria-hidden /> 清单
+            </button>
+          </div>
         </div>
-      ) : pending ? (
-        <Waiting />
-      ) : (
-        <Blank title="未找到符合当前许可的纹样">可以调整地域、用途或品类。</Blank>
-      )}
-    </>
+        {problem ? (
+          <Notice>{problem.message}</Notice>
+        ) : items.length ? (
+          <div className={'gallery' + (list ? ' inventory' : '')} aria-busy={pending}>
+            {items.map((r) => (
+              <Card key={r.id} className="motifItem">
+                <div className="mat">
+                  <svg
+                    className="crosses"
+                    aria-hidden="true"
+                    viewBox="0 0 300 238"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth=".7"
+                  >
+                    <path d="M13 14H25M19 8V20 M275 14H287M281 8V20M13 224H25M19 218V230 M275 224H287M281 218V230" />
+                    <circle cx="150" cy="119" r="96" />
+                    <path d="M150 16V28M150 210V222M48 119H60M240 119H252" />
+                  </svg>
+                  <span>{r.id}</span>
+                  <Art visual={r.svg} alt={r.title} />
+                </div>
+                <div className="record">
+                  <div className="row apart">
+                    <h2>{r.title}</h2>
+                    <Pill value="good" label={rules.territories[r.permit.territory]} />
+                  </div>
+                  <div>
+                    <p>{r.summary}</p>
+                    <small>{r.matched.join(' · ') || r.style.name}</small>
+                  </div>
+                  <p className="useSummary">{r.permit.uses.map((x) => rules.uses[x]).join(' · ')}</p>
+                </div>
+                <div className="itemActions">
+                  <details className="more">
+                    <summary>查看许可与来源</summary>
+                    <Permit row={r} app={app} rules={rules} />
+                  </details>
+                  <Btn
+                    tone="soft"
+                    disabled={
+                      pending || !r.permit.uses.includes('adapt') || r.permit.territory === 'overseas'
+                    }
+                    icon={ArrowUpRight}
+                    onClick={() => remix(r)}
+                  >
+                    {!r.permit.uses.includes('adapt') || r.permit.territory === 'overseas'
+                      ? '无本地改编许可'
+                      : '用此纹样创作'}
+                  </Btn>
+                </div>
+              </Card>
+            ))}
+          </div>
+        ) : pending ? (
+          <Waiting />
+        ) : (
+          <Blank title="未找到符合当前许可的纹样">可以调整地域、用途或品类。</Blank>
+        )}
+      </section>
+    </div>
   )
 }
 
@@ -462,7 +511,6 @@ export function Library({ app }) {
     <>
       <IndexTitle
         title="纹样与授权"
-        kicker="ISLE  /  PATTERN ARCHIVE"
         actions={
           <Btn tone="paper" icon={BookOpen} onClick={() => app.go('studio')}>
             去创作

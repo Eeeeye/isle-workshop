@@ -1,0 +1,517 @@
+/* The same stock and rules as the worktable. */
+.decision .checkDetails {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #625f53;
+  font-size: 12px;
+  min-height: 28px;
+  font-variant-numeric: tabular-nums;
+}
+.decision .checkDetails:where(:hover, :focus-visible) {
+  color: var(--seal);
+}
+.proofBench {
+  scroll-margin-top: calc(var(--bar) + 18px);
+}
+.proofBench:focus {
+  outline: none;
+}
+.proofBench:focus-visible .cardTitle {
+  border-color: var(--seal);
+}
+.workPage .areaTabs button {
+  padding-inline: 0;
+  letter-spacing: 0.06em;
+}
+.workPage .areaTabs button[aria-pressed='true'] {
+  border-color: var(--seal);
+  color: var(--ink);
+}
+.archive {
+  display: grid;
+  grid-template-columns: clamp(216px, 18vw, 267px) minmax(0, 1fr);
+  gap: clamp(23px, 3vw, 49px);
+  align-items: start;
+}
+.archive .searchCard {
+  padding: 0 clamp(18px, 2vw, 35px) 27px 0;
+  background: none;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  margin: 0;
+  gap: 17px;
+}
+.filterTitle,
+.indexLine,
+.indexLine [role='group'],
+.indexLine button {
+  display: flex;
+  align-items: center;
+}
+.filterTitle,
+.indexLine {
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  flex-wrap: wrap;
+}
+.filterTitle .btn {
+  padding: 4px 0 4px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 34px;
+}
+.filterTitle .btn svg {
+  width: 14px;
+}
+.filterTitle h2 {
+  font-size: 18px;
+}
+.archive .searchBar {
+  grid-template-columns: 100%;
+  gap: 16px;
+}
+.archive .searchBar input,
+.archive .searchBar select {
+  background-color: var(--panel);
+  font-size: 13px;
+  height: 40px;
+}
+.archive .imageBar {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+.archive .reference {
+  font-size: 13px;
+}
+.archive .reference summary {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.archive .reference summary svg:last-child {
+  margin: 0;
+}
+.shelf {
+  min-width: 0;
+}
+.indexLine {
+  margin-bottom: 17px;
+}
+.indexLine p {
+  font-size: 14px;
+}
+.indexLine b {
+  font:
+    600 21px/1.1 Georgia,
+    serif;
+  margin-right: 3px;
+}
+.indexLine p span {
+  padding-left: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.indexLine [role='group'] {
+  gap: 16px;
+}
+.indexLine button {
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 34px;
+}
+.indexLine button[aria-pressed='true'],
+.indexLine button:hover,
+.filterTitle .btn:hover {
+  color: var(--seal);
+}
+.indexLine button[aria-pressed='true'] {
+  font-weight: 600;
+}
+.shelf .gallery {
+  gap: 31px clamp(15px, 1.75vw, 30px);
+}
+.shelf .motifItem {
+  background: transparent;
+  padding: 0;
+  gap: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: visible;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  align-items: start;
+}
+.mat {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 300/238;
+  width: 100%;
+  position: relative;
+  background: #ebe6d7;
+  overflow: hidden;
+  isolation: isolate;
+}
+.motifItem:nth-child(4n + 2) .mat {
+  background: #e3e7df;
+}
+.motifItem:nth-child(4n + 3) .mat {
+  background: #e7e3dd;
+}
+.motifItem:nth-child(4n + 4) .mat {
+  background: #eae0d3;
+}
+.mat .crosses {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  color: #ad9b76;
+  opacity: 0.84;
+}
+.mat span {
+  position: absolute;
+  top: 3.3%;
+  left: 11%;
+  color: #605942;
+  line-height: 1.1;
+  font:
+    11px/1.15 Georgia,
+    serif;
+  letter-spacing: 0.1em;
+}
+.mat img {
+  display: block;
+  position: relative;
+  width: 56%;
+  height: auto;
+  aspect-ratio: 1;
+  filter: drop-shadow(1px 4px 3px #56432925);
+}
+.record {
+  padding: 15px 0 11px;
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.record h2 {
+  font-size: clamp(18px, 1.45vw, 22px);
+  overflow-wrap: anywhere;
+  letter-spacing: 0.05em;
+}
+.record .pill {
+  font-size: 12px;
+  color: #706244;
+  background: none;
+  padding: 2px 0;
+}
+.record p {
+  overflow-wrap: anywhere;
+}
+.record small,
+.record .useSummary {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.record small {
+  margin-top: 4px;
+}
+.itemActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 0 0 12px;
+}
+.itemActions .more {
+  margin: 0;
+  min-width: 0;
+}
+.itemActions .more summary {
+  font-size: 12px;
+  color: var(--muted);
+}
+.itemActions .more[open] {
+  width: 100%;
+}
+.itemActions .more summary:hover {
+  color: var(--ink);
+}
+.itemActions .more .definition > div {
+  grid-template-columns: 62px minmax(0, 1fr);
+}
+.itemActions .btn {
+  min-height: 35px;
+  padding: 5px 9px;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--pine);
+  flex-direction: row-reverse;
+  flex-shrink: 0;
+}
+.itemActions .btn svg {
+  width: 16px;
+}
+.itemActions .btn:disabled {
+  background: transparent;
+  padding-right: 0;
+  opacity: 1;
+  color: var(--muted);
+}
+.itemActions .btn:disabled svg {
+  display: none;
+}
+.itemActions .more[open] + .btn {
+  margin-left: auto;
+}
+.inventory.gallery {
+  grid-template-columns: 100%;
+  gap: 17px;
+}
+.inventory .motifItem {
+  grid-template-columns: minmax(132px, 21%) 1fr minmax(143px, 25%);
+  grid-template-rows: auto;
+  gap: clamp(14px, 1.6vw, 27px);
+  padding-bottom: 17px;
+  align-items: center;
+}
+.inventory .record {
+  padding: 0;
+  gap: 6px;
+}
+.inventory .mat span {
+  font-size: 9px;
+}
+.inventory .itemActions {
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0;
+}
+.inventory .itemActions .more[open] summary {
+  text-align: right;
+}
+.inventory .itemActions .definition {
+  font-size: 12px;
+}
+.workPage .pill {
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+.workPage .cardTitle h2 {
+  letter-spacing: 0.04em;
+}
+.workPage .options {
+  border-top: 1px solid var(--line);
+  gap: 0;
+}
+.workPage .options button {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 15px 11px 14px 13px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.workPage .options button:hover {
+  background: var(--paper);
+}
+.workPage .options button[aria-pressed='true'] {
+  box-shadow: inset 2px 0 var(--seal);
+  background: #f0ebdd;
+}
+.workPage .options .pill {
+  background: none;
+  padding: 1px 0;
+}
+.workPage .definition div {
+  border-color: var(--line);
+}
+.workPage .chips span {
+  color: #584f3f;
+  background: #efebe2;
+  border-radius: 1px;
+}
+.workPage
+  :is(
+    .conditions,
+    .inspected,
+    .progress,
+    .noteCard,
+    .sourceBox,
+    .productCard img,
+    .landingCard img,
+    .verticals img,
+    .quickQs button
+  ) {
+  border-radius: 1px;
+}
+.workPage .verticals {
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.workPage .verticals button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding-block: 13px;
+}
+.workPage .verticals button:not([aria-pressed='true']):hover {
+  background: #f1ecdf;
+}
+.workPage .verticals button[aria-pressed='true'] {
+  box-shadow: inset 0 -2px var(--seal);
+  background: #ece7d9;
+  color: #35291e;
+}
+.workPage .verticals button small {
+  letter-spacing: 0.1em;
+}
+.workPage .sourceBox,
+.workPage .noteCard {
+  background: #f4f1e8;
+  border: none;
+  border-left: 2px solid #b29c6d;
+}
+.workPage .sourceBox .evidence {
+  border-color: var(--line);
+}
+.workPage .quickQs button {
+  font-size: 13px;
+  background: none;
+  border-bottom: 1px solid var(--input);
+  padding: 4px 2px;
+}
+.workPage .quickQs {
+  gap: 6px 14px;
+}
+.workPage .quickQs button:hover {
+  color: var(--seal);
+  border-color: var(--seal);
+}
+.workPage .salesScore small {
+  color: var(--muted);
+}
+.workPage .salesScore > div {
+  border-color: var(--line);
+}
+.workPage .salesScore {
+  color: var(--ink);
+  border-radius: 0;
+  background: var(--panel);
+  border: 0;
+  border-top: 1px solid var(--ink);
+}
+.workPage .salesScore b {
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+@media (max-width: 1130px) {
+  .shelf .gallery:not(.inventory) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .inventory .motifItem {
+    grid-template-columns: minmax(130px, 27%) 1fr;
+    grid-template-rows: auto auto;
+    gap: 10px 18px;
+  }
+  .inventory .mat {
+    grid-row: span 2;
+    align-self: start;
+  }
+  .inventory .itemActions {
+    flex-direction: row;
+    align-items: center;
+  }
+  .inventory .itemActions .more[open] summary {
+    text-align: left;
+  }
+}
+@media (max-width: 860px) {
+  .archive {
+    grid-template-columns: 100%;
+    gap: 18px;
+  }
+  .archive .searchCard {
+    padding: 0 0 17px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    gap: 12px;
+  }
+  .archive .searchBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+  .archive .imageBar {
+    border: 0;
+    padding-top: 2px;
+  }
+  .indexLine {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 620px) {
+  .shelf .gallery:not(.inventory) {
+    grid-template-columns: 100%;
+    gap: 22px;
+  }
+  .record h2 {
+    font-size: 20px;
+  }
+  .inventory .motifItem {
+    grid-template-columns: 29% 1fr;
+    gap: 9px 14px;
+    align-items: start;
+  }
+  .inventory .mat {
+    grid-row: auto;
+  }
+  .inventory .mat span {
+    display: none;
+  }
+  .inventory .itemActions {
+    grid-column: 1/-1;
+  }
+  .inventory .record {
+    font-size: 13px;
+  }
+  .inventory .record h2 {
+    font-size: 17px;
+  }
+  .inventory .record .row {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .workPage .verticals button {
+    padding: 9px 5px;
+  }
+  .workPage .options button {
+    padding: 12px 9px;
+  }
+}
+@media (max-width: 399px) {
+  .indexLine p span {
+    display: none;
+  }
+  .archive .searchBar {
+    gap: 10px;
+  }
+  .archive .searchBar :is(input, select) {
+    font-size: 12px;
+  }
+  .decision .checkDetails {
+    font-size: 11px;
+    gap: 3px;
+  }
+}
+@media (max-width: 354px) {
+  .decision .verdict > div {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
