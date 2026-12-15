@@ -1,0 +1,58 @@
+[
+  {
+    "id": "J1",
+    "name": "青屿金作",
+    "kind": "pendant",
+    "equip": "小批铸造线",
+    "caps": {
+      "travel": 45,
+      "minWall": 0.68,
+      "minSeat": 0.34,
+      "maxGem": 6,
+      "minTool": 0.2,
+      "maxDepth": 0.32
+    }
+  },
+  {
+    "id": "J2",
+    "name": "南湾镶艺",
+    "kind": "pendant",
+    "equip": "精细镶嵌台",
+    "caps": {
+      "travel": 38,
+      "minWall": 0.52,
+      "minSeat": 0.26,
+      "maxGem": 8,
+      "minTool": 0.12,
+      "maxDepth": 0.22
+    }
+  },
+  {
+    "id": "W1",
+    "name": "松径木作",
+    "kind": "case",
+    "equip": "常规木作台",
+    "caps": {
+      "travel": 300,
+      "lowRatio": 0.21,
+      "highRatio": 0.42,
+      "maxCarveRatio": 0.32,
+      "minTool": 0.8,
+      "minFinish": 0.3
+    }
+  },
+  {
+    "id": "W2",
+    "name": "雁栖细木",
+    "kind": "case",
+    "equip": "精雕小批线",
+    "caps": {
+      "travel": 210,
+      "lowRatio": 0.18,
+      "highRatio": 0.38,
+      "maxCarveRatio": 0.38,
+      "minTool": 0.5,
+      "minFinish": 0.25
+    }
+  }
+]

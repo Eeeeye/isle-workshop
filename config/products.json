@@ -1,0 +1,148 @@
+{
+  "pendant": {
+    "name": "金饰吊坠",
+    "caption": "珐琅 · 砂面金",
+    "number": "J01",
+    "size": "直径",
+    "workshop": "J1",
+    "cost": 38900,
+    "lead": 9,
+    "specs": [
+      {
+        "key": "span",
+        "label": "整体直径",
+        "unit": "mm",
+        "min": 12,
+        "max": 62,
+        "step": 0.5
+      },
+      {
+        "key": "wall",
+        "label": "铸件最薄处",
+        "unit": "mm",
+        "min": 0.12,
+        "max": 3,
+        "step": 0.02
+      },
+      {
+        "key": "bezel",
+        "label": "镶口边宽",
+        "unit": "mm",
+        "min": 0.1,
+        "max": 1.6,
+        "step": 0.02
+      },
+      {
+        "key": "stone",
+        "label": "主石直径",
+        "unit": "mm",
+        "min": 1.5,
+        "max": 10,
+        "step": 0.1
+      },
+      {
+        "key": "line",
+        "label": "錾刻线宽",
+        "unit": "mm",
+        "min": 0.04,
+        "max": 1.5,
+        "step": 0.02
+      },
+      {
+        "key": "depth",
+        "label": "錾刻深度",
+        "unit": "mm",
+        "min": 0.04,
+        "max": 1.2,
+        "step": 0.02
+      }
+    ],
+    "defaults": {
+      "span": 34,
+      "wall": 1.08,
+      "bezel": 0.56,
+      "stone": 5,
+      "line": 0.26,
+      "depth": 0.16
+    },
+    "grade": "镶口连续、主石固定、边缘无毛刺；纹样轮廓与确认稿一致。",
+    "steps": [
+      "铸造",
+      "镶嵌",
+      "錾刻"
+    ]
+  },
+  "case": {
+    "name": "硬木香盒",
+    "caption": "实木 · 浅浮雕",
+    "number": "W02",
+    "size": "宽度",
+    "workshop": "W1",
+    "cost": 52900,
+    "lead": 14,
+    "specs": [
+      {
+        "key": "span",
+        "label": "盒面宽度",
+        "unit": "mm",
+        "min": 60,
+        "max": 450,
+        "step": 5
+      },
+      {
+        "key": "stock",
+        "label": "木料厚度",
+        "unit": "mm",
+        "min": 4,
+        "max": 44,
+        "step": 0.5
+      },
+      {
+        "key": "tenon",
+        "label": "榫头宽度",
+        "unit": "mm",
+        "min": 0.5,
+        "max": 20,
+        "step": 0.1
+      },
+      {
+        "key": "depth",
+        "label": "浮雕深度",
+        "unit": "mm",
+        "min": 0.1,
+        "max": 16,
+        "step": 0.1
+      },
+      {
+        "key": "line",
+        "label": "最细刀路",
+        "unit": "mm",
+        "min": 0.2,
+        "max": 4,
+        "step": 0.1
+      },
+      {
+        "key": "finish",
+        "label": "表面留量",
+        "unit": "mm",
+        "min": 0.05,
+        "max": 2,
+        "step": 0.05
+      }
+    ],
+    "defaults": {
+      "span": 160,
+      "stock": 16,
+      "tenon": 5,
+      "depth": 2.4,
+      "line": 1.1,
+      "finish": 0.45
+    },
+    "grade": "盒盖合缝、榫接无松动，雕纹无崩边；表面样板与确认编号一致。",
+    "steps": [
+      "榫卯",
+      "雕刻",
+      "表面处理"
+    ]
+  }
+}

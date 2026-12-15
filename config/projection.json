@@ -1,0 +1,16 @@
+{
+  "version": "contours-r1",
+  "model": "同一花瓣的旋转重复，测相邻轮廓的间距下界，扣除两侧半线宽，余量须容纳最细刀路。",
+  "pendant": {
+    "stage": "錾刻",
+    "diameter_to_span": 1,
+    "input": "外轮廓直径",
+    "surface": "金饰正面"
+  },
+  "case": {
+    "stage": "雕刻",
+    "diameter_to_span": 0.58984375,
+    "input": "盒宽",
+    "surface": "盒盖正面"
+  }
+}

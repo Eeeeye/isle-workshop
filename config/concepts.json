@@ -1,0 +1,314 @@
+[
+  {
+    "id": "J-01",
+    "kind": "pendant",
+    "workshop": "J1",
+    "title": "常规铸件",
+    "measure": {
+      "span": 34,
+      "wall": 1.08,
+      "bezel": 0.56,
+      "stone": 5,
+      "line": 0.26,
+      "depth": 0.16
+    },
+    "expected": [],
+    "prompt": "八瓣莲花"
+  },
+  {
+    "id": "J-02",
+    "kind": "pendant",
+    "workshop": "J1",
+    "title": "薄壁开裂风险",
+    "measure": {
+      "span": 34,
+      "wall": 0.42,
+      "bezel": 0.56,
+      "stone": 5,
+      "line": 0.26,
+      "depth": 0.16
+    },
+    "expected": [
+      "cast_wall"
+    ],
+    "prompt": "青绿海潮"
+  },
+  {
+    "id": "J-03",
+    "kind": "pendant",
+    "workshop": "J1",
+    "title": "镶口与石径不合",
+    "measure": {
+      "span": 34,
+      "wall": 1.08,
+      "bezel": 0.18,
+      "stone": 7,
+      "line": 0.26,
+      "depth": 0.16
+    },
+    "expected": [
+      "bezel_edge",
+      "gem_span"
+    ],
+    "prompt": "靛色归羽"
+  },
+  {
+    "id": "J-04",
+    "kind": "pendant",
+    "workshop": "J1",
+    "title": "过细过深的刻线",
+    "measure": {
+      "span": 34,
+      "wall": 1.08,
+      "bezel": 0.56,
+      "stone": 5,
+      "line": 0.12,
+      "depth": 0.46
+    },
+    "expected": [
+      "chase_line",
+      "chase_depth"
+    ],
+    "prompt": "六角星芒"
+  },
+  {
+    "id": "J-05",
+    "kind": "pendant",
+    "workshop": "J1",
+    "title": "工装边界值",
+    "measure": {
+      "span": 45,
+      "wall": 0.68,
+      "bezel": 0.34,
+      "stone": 6,
+      "line": 0.2,
+      "depth": 0.32
+    },
+    "expected": [],
+    "prompt": "八瓣莲花"
+  },
+  {
+    "id": "J-06",
+    "kind": "pendant",
+    "workshop": "J2",
+    "title": "切换精细工位",
+    "measure": {
+      "span": 34,
+      "wall": 1.08,
+      "bezel": 0.28,
+      "stone": 7,
+      "line": 0.14,
+      "depth": 0.16
+    },
+    "expected": [],
+    "prompt": "新篁竹叶"
+  },
+  {
+    "id": "W-01",
+    "kind": "case",
+    "workshop": "W1",
+    "title": "常规榫接",
+    "measure": {
+      "span": 160,
+      "stock": 16,
+      "tenon": 5,
+      "depth": 2.4,
+      "line": 1.1,
+      "finish": 0.45
+    },
+    "expected": [],
+    "prompt": "八瓣莲花"
+  },
+  {
+    "id": "W-02",
+    "kind": "case",
+    "workshop": "W1",
+    "title": "榫头偏窄",
+    "measure": {
+      "span": 160,
+      "stock": 16,
+      "tenon": 2,
+      "depth": 2.4,
+      "line": 1.1,
+      "finish": 0.45
+    },
+    "expected": [
+      "joint_min"
+    ],
+    "prompt": "细密金色归羽"
+  },
+  {
+    "id": "W-03",
+    "kind": "case",
+    "workshop": "W1",
+    "title": "雕槽超过剩余料厚限制",
+    "measure": {
+      "span": 160,
+      "stock": 16,
+      "tenon": 5,
+      "depth": 7,
+      "line": 1.1,
+      "finish": 0.45
+    },
+    "expected": [
+      "carve_depth"
+    ],
+    "prompt": "柔和青色海浪"
+  },
+  {
+    "id": "W-04",
+    "kind": "case",
+    "workshop": "W1",
+    "title": "留量不足且刀路过细",
+    "measure": {
+      "span": 160,
+      "stock": 16,
+      "tenon": 5,
+      "depth": 2.4,
+      "line": 0.5,
+      "finish": 0.2
+    },
+    "expected": [
+      "carve_line",
+      "surface"
+    ],
+    "prompt": "红色新篁"
+  },
+  {
+    "id": "W-05",
+    "kind": "case",
+    "workshop": "W1",
+    "title": "长宽行程临界",
+    "measure": {
+      "span": 300,
+      "stock": 20,
+      "tenon": 8.4,
+      "depth": 6.4,
+      "line": 0.8,
+      "finish": 0.3
+    },
+    "expected": [],
+    "prompt": "六瓣莲花"
+  },
+  {
+    "id": "W-06",
+    "kind": "case",
+    "workshop": "W2",
+    "title": "换为小批刀组",
+    "measure": {
+      "span": 160,
+      "stock": 16,
+      "tenon": 5,
+      "depth": 2.4,
+      "line": 0.5,
+      "finish": 0.25
+    },
+    "expected": [],
+    "prompt": "星光几何"
+  },
+  {
+    "id": "J-07",
+    "kind": "pendant",
+    "workshop": "J2",
+    "title": "大尺寸超出装夹范围",
+    "measure": {
+      "span": 46,
+      "wall": 1.08,
+      "bezel": 0.56,
+      "stone": 5,
+      "line": 0.26,
+      "depth": 0.16
+    },
+    "expected": [
+      "cast_size"
+    ],
+    "prompt": "莲花"
+  },
+  {
+    "id": "W-07",
+    "kind": "case",
+    "workshop": "W2",
+    "title": "行程超限且榫头过宽",
+    "measure": {
+      "span": 300,
+      "stock": 16,
+      "tenon": 8,
+      "depth": 2.4,
+      "line": 1.1,
+      "finish": 0.45
+    },
+    "expected": [
+      "wood_size",
+      "joint_max"
+    ],
+    "prompt": "海潮"
+  },
+  {
+    "id": "J-08",
+    "kind": "pendant",
+    "title": "相邻纹距不足",
+    "prompt": "12瓣云纹，折线",
+    "workshop": "J1",
+    "measure": {
+      "span": 16,
+      "wall": 1.08,
+      "bezel": 0.56,
+      "stone": 2.0,
+      "line": 0.26,
+      "depth": 0.16
+    },
+    "expected": [
+      "motif_gap"
+    ]
+  },
+  {
+    "id": "J-09",
+    "kind": "pendant",
+    "title": "同尺寸减疏纹样",
+    "prompt": "四瓣莲花，圆弧",
+    "workshop": "J1",
+    "measure": {
+      "span": 16,
+      "wall": 1.08,
+      "bezel": 0.56,
+      "stone": 2.0,
+      "line": 0.26,
+      "depth": 0.16
+    },
+    "expected": []
+  },
+  {
+    "id": "W-08",
+    "kind": "case",
+    "title": "相邻纹距不足",
+    "prompt": "12瓣云纹，折线",
+    "workshop": "W1",
+    "measure": {
+      "span": 60,
+      "stock": 16,
+      "tenon": 5,
+      "depth": 2.4,
+      "line": 1.1,
+      "finish": 0.45
+    },
+    "expected": [
+      "motif_gap"
+    ]
+  },
+  {
+    "id": "W-09",
+    "kind": "case",
+    "title": "同尺寸减疏纹样",
+    "prompt": "四瓣莲花，圆弧",
+    "workshop": "W1",
+    "measure": {
+      "span": 60,
+      "stock": 16,
+      "tenon": 5,
+      "depth": 2.4,
+      "line": 1.1,
+      "finish": 0.45
+    },
+    "expected": []
+  }
+]

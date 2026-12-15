@@ -1,0 +1,125 @@
+[
+  {
+    "id": "cast_size",
+    "kind": "pendant",
+    "stage": "铸造",
+    "field": "span",
+    "op": "max",
+    "cap": "travel",
+    "reason": "超出铸造工装行程",
+    "advice": "缩小外轮廓或转大规格工位"
+  },
+  {
+    "id": "cast_wall",
+    "kind": "pendant",
+    "stage": "铸造",
+    "field": "wall",
+    "op": "min",
+    "cap": "minWall",
+    "reason": "薄壁区充型余量不足",
+    "advice": "加厚吊环连接处或减少背面掏空"
+  },
+  {
+    "id": "bezel_edge",
+    "kind": "pendant",
+    "stage": "镶嵌",
+    "field": "bezel",
+    "op": "min",
+    "cap": "minSeat",
+    "reason": "镶口边缘余量不足",
+    "advice": "放宽包镶圈或改用更小的主石"
+  },
+  {
+    "id": "gem_span",
+    "kind": "pendant",
+    "stage": "镶嵌",
+    "field": "stone",
+    "op": "max",
+    "cap": "maxGem",
+    "reason": "当前镶台无法固定此规格主石",
+    "advice": "缩小主石或切换镶嵌台"
+  },
+  {
+    "id": "chase_line",
+    "kind": "pendant",
+    "stage": "錾刻",
+    "field": "line",
+    "op": "min",
+    "cap": "minTool",
+    "reason": "现有刻刀无法保留细线",
+    "advice": "加宽纹样或合并相邻细线"
+  },
+  {
+    "id": "chase_depth",
+    "kind": "pendant",
+    "stage": "錾刻",
+    "field": "depth",
+    "op": "max",
+    "cap": "maxDepth",
+    "reason": "刻深超过当前刻刀约束",
+    "advice": "减小凹槽深度并保留底面"
+  },
+  {
+    "id": "wood_size",
+    "kind": "case",
+    "stage": "榫卯",
+    "field": "span",
+    "op": "max",
+    "cap": "travel",
+    "reason": "板面超出工作台行程",
+    "advice": "缩短盒面或更换木作台"
+  },
+  {
+    "id": "joint_min",
+    "kind": "case",
+    "stage": "榫卯",
+    "field": "tenon",
+    "op": "min",
+    "cap": "lowRatio",
+    "scale": "stock",
+    "reason": "榫头相对板厚过窄",
+    "advice": "加宽榫头，重新核对配合公差"
+  },
+  {
+    "id": "joint_max",
+    "kind": "case",
+    "stage": "榫卯",
+    "field": "tenon",
+    "op": "max",
+    "cap": "highRatio",
+    "scale": "stock",
+    "reason": "榫头过宽会挤占榫肩",
+    "advice": "减小榫头宽度或选厚料"
+  },
+  {
+    "id": "carve_depth",
+    "kind": "case",
+    "stage": "雕刻",
+    "field": "depth",
+    "op": "max",
+    "cap": "maxCarveRatio",
+    "scale": "stock",
+    "reason": "浮雕切深相对板厚过大",
+    "advice": "改为浅浮雕或选厚料"
+  },
+  {
+    "id": "carve_line",
+    "kind": "case",
+    "stage": "雕刻",
+    "field": "line",
+    "op": "min",
+    "cap": "minTool",
+    "reason": "细纹小于现有刀路能力",
+    "advice": "加粗细纹或切换精雕工位"
+  },
+  {
+    "id": "surface",
+    "kind": "case",
+    "stage": "表面处理",
+    "field": "finish",
+    "op": "min",
+    "cap": "minFinish",
+    "reason": "打磨留量不足",
+    "advice": "增加表面留量后再复核尺寸"
+  }
+]

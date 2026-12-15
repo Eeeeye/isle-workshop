@@ -1,0 +1,31 @@
+services:
+  workshop:
+    build: .
+    ports: ["127.0.0.1:${ISLE_PORT:-8166}:8080"]
+    environment:
+      ISLE_STORE: /store
+      ISLE_LOCAL_PREVIEW: "1"
+    volumes: [atelierdata:/store]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    init: true
+    tmpfs: ["/tmp"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as r; r.urlopen('http://127.0.0.1:8080/api/health',timeout=3)"]
+      interval: 3s
+      timeout: 4s
+      retries: 25
+  browser:
+    profiles: ["checks"]
+    build:
+      context: .
+      dockerfile: qa/Dockerfile
+    network_mode: "service:workshop"
+    depends_on:
+      workshop:
+        condition: service_healthy
+    shm_size: 768m
+    init: true
+volumes:
+  atelierdata:
