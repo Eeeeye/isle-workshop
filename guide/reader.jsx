@@ -20,6 +20,7 @@ import { Seal, TypeMark } from '../web/src/Devices'
 import { Art } from '../web/src/ui'
 import data from '../work/reader.json'
 import { measure } from './measure.cjs'
+import { Records } from './Records'
 import '../web/src/theme.css'
 import '../web/src/studio.css'
 import './reader.css'
@@ -49,7 +50,7 @@ function Header() {
         <a href="#top">工艺试做</a>
         <a href="#watch">实测录像</a>
         <a href="#season">赛事资料</a>
-        <a href="#verify">复验步骤</a>
+        <a href="#verify">验收记录</a>
       </nav>
       <a {...openTab} className="readSource" href={repo}>
         浏览源码 <ArrowUpRight aria-hidden size={16} />
@@ -330,7 +331,9 @@ function Sheet() {
           <span>{action}</span>
           <ArrowRight size={19} aria-hidden />
         </button>
-        <p className="contextLine">合成工位，仅供试算。点表中任一项调整尺寸。</p>
+        <p className="contextLine">
+          合成工位，点表中项目调整尺寸。<a href="#verify">看改稿与询盘记录</a>
+        </p>
       </div>
     </section>
   )
@@ -531,7 +534,8 @@ function Steps() {
           </div>
         </div>
       </section>
-      <section id="verify" className="bookSection install">
+      <Records source={source} data={data} />
+      <section id="local" className="bookSection install">
         <div>
           <h2>本机复验</h2>
           <p>
@@ -581,6 +585,12 @@ function Steps() {
 }
 
 function Guide() {
+  useEffect(() => {
+    const route = location.hash.slice(1)
+    if (['verify', 'local', 'season', 'watch'].includes(route)) {
+      document.getElementById(route)?.scrollIntoView({ behavior: 'instant' })
+    }
+  }, [])
   return (
     <>
       <Header />

@@ -10,6 +10,8 @@ from atelier.layout import gap_in_viewbox
 from atelier.pattern import Idea, presentation, select_style
 from atelier.standards import CASES, EQUIPMENT, PRODUCTS, PROJECTION, RULES, assess
 
+from .records import prepare_records
+
 STAGE = ROOT / "work"
 PAGES = ROOT / "docs" / "reader"
 
@@ -53,6 +55,7 @@ def prepare():
     for f in ("cover.webp", "accessible.vtt"):
         shutil.copyfile(ROOT / "assets" / "tide" / f, PAGES / f)
     (PAGES / "coastal-call.zip").write_bytes(archive())
+    prepare_records()
     specimens = {}
     results = []
     for row in sorted(CASES, key=lambda r: r["id"]):

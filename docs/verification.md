@@ -4,6 +4,8 @@
 
 [分期实测及一分钟录像索引](results.md)　[只读复核与试样册](manual.md)
 
+[分期差异登记](handover.md)　[手动试算](reader/workshop.xlsx)　[下载复核包](reader/review.zip)
+
 ## 逐条核对
 
 | 号 | 入口及输入 | 应观察到的结果与证据 |
@@ -11,7 +13,7 @@
 | 0 | 克隆本仓库，按 [启动说明](../README.md) 运行 | 浏览 [应用](../atelier/)、[页面](../web/src/)、[配置](../config/)、[制作脚本](../story/) 与 [测试](../tests/) 源码。浏览器可操作，服务端落库 |
 | 1 | 工作台创作，纹样库检索，制造订单选择预售并下单，工厂接收派单 | 双端角色创建、许可登记与审校、成团、工艺单和指定工位，见 [M1](m1.md)、[M2](m2.md) 与 [浏览器走查](../qa/walk.cjs) |
 | 2 | 登记已复核原稿，分别删去来源、用途、品类或地域，再提交完整凭证 | 缺必填项或空白值拒绝，补齐后待审，复核后按用途与有效期检索。撤回后停用。[登记与撤回](../tests/test_rights.py) |
-| 3 | 运行 `docker compose exec -T workshop python -m tools.bench` | 18 个概念的失败项逐一比对，含 10 个反例。每个失败项要有原因和修正建议。[锁定输入与预期](../config/concepts.json) · [判据](../config/standards.json) · [逐例调用](../tools/accept.py) |
+| 3 | 运行 `docker compose exec -T workshop python -m tools.bench` | 18 个概念的失败项逐一比对，含 10 个反例。每个失败项要有原因和修正建议。[锁定输入与预期](../config/concepts.json) · [判据](../config/standards.json) · [逐例调用](../tools/accept.py) · [10 次独立修正与复核](../tools/proofbook.py) |
 | 4 | 定制 389.07 元演练单，走生成工艺单、派单、争议、恢复、退修、复验、发货、签收与分成，另走退款 | 生产工位 307.36、服务 38.91、设计工作室 42.80，待结算归零。限量退款旧号作废。核对快照与[打印联](previews/ticket.png)。[接口流程](../tools/commerce.py) · [并发和分账测试](../tests/test_orders.py) |
 | 5 | 企业服务切换黄金珠宝与古典硬木，询问打样资料 | 引用不同档案、给出不同交期和跟进组。六行业共用[资料](../config/desks.json)、[问答和转交逻辑](../atelier/desks.py)、[业务流程](../atelier/crm.py)。见[驻企手册](fde.md)和[填妥样档](fde-wood.md) |
 | 6 | 独立站从英文切日文再切回，模拟询盘，核准草稿和跟进 | 6 个站点目录、18 页与 72 张知识卡，核对标题、语言对照、站点地图和结构化数据。两行业走到模拟成交及撤回。[M3](m3.md) · [端到端验证](../tools/trade.py) |

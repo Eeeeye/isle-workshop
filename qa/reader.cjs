@@ -76,6 +76,110 @@ async function run() {
       fs.readFileSync(await pack.path()),
       fs.readFileSync(path.resolve(__dirname, '../docs/reader/coastal-call.zip')),
     )
+    const proof = require('../docs/reader/proof.json')
+    assert.equal(proof.work.length, 18)
+    assert.equal(proof.desks.length, 36)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const link = (label) => page.getByRole('link', { name: label, exact: true })
+    await link('验收记录').click()
+    assert.equal(new URL(page.url()).hash, '#verify')
+    const checkExport = async (el, name) => {
+      const ready = page.waitForEvent('download')
+      await el.click()
+      const file = await ready
+      assert.equal(file.suggestedFilename(), name)
+      assert.equal(await file.failure(), null)
+      return fs.readFileSync(await file.path())
+    }
+    for (const [label, name] of [
+      ['下载复核包', 'review.zip'],
+      ['工艺核验册', 'workshop.xlsx'],
+    ]) {
+      assert.deepEqual(
+        await checkExport(link(label), name),
+        fs.readFileSync(path.resolve(__dirname, '../docs/reader/', name)),
+      )
+    }
+    for (const r of proof.work) {
+      await B('核对 ' + r.id).click()
+      const paper = L('.readSlip').first()
+      assert.equal(await paper.locator('h3').textContent(), r.title)
+      assert((await paper.innerText()).includes(r.after || r.decision))
+      assert.deepEqual(r.expected, r.observed)
+      if (r.id === 'J-02') {
+        await L('.oldSheet summary').click()
+        assert((await L('.oldSheet p').innerText()).includes('0.700 mm'))
+        assert.equal(proof.calibration.old_authorization, 409)
+        assert(proof.calibration.retained && proof.calibration.next === 'pending')
+      }
+      for (let n = 0; n < r.issues.length; n++) {
+        const row = r.issues[n]
+        assert.deepEqual(await paper.locator('tbody tr').nth(n).locator('td').allTextContents(), [
+          row.value.toFixed(3),
+          row.symbol + ' ' + row.bound.toFixed(3),
+          row.retest.toFixed(3),
+        ])
+      }
+    }
+    await link('试做 W-09').click()
+    await L('.trialBook[data-id="W-09"]').waitFor()
+    await link('看改稿与询盘记录').click()
+    await B('企业询盘').click()
+    for (const t of proof.desks) {
+      await F('核验行业').selectOption(t.key)
+      await B({ zh: '中文', en: 'English', ja: '日本語' }[t.lang]).click()
+      await B(t.quantity + ' 件').click()
+      assert.equal(await L('.ownerSlip strong').textContent(), t.limit + ' 小时内')
+      assert((await L('.ownerSlip b').textContent()).includes(t.owner))
+      assert.equal(await L('.replyText p').textContent(), t.quote)
+      assert.equal(await L('.replyText').getAttribute('lang'), t.lang)
+      assert.deepEqual(await L('.crmSlip li').allTextContents(), t.stages)
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390)
+    }
+    await B('逐项清单').click()
+    const tick = L('.proofList input')
+    assert.equal(await tick.count(), 12)
+    await tick.nth(3).check()
+    await tick.nth(11).check()
+    await B('分期交验').click()
+    const links = await L('.phases article a').evaluateAll((els) =>
+      els.map((a) => a.href.split('/').pop().slice(0, 7)),
+    )
+    assert.deepEqual(links, ['ae59f1e', 'e81b10d', '79b6917', '3c99d12'])
+    await B('逐项清单').click()
+    assert((await L('.proofInfo span').textContent()).includes('2 / 12'))
+    const report = (await checkExport(B('保存核对单'), 'isle-checklist.txt')).toString('utf8')
+    assert(
+      report.includes('已核对　3　工艺判定') &&
+        report.includes('已核对　D　共创赛事') &&
+        report.includes('待核对　2　素材许可'),
+    )
+    const evidence = await L('#verify a[href*="/blob/main/"]').evaluateAll((els) =>
+      els.map((a) => a.href.split('/blob/main/')[1]),
+    )
+    for (const file of evidence)
+      assert(fs.statSync(path.resolve(__dirname, '..', file)).isFile(), file)
+    for (const width of [1440, 1280, 1024, 858, 768, 650, 390, 320]) {
+      await page.setViewportSize({ width, height: 844 })
+      for (const name of ['逐项清单', '工艺改稿', '企业询盘', '分期交验']) {
+        await B(name).click()
+        assert.equal(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+          width,
+          name + ' ' + width,
+        )
+        assert.deepEqual(
+          await L('#verify').evaluate((el) =>
+            [...el.querySelectorAll('table,button,section,article')]
+              .filter((x) => x.scrollWidth > x.clientWidth + 2)
+              .map((x) => x.className),
+          ),
+          [],
+        )
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 })
+
     if (includeVideo) {
       const seek = async (index, offset, duration) => {
         await L('.cues button').nth(index).click()
@@ -110,7 +214,7 @@ async function run() {
     assert.deepEqual(writes, [])
     console.log(
       engine.name(),
-      '8 widths · 18 cases and fixes · station · slider · ZIP · no WebGL',
+      '8 widths · 18 cases and fixes · 36 inquiries · 12 checks · 4 stages · 4 exports · station · slider · no WebGL',
       includeVideo ? '· two video jumps' : '',
       'OK',
     )

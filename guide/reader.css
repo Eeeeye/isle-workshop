@@ -41,7 +41,10 @@ body {
   place-items: center;
   border-bottom: 2px solid transparent;
 }
-.bookTop nav a:first-child {
+body:not(:has(.bookSection:target)) .bookTop nav a:first-child,
+body:has(#watch:target) .bookTop nav a[href='#watch'],
+body:has(#season:target) .bookTop nav a[href='#season'],
+body:has(#verify:target, #local:target) .bookTop nav a[href='#verify'] {
   font-weight: 620;
   border-bottom-color: var(--seal);
 }
@@ -368,6 +371,11 @@ body {
 }
 .tryAgain:hover svg {
   transform: translateX(4px);
+}
+.contextLine a {
+  color: var(--pine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .contextLine {
   text-align: center;

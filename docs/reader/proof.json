@@ -1,0 +1,1651 @@
+{
+  "calibration": {
+    "id": "J-02",
+    "new": 0.7,
+    "next": "pending",
+    "old_authorization": 409,
+    "original": 0.68,
+    "retained": true,
+    "station": "J1"
+  },
+  "desks": [
+    {
+      "card": "JD-08/proof/zh",
+      "consent_missing": 422,
+      "days": 8,
+      "key": "jewel",
+      "lang": "zh",
+      "limit": 12,
+      "owner": "首饰打样组",
+      "priority": "样品跟进",
+      "product": "潮环 · 八瓣吊坠",
+      "quantity": 149,
+      "question": "打样需要哪些资料？",
+      "quote": "样期参考为资料确认后 8 个自然日。 提供正视与侧视尺寸图、主石直径和镶口公差，复核边缘与镶嵌牢度。",
+      "replay_after_withdrawal": 409,
+      "sector": "黄金珠宝",
+      "sku": "JD-08",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "34d5607757bb",
+      "threshold": 150,
+      "version": "1.0"
+    },
+    {
+      "card": "JD-08/proof/zh",
+      "consent_missing": 422,
+      "days": 8,
+      "key": "jewel",
+      "lang": "zh",
+      "limit": 4,
+      "owner": "首饰打样组",
+      "priority": "批量复核",
+      "product": "潮环 · 八瓣吊坠",
+      "quantity": 150,
+      "question": "打样需要哪些资料？",
+      "quote": "样期参考为资料确认后 8 个自然日。 提供正视与侧视尺寸图、主石直径和镶口公差，复核边缘与镶嵌牢度。",
+      "replay_after_withdrawal": 409,
+      "sector": "黄金珠宝",
+      "sku": "JD-08",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "34d5607757bb",
+      "threshold": 150,
+      "version": "1.0"
+    },
+    {
+      "card": "JD-08/proof/en",
+      "consent_missing": 422,
+      "days": 8,
+      "key": "jewel",
+      "lang": "en",
+      "limit": 12,
+      "owner": "首饰打样组",
+      "priority": "样品跟进",
+      "product": "潮环 · 八瓣吊坠",
+      "quantity": 149,
+      "question": "What should we prepare for a sample?",
+      "quote": "Allow about 8 calendar days for a sample after specification review. Supply front and side dimensions, stone diameter and bezel tolerance. Check edge finish and stone retention.",
+      "replay_after_withdrawal": 409,
+      "sector": "黄金珠宝",
+      "sku": "JD-08",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "8e1c13527402",
+      "threshold": 150,
+      "version": "1.0"
+    },
+    {
+      "card": "JD-08/proof/en",
+      "consent_missing": 422,
+      "days": 8,
+      "key": "jewel",
+      "lang": "en",
+      "limit": 4,
+      "owner": "首饰打样组",
+      "priority": "批量复核",
+      "product": "潮环 · 八瓣吊坠",
+      "quantity": 150,
+      "question": "What should we prepare for a sample?",
+      "quote": "Allow about 8 calendar days for a sample after specification review. Supply front and side dimensions, stone diameter and bezel tolerance. Check edge finish and stone retention.",
+      "replay_after_withdrawal": 409,
+      "sector": "黄金珠宝",
+      "sku": "JD-08",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "8e1c13527402",
+      "threshold": 150,
+      "version": "1.0"
+    },
+    {
+      "card": "JD-08/proof/ja",
+      "consent_missing": 422,
+      "days": 8,
+      "key": "jewel",
+      "lang": "ja",
+      "limit": 12,
+      "owner": "首饰打样组",
+      "priority": "样品跟进",
+      "product": "潮环 · 八瓣吊坠",
+      "quantity": 149,
+      "question": "試作に必要な資料は何ですか。",
+      "quote": "試作は仕様確認から約8日が目安です。 正面図と側面図、石の直径、覆輪の公差を用意し、縁の仕上げと石留めを確認します。",
+      "replay_after_withdrawal": 409,
+      "sector": "黄金珠宝",
+      "sku": "JD-08",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "b57905d36b0c",
+      "threshold": 150,
+      "version": "1.0"
+    },
+    {
+      "card": "JD-08/proof/ja",
+      "consent_missing": 422,
+      "days": 8,
+      "key": "jewel",
+      "lang": "ja",
+      "limit": 4,
+      "owner": "首饰打样组",
+      "priority": "批量复核",
+      "product": "潮环 · 八瓣吊坠",
+      "quantity": 150,
+      "question": "試作に必要な資料は何ですか。",
+      "quote": "試作は仕様確認から約8日が目安です。 正面図と側面図、石の直径、覆輪の公差を用意し、縁の仕上げと石留めを確認します。",
+      "replay_after_withdrawal": 409,
+      "sector": "黄金珠宝",
+      "sku": "JD-08",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "b57905d36b0c",
+      "threshold": 150,
+      "version": "1.0"
+    },
+    {
+      "card": "WD-14/proof/zh",
+      "consent_missing": 422,
+      "days": 12,
+      "key": "wood",
+      "lang": "zh",
+      "limit": 12,
+      "owner": "木作试制组",
+      "priority": "样品跟进",
+      "product": "浅滩 · 桌上香盒",
+      "quantity": 79,
+      "question": "打样需要哪些资料？",
+      "quote": "样期参考为资料确认后 12 个自然日。 提供盒盖间隙、木纹方向和色样编号，打样后检查启合、崩边与表面一致性。",
+      "replay_after_withdrawal": 409,
+      "sector": "古典硬木家具",
+      "sku": "WD-14",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "4475a064d7a1",
+      "threshold": 80,
+      "version": "1.0"
+    },
+    {
+      "card": "WD-14/proof/zh",
+      "consent_missing": 422,
+      "days": 12,
+      "key": "wood",
+      "lang": "zh",
+      "limit": 4,
+      "owner": "木作试制组",
+      "priority": "批量复核",
+      "product": "浅滩 · 桌上香盒",
+      "quantity": 80,
+      "question": "打样需要哪些资料？",
+      "quote": "样期参考为资料确认后 12 个自然日。 提供盒盖间隙、木纹方向和色样编号，打样后检查启合、崩边与表面一致性。",
+      "replay_after_withdrawal": 409,
+      "sector": "古典硬木家具",
+      "sku": "WD-14",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "4475a064d7a1",
+      "threshold": 80,
+      "version": "1.0"
+    },
+    {
+      "card": "WD-14/proof/en",
+      "consent_missing": 422,
+      "days": 12,
+      "key": "wood",
+      "lang": "en",
+      "limit": 12,
+      "owner": "木作试制组",
+      "priority": "样品跟进",
+      "product": "浅滩 · 桌上香盒",
+      "quantity": 79,
+      "question": "What should we prepare for a sample?",
+      "quote": "Allow about 12 calendar days for a sample after specification review. Specify lid clearance, grain direction and finish reference. Check the fit, chipped edges and surface match on the sample.",
+      "replay_after_withdrawal": 409,
+      "sector": "古典硬木家具",
+      "sku": "WD-14",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "77e0452c5bd1",
+      "threshold": 80,
+      "version": "1.0"
+    },
+    {
+      "card": "WD-14/proof/en",
+      "consent_missing": 422,
+      "days": 12,
+      "key": "wood",
+      "lang": "en",
+      "limit": 4,
+      "owner": "木作试制组",
+      "priority": "批量复核",
+      "product": "浅滩 · 桌上香盒",
+      "quantity": 80,
+      "question": "What should we prepare for a sample?",
+      "quote": "Allow about 12 calendar days for a sample after specification review. Specify lid clearance, grain direction and finish reference. Check the fit, chipped edges and surface match on the sample.",
+      "replay_after_withdrawal": 409,
+      "sector": "古典硬木家具",
+      "sku": "WD-14",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "77e0452c5bd1",
+      "threshold": 80,
+      "version": "1.0"
+    },
+    {
+      "card": "WD-14/proof/ja",
+      "consent_missing": 422,
+      "days": 12,
+      "key": "wood",
+      "lang": "ja",
+      "limit": 12,
+      "owner": "木作试制组",
+      "priority": "样品跟进",
+      "product": "浅滩 · 桌上香盒",
+      "quantity": 79,
+      "question": "試作に必要な資料は何ですか。",
+      "quote": "試作は仕様確認から約12日が目安です。 蓋の隙間、木目の向き、色見本番号を指定し、開閉、縁の欠け、表面の色を確認します。",
+      "replay_after_withdrawal": 409,
+      "sector": "古典硬木家具",
+      "sku": "WD-14",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "d9e4eb548d81",
+      "threshold": 80,
+      "version": "1.0"
+    },
+    {
+      "card": "WD-14/proof/ja",
+      "consent_missing": 422,
+      "days": 12,
+      "key": "wood",
+      "lang": "ja",
+      "limit": 4,
+      "owner": "木作试制组",
+      "priority": "批量复核",
+      "product": "浅滩 · 桌上香盒",
+      "quantity": 80,
+      "question": "試作に必要な資料は何ですか。",
+      "quote": "試作は仕様確認から約12日が目安です。 蓋の隙間、木目の向き、色見本番号を指定し、開閉、縁の欠け、表面の色を確認します。",
+      "replay_after_withdrawal": 409,
+      "sector": "古典硬木家具",
+      "sku": "WD-14",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "d9e4eb548d81",
+      "threshold": 80,
+      "version": "1.0"
+    },
+    {
+      "card": "FT-62/proof/zh",
+      "consent_missing": 422,
+      "days": 10,
+      "key": "shoes",
+      "lang": "zh",
+      "limit": 12,
+      "owner": "鞋服开发组",
+      "priority": "样品跟进",
+      "product": "岸步 · 低帮帆布鞋",
+      "quantity": 299,
+      "question": "打样需要哪些资料？",
+      "quote": "样期参考为资料确认后 10 个自然日。 提交尺码表、鞋楦编号和配色卡。核对左右配对、缝线与侧带色差。",
+      "replay_after_withdrawal": 409,
+      "sector": "鞋服制造",
+      "sku": "FT-62",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "c4e353454635",
+      "threshold": 300,
+      "version": "1.0"
+    },
+    {
+      "card": "FT-62/proof/zh",
+      "consent_missing": 422,
+      "days": 10,
+      "key": "shoes",
+      "lang": "zh",
+      "limit": 4,
+      "owner": "鞋服开发组",
+      "priority": "批量复核",
+      "product": "岸步 · 低帮帆布鞋",
+      "quantity": 300,
+      "question": "打样需要哪些资料？",
+      "quote": "样期参考为资料确认后 10 个自然日。 提交尺码表、鞋楦编号和配色卡。核对左右配对、缝线与侧带色差。",
+      "replay_after_withdrawal": 409,
+      "sector": "鞋服制造",
+      "sku": "FT-62",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "c4e353454635",
+      "threshold": 300,
+      "version": "1.0"
+    },
+    {
+      "card": "FT-62/proof/en",
+      "consent_missing": 422,
+      "days": 10,
+      "key": "shoes",
+      "lang": "en",
+      "limit": 12,
+      "owner": "鞋服开发组",
+      "priority": "样品跟进",
+      "product": "岸步 · 低帮帆布鞋",
+      "quantity": 299,
+      "question": "What should we prepare for a sample?",
+      "quote": "Allow about 10 calendar days for a sample after specification review. Send a size chart, last code and colour swatches. Check pairing, stitching and side-panel colour across both shoes.",
+      "replay_after_withdrawal": 409,
+      "sector": "鞋服制造",
+      "sku": "FT-62",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "9596633cd976",
+      "threshold": 300,
+      "version": "1.0"
+    },
+    {
+      "card": "FT-62/proof/en",
+      "consent_missing": 422,
+      "days": 10,
+      "key": "shoes",
+      "lang": "en",
+      "limit": 4,
+      "owner": "鞋服开发组",
+      "priority": "批量复核",
+      "product": "岸步 · 低帮帆布鞋",
+      "quantity": 300,
+      "question": "What should we prepare for a sample?",
+      "quote": "Allow about 10 calendar days for a sample after specification review. Send a size chart, last code and colour swatches. Check pairing, stitching and side-panel colour across both shoes.",
+      "replay_after_withdrawal": 409,
+      "sector": "鞋服制造",
+      "sku": "FT-62",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "9596633cd976",
+      "threshold": 300,
+      "version": "1.0"
+    },
+    {
+      "card": "FT-62/proof/ja",
+      "consent_missing": 422,
+      "days": 10,
+      "key": "shoes",
+      "lang": "ja",
+      "limit": 12,
+      "owner": "鞋服开发组",
+      "priority": "样品跟进",
+      "product": "岸步 · 低帮帆布鞋",
+      "quantity": 299,
+      "question": "試作に必要な資料は何ですか。",
+      "quote": "試作は仕様確認から約10日が目安です。 サイズ表、木型番号、色見本を提出します。左右の組み合わせ、縫い目、パネルの色差を確認します。",
+      "replay_after_withdrawal": 409,
+      "sector": "鞋服制造",
+      "sku": "FT-62",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "e85ddae5ea16",
+      "threshold": 300,
+      "version": "1.0"
+    },
+    {
+      "card": "FT-62/proof/ja",
+      "consent_missing": 422,
+      "days": 10,
+      "key": "shoes",
+      "lang": "ja",
+      "limit": 4,
+      "owner": "鞋服开发组",
+      "priority": "批量复核",
+      "product": "岸步 · 低帮帆布鞋",
+      "quantity": 300,
+      "question": "試作に必要な資料は何ですか。",
+      "quote": "試作は仕様確認から約10日が目安です。 サイズ表、木型番号、色見本を提出します。左右の組み合わせ、縫い目、パネルの色差を確認します。",
+      "replay_after_withdrawal": 409,
+      "sector": "鞋服制造",
+      "sku": "FT-62",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "e85ddae5ea16",
+      "threshold": 300,
+      "version": "1.0"
+    },
+    {
+      "card": "HC-03/proof/zh",
+      "consent_missing": 422,
+      "days": 7,
+      "key": "care",
+      "lang": "zh",
+      "limit": 12,
+      "owner": "日用收纳组",
+      "priority": "样品跟进",
+      "product": "折湾 · 随行收纳包",
+      "quantity": 199,
+      "question": "打样需要哪些资料？",
+      "quote": "样期参考为资料确认后 7 个自然日。 提供收纳物外形尺寸范围和开合方向。请勿提供真实姓名、患者资料或物品照片。",
+      "replay_after_withdrawal": 409,
+      "sector": "医疗健康",
+      "sku": "HC-03",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "4a161d9e5706",
+      "threshold": 200,
+      "version": "1.0"
+    },
+    {
+      "card": "HC-03/proof/zh",
+      "consent_missing": 422,
+      "days": 7,
+      "key": "care",
+      "lang": "zh",
+      "limit": 4,
+      "owner": "日用收纳组",
+      "priority": "批量复核",
+      "product": "折湾 · 随行收纳包",
+      "quantity": 200,
+      "question": "打样需要哪些资料？",
+      "quote": "样期参考为资料确认后 7 个自然日。 提供收纳物外形尺寸范围和开合方向。请勿提供真实姓名、患者资料或物品照片。",
+      "replay_after_withdrawal": 409,
+      "sector": "医疗健康",
+      "sku": "HC-03",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "4a161d9e5706",
+      "threshold": 200,
+      "version": "1.0"
+    },
+    {
+      "card": "HC-03/proof/en",
+      "consent_missing": 422,
+      "days": 7,
+      "key": "care",
+      "lang": "en",
+      "limit": 12,
+      "owner": "日用收纳组",
+      "priority": "样品跟进",
+      "product": "折湾 · 随行收纳包",
+      "quantity": 199,
+      "question": "What should we prepare for a sample?",
+      "quote": "Allow about 7 calendar days for a sample after specification review. Confirm object dimensions and opening direction. Omit names, patient records and photographs of personal items.",
+      "replay_after_withdrawal": 409,
+      "sector": "医疗健康",
+      "sku": "HC-03",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "7c56a4e677e0",
+      "threshold": 200,
+      "version": "1.0"
+    },
+    {
+      "card": "HC-03/proof/en",
+      "consent_missing": 422,
+      "days": 7,
+      "key": "care",
+      "lang": "en",
+      "limit": 4,
+      "owner": "日用收纳组",
+      "priority": "批量复核",
+      "product": "折湾 · 随行收纳包",
+      "quantity": 200,
+      "question": "What should we prepare for a sample?",
+      "quote": "Allow about 7 calendar days for a sample after specification review. Confirm object dimensions and opening direction. Omit names, patient records and photographs of personal items.",
+      "replay_after_withdrawal": 409,
+      "sector": "医疗健康",
+      "sku": "HC-03",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "7c56a4e677e0",
+      "threshold": 200,
+      "version": "1.0"
+    },
+    {
+      "card": "HC-03/proof/ja",
+      "consent_missing": 422,
+      "days": 7,
+      "key": "care",
+      "lang": "ja",
+      "limit": 12,
+      "owner": "日用收纳组",
+      "priority": "样品跟进",
+      "product": "折湾 · 随行收纳包",
+      "quantity": 199,
+      "question": "試作に必要な資料は何ですか。",
+      "quote": "試作は仕様確認から約7日が目安です。 収納物の寸法範囲と開く向きを確認します。氏名、患者情報、私物の写真は送らないでください。",
+      "replay_after_withdrawal": 409,
+      "sector": "医疗健康",
+      "sku": "HC-03",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "706018985fd3",
+      "threshold": 200,
+      "version": "1.0"
+    },
+    {
+      "card": "HC-03/proof/ja",
+      "consent_missing": 422,
+      "days": 7,
+      "key": "care",
+      "lang": "ja",
+      "limit": 4,
+      "owner": "日用收纳组",
+      "priority": "批量复核",
+      "product": "折湾 · 随行收纳包",
+      "quantity": 200,
+      "question": "試作に必要な資料は何ですか。",
+      "quote": "試作は仕様確認から約7日が目安です。 収納物の寸法範囲と開く向きを確認します。氏名、患者情報、私物の写真は送らないでください。",
+      "replay_after_withdrawal": 409,
+      "sector": "医疗健康",
+      "sku": "HC-03",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "706018985fd3",
+      "threshold": 200,
+      "version": "1.0"
+    },
+    {
+      "card": "CV-52/proof/zh",
+      "consent_missing": 422,
+      "days": 14,
+      "key": "relief",
+      "lang": "zh",
+      "limit": 12,
+      "owner": "雕刻复样组",
+      "priority": "样品跟进",
+      "product": "汐刻 · 浮雕圆牌",
+      "quantity": 59,
+      "question": "打样需要哪些资料？",
+      "quote": "样期参考为资料确认后 14 个自然日。 提交正背视图、层高与底托方向，试刻后核对层次、边角和站立稳定性。",
+      "replay_after_withdrawal": 409,
+      "sector": "传统雕刻",
+      "sku": "CV-52",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "e834e688d8f4",
+      "threshold": 60,
+      "version": "1.0"
+    },
+    {
+      "card": "CV-52/proof/zh",
+      "consent_missing": 422,
+      "days": 14,
+      "key": "relief",
+      "lang": "zh",
+      "limit": 4,
+      "owner": "雕刻复样组",
+      "priority": "批量复核",
+      "product": "汐刻 · 浮雕圆牌",
+      "quantity": 60,
+      "question": "打样需要哪些资料？",
+      "quote": "样期参考为资料确认后 14 个自然日。 提交正背视图、层高与底托方向，试刻后核对层次、边角和站立稳定性。",
+      "replay_after_withdrawal": 409,
+      "sector": "传统雕刻",
+      "sku": "CV-52",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "e834e688d8f4",
+      "threshold": 60,
+      "version": "1.0"
+    },
+    {
+      "card": "CV-52/proof/en",
+      "consent_missing": 422,
+      "days": 14,
+      "key": "relief",
+      "lang": "en",
+      "limit": 12,
+      "owner": "雕刻复样组",
+      "priority": "样品跟进",
+      "product": "汐刻 · 浮雕圆牌",
+      "quantity": 59,
+      "question": "What should we prepare for a sample?",
+      "quote": "Allow about 14 calendar days for a sample after specification review. Provide front and back views, relief depth and base orientation. Check contours, edges and stability after carving.",
+      "replay_after_withdrawal": 409,
+      "sector": "传统雕刻",
+      "sku": "CV-52",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "f6b9312316a8",
+      "threshold": 60,
+      "version": "1.0"
+    },
+    {
+      "card": "CV-52/proof/en",
+      "consent_missing": 422,
+      "days": 14,
+      "key": "relief",
+      "lang": "en",
+      "limit": 4,
+      "owner": "雕刻复样组",
+      "priority": "批量复核",
+      "product": "汐刻 · 浮雕圆牌",
+      "quantity": 60,
+      "question": "What should we prepare for a sample?",
+      "quote": "Allow about 14 calendar days for a sample after specification review. Provide front and back views, relief depth and base orientation. Check contours, edges and stability after carving.",
+      "replay_after_withdrawal": 409,
+      "sector": "传统雕刻",
+      "sku": "CV-52",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "f6b9312316a8",
+      "threshold": 60,
+      "version": "1.0"
+    },
+    {
+      "card": "CV-52/proof/ja",
+      "consent_missing": 422,
+      "days": 14,
+      "key": "relief",
+      "lang": "ja",
+      "limit": 12,
+      "owner": "雕刻复样组",
+      "priority": "样品跟进",
+      "product": "汐刻 · 浮雕圆牌",
+      "quantity": 59,
+      "question": "試作に必要な資料は何ですか。",
+      "quote": "試作は仕様確認から約14日が目安です。 表裏の図、彫りの深さ、台座の向きを指定し、試作後に輪郭と縁、自立の安定性を確認します。",
+      "replay_after_withdrawal": 409,
+      "sector": "传统雕刻",
+      "sku": "CV-52",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "00ddce5e0c77",
+      "threshold": 60,
+      "version": "1.0"
+    },
+    {
+      "card": "CV-52/proof/ja",
+      "consent_missing": 422,
+      "days": 14,
+      "key": "relief",
+      "lang": "ja",
+      "limit": 4,
+      "owner": "雕刻复样组",
+      "priority": "批量复核",
+      "product": "汐刻 · 浮雕圆牌",
+      "quantity": 60,
+      "question": "試作に必要な資料は何ですか。",
+      "quote": "試作は仕様確認から約14日が目安です。 表裏の図、彫りの深さ、台座の向きを指定し、試作後に輪郭と縁、自立の安定性を確認します。",
+      "replay_after_withdrawal": 409,
+      "sector": "传统雕刻",
+      "sku": "CV-52",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "00ddce5e0c77",
+      "threshold": 60,
+      "version": "1.0"
+    },
+    {
+      "card": "BR-26/proof/zh",
+      "consent_missing": 422,
+      "days": 9,
+      "key": "braid",
+      "lang": "zh",
+      "limit": 12,
+      "owner": "编织小样组",
+      "priority": "样品跟进",
+      "product": "织汐 · 双色杯垫",
+      "quantity": 99,
+      "question": "打样需要哪些资料？",
+      "quote": "样期参考为资料确认后 9 个自然日。 提交配色编号、经纬方向与折边尺寸。检查边线、松紧和垫面平整度。",
+      "replay_after_withdrawal": 409,
+      "sector": "非遗工艺美术",
+      "sku": "BR-26",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "850112bd19f9",
+      "threshold": 100,
+      "version": "1.0"
+    },
+    {
+      "card": "BR-26/proof/zh",
+      "consent_missing": 422,
+      "days": 9,
+      "key": "braid",
+      "lang": "zh",
+      "limit": 4,
+      "owner": "编织小样组",
+      "priority": "批量复核",
+      "product": "织汐 · 双色杯垫",
+      "quantity": 100,
+      "question": "打样需要哪些资料？",
+      "quote": "样期参考为资料确认后 9 个自然日。 提交配色编号、经纬方向与折边尺寸。检查边线、松紧和垫面平整度。",
+      "replay_after_withdrawal": 409,
+      "sector": "非遗工艺美术",
+      "sku": "BR-26",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "850112bd19f9",
+      "threshold": 100,
+      "version": "1.0"
+    },
+    {
+      "card": "BR-26/proof/en",
+      "consent_missing": 422,
+      "days": 9,
+      "key": "braid",
+      "lang": "en",
+      "limit": 12,
+      "owner": "编织小样组",
+      "priority": "样品跟进",
+      "product": "织汐 · 双色杯垫",
+      "quantity": 99,
+      "question": "What should we prepare for a sample?",
+      "quote": "Allow about 9 calendar days for a sample after specification review. Specify yarn colours, warp direction and hem size. Check the edges, tension and flatness of the sample.",
+      "replay_after_withdrawal": 409,
+      "sector": "非遗工艺美术",
+      "sku": "BR-26",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "6d03301a88e4",
+      "threshold": 100,
+      "version": "1.0"
+    },
+    {
+      "card": "BR-26/proof/en",
+      "consent_missing": 422,
+      "days": 9,
+      "key": "braid",
+      "lang": "en",
+      "limit": 4,
+      "owner": "编织小样组",
+      "priority": "批量复核",
+      "product": "织汐 · 双色杯垫",
+      "quantity": 100,
+      "question": "What should we prepare for a sample?",
+      "quote": "Allow about 9 calendar days for a sample after specification review. Specify yarn colours, warp direction and hem size. Check the edges, tension and flatness of the sample.",
+      "replay_after_withdrawal": 409,
+      "sector": "非遗工艺美术",
+      "sku": "BR-26",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "6d03301a88e4",
+      "threshold": 100,
+      "version": "1.0"
+    },
+    {
+      "card": "BR-26/proof/ja",
+      "consent_missing": 422,
+      "days": 9,
+      "key": "braid",
+      "lang": "ja",
+      "limit": 12,
+      "owner": "编织小样组",
+      "priority": "样品跟进",
+      "product": "织汐 · 双色杯垫",
+      "quantity": 99,
+      "question": "試作に必要な資料は何ですか。",
+      "quote": "試作は仕様確認から約9日が目安です。 糸の色番号、経糸の向き、折り返し寸法を指定し、縁と張り、平らさを確認します。",
+      "replay_after_withdrawal": 409,
+      "sector": "非遗工艺美术",
+      "sku": "BR-26",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "43f95f11d37c",
+      "threshold": 100,
+      "version": "1.0"
+    },
+    {
+      "card": "BR-26/proof/ja",
+      "consent_missing": 422,
+      "days": 9,
+      "key": "braid",
+      "lang": "ja",
+      "limit": 4,
+      "owner": "编织小样组",
+      "priority": "批量复核",
+      "product": "织汐 · 双色杯垫",
+      "quantity": 100,
+      "question": "試作に必要な資料は何ですか。",
+      "quote": "試作は仕様確認から約9日が目安です。 糸の色番号、経糸の向き、折り返し寸法を指定し、縁と張り、平らさを確認します。",
+      "replay_after_withdrawal": 409,
+      "sector": "非遗工艺美术",
+      "sku": "BR-26",
+      "stages": [
+        "待复核",
+        "已核稿",
+        "已跟进",
+        "已打样",
+        "模拟成交",
+        "已撤回"
+      ],
+      "stamp": "43f95f11d37c",
+      "threshold": 100,
+      "version": "1.0"
+    }
+  ],
+  "work": [
+    {
+      "after": null,
+      "decision": "初判可做，待工艺师复核",
+      "edit": null,
+      "expected": [],
+      "id": "J-01",
+      "issues": [],
+      "measure": {
+        "bezel": 0.56,
+        "depth": 0.16,
+        "line": 0.26,
+        "span": 34,
+        "stone": 5,
+        "wall": 1.08
+      },
+      "observed": [],
+      "prompt": "八瓣莲花",
+      "spacing": 1.614,
+      "title": "常规铸件",
+      "workshop": "J1"
+    },
+    {
+      "after": "初判可做，待工艺师复核",
+      "decision": "当前工位不可制作",
+      "edit": {
+        "wall": 0.68
+      },
+      "expected": [
+        "cast_wall"
+      ],
+      "id": "J-02",
+      "issues": [
+        {
+          "bound": 0.68,
+          "change": "加厚吊环连接处或减少背面掏空，铸件最薄处需 ≥ 0.68 mm",
+          "id": "cast_wall",
+          "label": "铸件最薄处",
+          "reason": "薄壁区充型余量不足",
+          "retest": 0.68,
+          "retest_bound": 0.68,
+          "stage": "铸造",
+          "symbol": "≥",
+          "value": 0.42
+        }
+      ],
+      "measure": {
+        "bezel": 0.56,
+        "depth": 0.16,
+        "line": 0.26,
+        "span": 34,
+        "stone": 5,
+        "wall": 0.42
+      },
+      "observed": [
+        "cast_wall"
+      ],
+      "prompt": "青绿海潮",
+      "spacing": 1.53,
+      "title": "薄壁开裂风险",
+      "workshop": "J1"
+    },
+    {
+      "after": "初判可做，待工艺师复核",
+      "decision": "当前工位不可制作",
+      "edit": {
+        "bezel": 0.34,
+        "stone": 6
+      },
+      "expected": [
+        "bezel_edge",
+        "gem_span"
+      ],
+      "id": "J-03",
+      "issues": [
+        {
+          "bound": 0.34,
+          "change": "放宽包镶圈或改用更小的主石，镶口边宽需 ≥ 0.34 mm",
+          "id": "bezel_edge",
+          "label": "镶口边宽",
+          "reason": "镶口边缘余量不足",
+          "retest": 0.34,
+          "retest_bound": 0.34,
+          "stage": "镶嵌",
+          "symbol": "≥",
+          "value": 0.18
+        },
+        {
+          "bound": 6.0,
+          "change": "缩小主石或切换镶嵌台，主石直径需 ≤ 6 mm",
+          "id": "gem_span",
+          "label": "主石直径",
+          "reason": "当前镶台无法固定此规格主石",
+          "retest": 6.0,
+          "retest_bound": 6.0,
+          "stage": "镶嵌",
+          "symbol": "≤",
+          "value": 7.0
+        }
+      ],
+      "measure": {
+        "bezel": 0.18,
+        "depth": 0.16,
+        "line": 0.26,
+        "span": 34,
+        "stone": 7,
+        "wall": 1.08
+      },
+      "observed": [
+        "bezel_edge",
+        "gem_span"
+      ],
+      "prompt": "靛色归羽",
+      "spacing": 2.013,
+      "title": "镶口与石径不合",
+      "workshop": "J1"
+    },
+    {
+      "after": "初判可做，待工艺师复核",
+      "decision": "当前工位不可制作",
+      "edit": {
+        "depth": 0.32,
+        "line": 0.2
+      },
+      "expected": [
+        "chase_line",
+        "chase_depth"
+      ],
+      "id": "J-04",
+      "issues": [
+        {
+          "bound": 0.2,
+          "change": "加宽纹样或合并相邻细线，錾刻线宽需 ≥ 0.2 mm",
+          "id": "chase_line",
+          "label": "錾刻线宽",
+          "reason": "现有刻刀无法保留细线",
+          "retest": 0.2,
+          "retest_bound": 0.2,
+          "stage": "錾刻",
+          "symbol": "≥",
+          "value": 0.12
+        },
+        {
+          "bound": 0.32,
+          "change": "减小凹槽深度并保留底面，錾刻深度需 ≤ 0.32 mm",
+          "id": "chase_depth",
+          "label": "錾刻深度",
+          "reason": "刻深超过当前刻刀约束",
+          "retest": 0.32,
+          "retest_bound": 0.32,
+          "stage": "錾刻",
+          "symbol": "≤",
+          "value": 0.46
+        }
+      ],
+      "measure": {
+        "bezel": 0.56,
+        "depth": 0.46,
+        "line": 0.12,
+        "span": 34,
+        "stone": 5,
+        "wall": 1.08
+      },
+      "observed": [
+        "chase_line",
+        "chase_depth"
+      ],
+      "prompt": "六角星芒",
+      "spacing": 1.724,
+      "title": "过细过深的刻线",
+      "workshop": "J1"
+    },
+    {
+      "after": null,
+      "decision": "初判可做，待工艺师复核",
+      "edit": null,
+      "expected": [],
+      "id": "J-05",
+      "issues": [],
+      "measure": {
+        "bezel": 0.34,
+        "depth": 0.32,
+        "line": 0.2,
+        "span": 45,
+        "stone": 6,
+        "wall": 0.68
+      },
+      "observed": [],
+      "prompt": "八瓣莲花",
+      "spacing": 2.136,
+      "title": "工装边界值",
+      "workshop": "J1"
+    },
+    {
+      "after": null,
+      "decision": "初判可做，待工艺师复核",
+      "edit": null,
+      "expected": [],
+      "id": "J-06",
+      "issues": [],
+      "measure": {
+        "bezel": 0.28,
+        "depth": 0.16,
+        "line": 0.14,
+        "span": 34,
+        "stone": 7,
+        "wall": 1.08
+      },
+      "observed": [],
+      "prompt": "新篁竹叶",
+      "spacing": 1.6,
+      "title": "切换精细工位",
+      "workshop": "J2"
+    },
+    {
+      "after": "初判可做，待工艺师复核",
+      "decision": "当前工位不可制作",
+      "edit": {
+        "span": 38
+      },
+      "expected": [
+        "cast_size"
+      ],
+      "id": "J-07",
+      "issues": [
+        {
+          "bound": 38.0,
+          "change": "缩小外轮廓或转大规格工位，整体直径需 ≤ 38 mm",
+          "id": "cast_size",
+          "label": "整体直径",
+          "reason": "超出铸造工装行程",
+          "retest": 38.0,
+          "retest_bound": 38.0,
+          "stage": "铸造",
+          "symbol": "≤",
+          "value": 46.0
+        }
+      ],
+      "measure": {
+        "bezel": 0.56,
+        "depth": 0.16,
+        "line": 0.26,
+        "span": 46,
+        "stone": 5,
+        "wall": 1.08
+      },
+      "observed": [
+        "cast_size"
+      ],
+      "prompt": "莲花",
+      "spacing": 2.184,
+      "title": "大尺寸超出装夹范围",
+      "workshop": "J2"
+    },
+    {
+      "after": "初判可做，待工艺师复核",
+      "decision": "当前工位不可制作",
+      "edit": {
+        "prompt": "四瓣莲花，圆弧"
+      },
+      "expected": [
+        "motif_gap"
+      ],
+      "id": "J-08",
+      "issues": [
+        {
+          "bound": 0.46,
+          "change": "改用较疏纹样或放大图案，相邻轮廓中心线间距至少 0.46 mm",
+          "id": "motif_gap",
+          "label": "相邻纹距",
+          "reason": "相邻两瓣容不下刻线和刀路",
+          "retest": 1.509,
+          "retest_bound": 0.46,
+          "stage": "錾刻",
+          "symbol": "≥",
+          "value": 0.24
+        }
+      ],
+      "measure": {
+        "bezel": 0.56,
+        "depth": 0.16,
+        "line": 0.26,
+        "span": 16,
+        "stone": 2.0,
+        "wall": 1.08
+      },
+      "observed": [
+        "motif_gap"
+      ],
+      "prompt": "12瓣云纹，折线",
+      "spacing": 0.24,
+      "title": "相邻纹距不足",
+      "workshop": "J1"
+    },
+    {
+      "after": null,
+      "decision": "初判可做，待工艺师复核",
+      "edit": null,
+      "expected": [],
+      "id": "J-09",
+      "issues": [],
+      "measure": {
+        "bezel": 0.56,
+        "depth": 0.16,
+        "line": 0.26,
+        "span": 16,
+        "stone": 2.0,
+        "wall": 1.08
+      },
+      "observed": [],
+      "prompt": "四瓣莲花，圆弧",
+      "spacing": 1.509,
+      "title": "同尺寸减疏纹样",
+      "workshop": "J1"
+    },
+    {
+      "after": null,
+      "decision": "初判可做，待工艺师复核",
+      "edit": null,
+      "expected": [],
+      "id": "W-01",
+      "issues": [],
+      "measure": {
+        "depth": 2.4,
+        "finish": 0.45,
+        "line": 1.1,
+        "span": 160,
+        "stock": 16,
+        "tenon": 5
+      },
+      "observed": [],
+      "prompt": "八瓣莲花",
+      "spacing": 4.48,
+      "title": "常规榫接",
+      "workshop": "W1"
+    },
+    {
+      "after": "初判可做，待工艺师复核",
+      "decision": "当前工位不可制作",
+      "edit": {
+        "tenon": 3.36
+      },
+      "expected": [
+        "joint_min"
+      ],
+      "id": "W-02",
+      "issues": [
+        {
+          "bound": 3.36,
+          "change": "加宽榫头，重新核对配合公差，榫头宽度需 ≥ 3.36 mm",
+          "id": "joint_min",
+          "label": "榫头宽度",
+          "reason": "榫头相对板厚过窄",
+          "retest": 3.36,
+          "retest_bound": 3.36,
+          "stage": "榫卯",
+          "symbol": "≥",
+          "value": 2.0
+        }
+      ],
+      "measure": {
+        "depth": 2.4,
+        "finish": 0.45,
+        "line": 1.1,
+        "span": 160,
+        "stock": 16,
+        "tenon": 2
+      },
+      "observed": [
+        "joint_min"
+      ],
+      "prompt": "细密金色归羽",
+      "spacing": 4.588,
+      "title": "榫头偏窄",
+      "workshop": "W1"
+    },
+    {
+      "after": "初判可做，待工艺师复核",
+      "decision": "当前工位不可制作",
+      "edit": {
+        "depth": 5.12
+      },
+      "expected": [
+        "carve_depth"
+      ],
+      "id": "W-03",
+      "issues": [
+        {
+          "bound": 5.12,
+          "change": "改为浅浮雕或选厚料，浮雕深度需 ≤ 5.12 mm",
+          "id": "carve_depth",
+          "label": "浮雕深度",
+          "reason": "浮雕切深相对板厚过大",
+          "retest": 5.12,
+          "retest_bound": 5.12,
+          "stage": "雕刻",
+          "symbol": "≤",
+          "value": 7.0
+        }
+      ],
+      "measure": {
+        "depth": 7,
+        "finish": 0.45,
+        "line": 1.1,
+        "span": 160,
+        "stock": 16,
+        "tenon": 5
+      },
+      "observed": [
+        "carve_depth"
+      ],
+      "prompt": "柔和青色海浪",
+      "spacing": 4.269,
+      "title": "雕槽超过剩余料厚限制",
+      "workshop": "W1"
+    },
+    {
+      "after": "初判可做，待工艺师复核",
+      "decision": "当前工位不可制作",
+      "edit": {
+        "finish": 0.3,
+        "line": 0.8
+      },
+      "expected": [
+        "carve_line",
+        "surface"
+      ],
+      "id": "W-04",
+      "issues": [
+        {
+          "bound": 0.8,
+          "change": "加粗细纹或切换精雕工位，最细刀路需 ≥ 0.8 mm",
+          "id": "carve_line",
+          "label": "最细刀路",
+          "reason": "细纹小于现有刀路能力",
+          "retest": 0.8,
+          "retest_bound": 0.8,
+          "stage": "雕刻",
+          "symbol": "≥",
+          "value": 0.5
+        },
+        {
+          "bound": 0.3,
+          "change": "增加表面留量后再复核尺寸，表面留量需 ≥ 0.3 mm",
+          "id": "surface",
+          "label": "表面留量",
+          "reason": "打磨留量不足",
+          "retest": 0.3,
+          "retest_bound": 0.3,
+          "stage": "表面处理",
+          "symbol": "≥",
+          "value": 0.2
+        }
+      ],
+      "measure": {
+        "depth": 2.4,
+        "finish": 0.2,
+        "line": 0.5,
+        "span": 160,
+        "stock": 16,
+        "tenon": 5
+      },
+      "observed": [
+        "carve_line",
+        "surface"
+      ],
+      "prompt": "红色新篁",
+      "spacing": 4.444,
+      "title": "留量不足且刀路过细",
+      "workshop": "W1"
+    },
+    {
+      "after": null,
+      "decision": "初判可做，待工艺师复核",
+      "edit": null,
+      "expected": [],
+      "id": "W-05",
+      "issues": [],
+      "measure": {
+        "depth": 6.4,
+        "finish": 0.3,
+        "line": 0.8,
+        "span": 300,
+        "stock": 20,
+        "tenon": 8.4
+      },
+      "observed": [],
+      "prompt": "六瓣莲花",
+      "spacing": 11.176,
+      "title": "长宽行程临界",
+      "workshop": "W1"
+    },
+    {
+      "after": null,
+      "decision": "初判可做，待工艺师复核",
+      "edit": null,
+      "expected": [],
+      "id": "W-06",
+      "issues": [],
+      "measure": {
+        "depth": 2.4,
+        "finish": 0.25,
+        "line": 0.5,
+        "span": 160,
+        "stock": 16,
+        "tenon": 5
+      },
+      "observed": [],
+      "prompt": "星光几何",
+      "spacing": 2.706,
+      "title": "换为小批刀组",
+      "workshop": "W2"
+    },
+    {
+      "after": "初判可做，待工艺师复核",
+      "decision": "当前工位不可制作",
+      "edit": {
+        "span": 210,
+        "tenon": 6.08
+      },
+      "expected": [
+        "wood_size",
+        "joint_max"
+      ],
+      "id": "W-07",
+      "issues": [
+        {
+          "bound": 210.0,
+          "change": "缩短盒面或更换木作台，盒面宽度需 ≤ 210 mm",
+          "id": "wood_size",
+          "label": "盒面宽度",
+          "reason": "板面超出工作台行程",
+          "retest": 210.0,
+          "retest_bound": 210.0,
+          "stage": "榫卯",
+          "symbol": "≤",
+          "value": 300.0
+        },
+        {
+          "bound": 6.08,
+          "change": "减小榫头宽度或选厚料，榫头宽度需 ≤ 6.08 mm",
+          "id": "joint_max",
+          "label": "榫头宽度",
+          "reason": "榫头过宽会挤占榫肩",
+          "retest": 6.08,
+          "retest_bound": 6.08,
+          "stage": "榫卯",
+          "symbol": "≤",
+          "value": 8.0
+        }
+      ],
+      "measure": {
+        "depth": 2.4,
+        "finish": 0.45,
+        "line": 1.1,
+        "span": 300,
+        "stock": 16,
+        "tenon": 8
+      },
+      "observed": [
+        "wood_size",
+        "joint_max"
+      ],
+      "prompt": "海潮",
+      "spacing": 7.961,
+      "title": "行程超限且榫头过宽",
+      "workshop": "W2"
+    },
+    {
+      "after": "初判可做，待工艺师复核",
+      "decision": "当前工位不可制作",
+      "edit": {
+        "prompt": "四瓣莲花，圆弧"
+      },
+      "expected": [
+        "motif_gap"
+      ],
+      "id": "W-08",
+      "issues": [
+        {
+          "bound": 1.9,
+          "change": "改用较疏纹样或放大图案，相邻轮廓中心线间距至少 1.9 mm",
+          "id": "motif_gap",
+          "label": "相邻纹距",
+          "reason": "相邻两瓣容不下刻线和刀路",
+          "retest": 3.339,
+          "retest_bound": 1.9,
+          "stage": "雕刻",
+          "symbol": "≥",
+          "value": 0.531
+        }
+      ],
+      "measure": {
+        "depth": 2.4,
+        "finish": 0.45,
+        "line": 1.1,
+        "span": 60,
+        "stock": 16,
+        "tenon": 5
+      },
+      "observed": [
+        "motif_gap"
+      ],
+      "prompt": "12瓣云纹，折线",
+      "spacing": 0.531,
+      "title": "相邻纹距不足",
+      "workshop": "W1"
+    },
+    {
+      "after": null,
+      "decision": "初判可做，待工艺师复核",
+      "edit": null,
+      "expected": [],
+      "id": "W-09",
+      "issues": [],
+      "measure": {
+        "depth": 2.4,
+        "finish": 0.45,
+        "line": 1.1,
+        "span": 60,
+        "stock": 16,
+        "tenon": 5
+      },
+      "observed": [],
+      "prompt": "四瓣莲花，圆弧",
+      "spacing": 3.339,
+      "title": "同尺寸减疏纹样",
+      "workshop": "W1"
+    }
+  ]
+}
