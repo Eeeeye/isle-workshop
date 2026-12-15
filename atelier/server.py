@@ -27,7 +27,7 @@ async def lifespan(app):
 
 app = FastAPI(
     title="屿造 · 工艺工作站",
-    version="4.0.0",
+    version="4.1.0",
     lifespan=lifespan,
     docs_url=None,
     redoc_url=None,

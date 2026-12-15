@@ -1,7 +1,10 @@
 """Rehearse the optional shortlist handoff, only through the workshop's normal API."""
 
+import csv
 import datetime as dt
+from io import BytesIO, StringIO
 from uuid import uuid4
+from zipfile import ZipFile
 
 from .commerce import approved, release, reserve
 from .festival import SAMPLE, rank, read_sheet
@@ -10,6 +13,13 @@ from .http_client import call
 
 def inspect():
     rows = rank(read_sheet(SAMPLE))
+    payload = call("/api/festival/materials.zip", raw=True)
+    with ZipFile(BytesIO(payload)) as kit:
+        assert kit.testzip() is None and len(kit.namelist()) == 11
+        assert "Coastal Design Call" in kit.read("brief.html").decode()
+        exported = list(csv.DictReader(StringIO(kit.read("jury-example.csv").decode())))
+        assert rank(exported) == rows
+        print("Optional · 11 files, bilingual call and public ballot replay OK")
     ready = [x["entry"] for x in rows if x["next_step"] == "试样候选"]
     assert ready == ["C-01", "C-03"]
     # C-01's fictional source, review and later permission are independent of its score.

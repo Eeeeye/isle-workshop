@@ -519,6 +519,21 @@ async function suite() {
     await check('jury-mobile')
     await press('赛程与传播')
     await visible('传播矩阵')
+    const pack = page.getByRole('link', { name: '下载赛事包', exact: true })
+    const packURL = await pack.getAttribute('href')
+    assert.equal(packURL, '/api/festival/materials.zip')
+    const archive = await page.evaluate(async (url) => {
+      const reply = await fetch(url)
+      const bytes = new Uint8Array(await reply.arrayBuffer())
+      return [
+        reply.status,
+        reply.headers.get('content-type'),
+        String.fromCharCode(...bytes.slice(0, 2)),
+        bytes.length,
+      ]
+    }, packURL)
+    assert.deepEqual(archive.slice(0, 3), [200, 'application/zip', 'PK'])
+    assert(archive[3] > 5000)
     await check('matrix')
     await size(1340)
     await press('匿名评审')

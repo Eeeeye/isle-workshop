@@ -1127,7 +1127,7 @@
   },
   "info": {
     "title": "屿造 · 工艺工作站",
-    "version": "4.0.0"
+    "version": "4.1.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -2444,6 +2444,29 @@
           }
         },
         "summary": "Board",
+        "tags": [
+          "匿名评审与试样"
+        ]
+      }
+    },
+    "/api/festival/materials.zip": {
+      "get": {
+        "description": "下载离线演练资料。只取独立的公开样表和简章，不读取工位、评审或试制记录。",
+        "operationId": "call_materials_api_festival_materials_zip_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Call Materials",
         "tags": [
           "匿名评审与试样"
         ]

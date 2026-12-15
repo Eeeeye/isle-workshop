@@ -1,0 +1,27 @@
+{
+  "tracks": {
+    "pendant": "掌心与波纹",
+    "case": "木作与留白"
+  },
+  "weights": {
+    "story": 25,
+    "craft": 30,
+    "iteration": 20,
+    "use": 15,
+    "access": 10
+  },
+  "threshold": 75,
+  "criteria": {
+    "story": "独立表达、文化依据和叙述",
+    "craft": "尺度、工位、材料与质检可行性",
+    "iteration": "保留草稿、参数与取舍依据",
+    "use": "使用情境和系列潜力",
+    "access": "易用性与材料节制"
+  },
+  "flags": {
+    "original": "完成来源核查",
+    "display": "取得本轮审看许可",
+    "technical": "工艺师审过可打样性",
+    "prototype": "取得试样范围许可"
+  }
+}

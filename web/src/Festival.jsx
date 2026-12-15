@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Download } from 'lucide-react'
 import { initial } from './Bench'
 import {
   AreaTabs,
@@ -62,6 +62,16 @@ function Agenda({ guide, rules }) {
   return (
     <div className="seasonPlan">
       <section>
+        <div className="callKit">
+          <div>
+            <h2>双语赛事包</h2>
+            <p>中英简章、交件页、匿名评分、打样与授权表、传播文稿等 11 份演练资料。</p>
+          </div>
+          <a className="btn paper" href="/api/festival/materials.zip" download>
+            <Download size={17} aria-hidden="true" />
+            下载赛事包
+          </a>
+        </div>
         <h2>从征稿到展出</h2>
         {guide.agenda.map(([time, action, desc]) => (
           <div key={action} className="agendaRow">
@@ -212,22 +222,25 @@ function TrialForm({ app, data, entry }) {
   const send = (step) =>
     submit(
       async () => {
-        const result = await request('festival/' + entry.entry + '/trials' + (t ? '/' + t.id : ''), {
-          method: 'POST',
-          role: app.role,
-          body: {
-            stamp: data.stamp,
-            note,
-            ...(first
-              ? { permission: permit, design: design.id }
-              : {
-                  step,
-                  revision: t.revision,
-                  checks: checks.map(Number),
-                  ...(testing ? { batch } : {}),
-                }),
+        const result = await request(
+          'festival/' + entry.entry + '/trials' + (t ? '/' + t.id : ''),
+          {
+            method: 'POST',
+            role: app.role,
+            body: {
+              stamp: data.stamp,
+              note,
+              ...(first
+                ? { permission: permit, design: design.id }
+                : {
+                    step,
+                    revision: t.revision,
+                    checks: checks.map(Number),
+                    ...(testing ? { batch } : {}),
+                  }),
+            },
           },
-        })
+        )
         app.refresh()
         return result
       },
@@ -309,7 +322,9 @@ function TrialForm({ app, data, entry }) {
                   onChange={choose}
                 />
               </Field>
-              <p>{spec.specs.map((p) => p.label + ' ' + design.measures[p.key] + ' mm').join(' · ')}</p>
+              <p>
+                {spec.specs.map((p) => p.label + ' ' + design.measures[p.key] + ' mm').join(' · ')}
+              </p>
               <label className="check">
                 <input type="checkbox" checked={permit} onChange={() => allow(!permit)} />
                 已核对试制许可、费用与材料约定
@@ -379,7 +394,10 @@ function Trials({ data, entry, app, pick }) {
   return (
     <div className="trialPair">
       <div className="stack">
-        <Card title="试样席位" tag={<span className="quiet">{t ? states[t.state] : '待工艺确认'}</span>}>
+        <Card
+          title="试样席位"
+          tag={<span className="quiet">{t ? states[t.state] : '待工艺确认'}</span>}
+        >
           <Select
             name="试样席位"
             value={entry.entry}

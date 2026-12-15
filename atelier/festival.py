@@ -3,9 +3,10 @@
 import json
 from typing import Literal
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 from pydantic import Field
 
+from .call_kit import archive
 from .core import (
     Form,
     code,
@@ -28,6 +29,22 @@ from .workbench import fetch_design, require_approved
 
 api = APIRouter(prefix="/api/festival", tags=["匿名评审与试样"])
 GUIDE = conf("festival")
+
+
+@api.get(
+    "/materials.zip",
+    response_class=Response,
+    responses={
+        200: {"content": {"application/zip": {"schema": {"type": "string", "format": "binary"}}}}
+    },
+)
+def call_materials():
+    """下载离线演练资料。只取独立的公开样表和简章，不读取工位、评审或试制记录。"""
+    return Response(
+        archive(),
+        media_type="application/zip",
+        headers={"Content-Disposition": 'attachment; filename="coastal-call.zip"'},
+    )
 
 
 class Note(Form):

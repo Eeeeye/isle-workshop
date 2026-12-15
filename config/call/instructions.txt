@@ -1,0 +1,39 @@
+海岸共创季  /  Coastal Design Call
+匿名演练资料  /  Offline rehearsal only
+
+先打开 brief.html。中文和英文各一页，支持纸张纵向打印。报名通道尚未开放。
+Open brief.html in a browser. Print in portrait on A4 for one page per language. No entries are open.
+
+筹备   /   Preparation
+征集方先确认举办地与资格、费用、奖项、时区、咨询和撤回入口。每件作品分配独立代号。身份与联络表另交授权岗位保管，评委不接触。现场资料不进样例文件夹。
+Before any call, confirm location, eligibility, expenses, prizes, time zones, enquiries and withdrawals. Assign a code to each entry. Keep contact details outside this folder and away from judges.
+
+交件   /   Submission
+复制 entry.txt。评委只看去名存档。场景、尺寸、工艺、制作过程和图像说明都要可读。不得提供含他人信息的原始记录。
+Copy entry.txt. Judges receive only anonymous material. Include usage, dimensions, processes, revisions and text equivalents. Remove third-party personal data.
+
+评议   /   Scoring
+ballot.csv 为评分空表。表头不可更改。每人每件一行。entry 为 C- 加 2 至 6 位数字，track 填 pendant 或 case，judge 为 R 加 1 至 999 的整数。recused=1 代表回避，最后五列必须全空。其他评委逐项填 0 到 100 的整数。四个资格项由初审确认，同件必须相同，1 表示通过，0 暂缓。
+Use a copy of ballot.csv without changing its header. One row per judge and entry. Use C- and two to six digits for the entry, pendant or case for the track and R1 through R999 for judges. With recused set to 1, leave all five scores blank. Otherwise enter whole numbers from 0 to 100. Keep screening flags identical for all votes on one entry. Use 1 for verified and 0 for pending.
+
+original 来源核查 / source verification
+display 本轮审看 / permission for private review
+technical 工艺师预审 / craft review
+prototype 试制同意 / sampling permission
+
+story 25% 独立表达及文化依据 / original expression and context
+craft 30% 工艺与实物可行性 / practical feasibility
+iteration 20% 迭代与取舍 / iteration and decisions
+use 15% 使用情境与系列潜力 / use and potential variants
+access 10% 易用性与材料节制 / usability and material economy
+
+至少三张有效票。五项各取中位数后加权。达到 75 分才可候选。每赛道一席，同分比工艺再比独立表达，仍同分则复议。rules.json 为演练评审配置。jury-example.csv 是虚构样表，勿与实际评审混合。
+Require three valid votes. Weight the median in each category. Reserve at most one place per track above or at 75. Break ties by craft, then story. Refer exact ties for review. The rehearsal uses rules.json. Keep jury-example.csv separate from field records.
+
+复核与试制   /   Review and production
+用 appeals.csv 登记争议代号、证据索引、复核岗、复核时限和更正版本。回避评委不得复核同一事项。production.csv 每个样批一行。复验要保留旧批，新批单列。两轮未通过则结束本轮。未获确认的试制不进入终评。
+Use appeals.csv for disputes, evidence, independent reviewer codes, deadlines and corrections. Recused judges cannot review the same issue. In production.csv retain the first batch and add a new row for any retest. Close after two unsuccessful rounds. Only verified samples reach final review.
+
+发布与许可   /   Publication and rights
+permissions.csv 每个用途一行，分开审看、展示、试制、销售，未填完整或未签署的均按未授权处理。作者可拒绝联名。publicity.csv 逐件记录发布与撤下。press.txt 是四阶段文案草稿，使用前核对具体授权、时间和渠道。各表只存代号。凭证原件、联系信息和协议另行受控保管。
+Use one row per purpose in permissions.csv. Separate private review, public display, sampling and sales. Incomplete or unsigned records grant nothing. Winners may decline sales. Log approved releases and removals in publicity.csv. Check rights, timing and channels before adapting press.txt. Use codes only. Keep original approvals, contacts and agreements in separate controlled storage.
